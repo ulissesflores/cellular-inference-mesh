@@ -52,7 +52,7 @@ jobs:
         run: python -I run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
 
       - name: Run pytest (locks the article numbers)
-        run: python -m pytest -q --tb=short
+        run: python -m pytest  # pyproject.toml adds -q; a second -q hides the summary line
 
       - name: Smoke simulation (1 replica x 60 s)
         run: python -m src.main --smoke

@@ -10,7 +10,7 @@
 # Build and run:
 #   docker build -t cellular-inference-mesh:0.4.0 .
 #   docker run --rm cellular-inference-mesh:0.4.0                       # smoke test
-#   docker run --rm cellular-inference-mesh:0.4.0 python -m pytest -q   # test suite
+#   docker run --rm cellular-inference-mesh:0.4.0 python -m pytest      # test suite
 #   docker run --rm -v "$PWD/output:/app/output" cellular-inference-mesh:0.4.0 \
 #       python -m src.main --replicates 300 --duration 1800 --workers 8
 #
