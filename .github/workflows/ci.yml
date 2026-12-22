@@ -7,7 +7,7 @@
 # ----
 # - verify: installs the sealed environment (requirements.lock, hash-pinned for Linux in
 #   .github/requirements/ci.txt), recomputes the checksums of the committed sealed run, runs the
-#   test suite (which locks every number printed in the companion article), runs a smoke
+#   test suite (which locks the headline and table numbers of the companion article), runs a smoke
 #   simulation and renders the package figures.
 # - lint: ruff check, ruff format --check (src/ is hash-locked and excluded by pyproject.toml)
 #   interrogate (a docstring on every function outside the hash-locked src/) and reuse lint

@@ -4,8 +4,9 @@
 # Record the README demo GIF: verification of the sealed run, then the tests that lock the article.
 #
 # This VHS tape types two commands in a clean shell, with no network: the recomputation of the
-# SHA-256 checksums of the latest sealed run, then the pytest suite, which includes every number
-# the companion article prints. The recording shell runs the sealed environment (Python 3.14.10).
+# SHA-256 checksums of the latest sealed run, then the pytest suite, which locks the headline and
+# table numbers of the companion article. The recording shell runs the sealed environment
+# (Python 3.14.10).
 #
 # Inputs
 # ------
@@ -47,7 +48,7 @@ Type "# 1. The seal: recompute the checksums of the latest sealed run" Enter
 Sleep 400ms
 Type 'python -I run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"' Enter
 Sleep 4s
-Type "# 2. The tests, including every number the article prints" Enter
+Type "# 2. The tests, which lock the headline and table numbers" Enter
 Sleep 400ms
 Type "python -m pytest -p no:cacheprovider 2>&1 | tail -n 3" Enter
 Wait+Screen@180s /passed/
