@@ -1,0 +1,26 @@
+cellular-inference-mesh 0.4.0  run 20261222T020937Z  mode=full
+[PASS] source-hashes: 5 src files vs experiment_provenance.json; diverging: []
+[PASS] sealed-outputs: results.json and raw_replicas.jsonl vs provenance; diverging: []
+  $ python verifica_E1.py  -> rc=0 in 0.0s
+[PASS] instrumentation-equivalence: replicas conferidas=200 divergentes=0
+  $ python -m pytest -p no:cacheprovider -o addopts= -q  -> rc=0 in 17.9s
+[PASS] pytest: 75 passed in 17.63s
+  $ python -m src.main --replicates 300 --duration 1800 --workers 13 --output-dir <tmp>/canonical  -> rc=0 in 1354.8s
+[PASS] canonical-rerun: results.json 5fd8724c627cfa94c4631428cf085e64a9defa123d1d3cc488f61d81af8b5f2c; raw_replicas.jsonl 3a61144775eed7b173b2c8e9e751e8c2088013512085dd0bb2936cfce427cf5e
+  $ python experimentos.py E1  -> rc=0 in 127.8s
+  $ python experimentos.py E1b  -> rc=0 in 30.3s
+  $ python experimentos.py E2  -> rc=0 in 254.1s
+  $ python experimentos.py E3  -> rc=0 in 120.1s
+  $ python experimentos.py E4  -> rc=0 in 30.4s
+  $ python experimentos.py E5  -> rc=0 in 51.4s
+  $ python experimentos.py E6  -> rc=0 in 29.1s
+  $ python experimentos.py E7  -> rc=0 in 29.8s
+  $ python experimentos.py E8  -> rc=0 in 29.4s
+[PASS] analysis-rerun: 9 experiments regenerated; E1b sha256 b6bb981aaab72e750946ef27eb706ee8a15af46a4107c8f1c8438ffd14f43951; rows differing from committed (values, key by key): []
+  $ python analisar.py  -> rc=0 in 12.5s
+[PASS] summary-recompute: sumario.json regenerated from E1-E8 and E1b, byte-identical to the committed file
+  $ python inclinacoes_e_estimador.py  -> rc=0 in 1.1s
+[PASS] slopes-recompute: Equation (3) slopes and percentile-estimator log identical to the committed log
+  $ python verifica_equivalencia.py 2  -> rc=0 in 24.9s
+[PASS] equivalence-rerun: replicas conferidas=4 divergentes=0
+stages exercised 9/9; verdict PASS
