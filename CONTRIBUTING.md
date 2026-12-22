@@ -12,8 +12,8 @@
 ```bash
 git clone https://github.com/ulissesflores/cellular-inference-mesh.git
 cd cellular-inference-mesh
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+python3.14 -m venv .venv && source .venv/bin/activate
+pip install --require-hashes --no-deps -r .github/requirements/ci.txt
 pytest -q                                         # 75 tests, ~20 s
 shasum -a 256 output/results.json                 # must match docs/hash-chain.md
 ```

@@ -29,6 +29,6 @@ second reviewer. Dependabot pull requests that change the sealed environment wai
 resealed version.
 
 Known advisory at the time of this version: Pillow 13.0.0, pulled in by matplotlib, is listed in
-GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940, published 2026-12-22, `ImageMath` integer division). No fixed
+GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940, published 2026-12-22 UTC, `ImageMath` integer division). No fixed
 release exists yet, and no code in this repository calls `ImageMath`; the sealed environment keeps
 13.0.0 and the next resealed version takes the fix.

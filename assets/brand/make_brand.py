@@ -26,7 +26,10 @@ Outputs
 
 Usage
 -----
-cd repo && uv run --no-project --with 'matplotlib>=3.11' --with numpy python -I assets/brand/make_brand.py
+uv run --no-project --with 'matplotlib>=3.11' --with numpy python -I assets/brand/make_brand.py
+
+Run from the repository root. The artwork uses matplotlib 3.11 or later, newer than the 3.10.9 of
+the sealed environment; the SVG files are therefore committed, not rebuilt by ``run_all.py``.
 
 Status
 ------
