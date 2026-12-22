@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Machine-readable copy of the licence policy in NOTICE (https://reuse.software). It covers the
+# files that cannot carry an SPDX header (data, figures, generated outputs, notebooks) and the
+# files that must not be edited: the simulator under src/, whose SHA-256 values are recorded in
+# output/experiment_provenance.json, the pre-registered hypotheses file whose SHA-256 the article
+# prints, and the documents whose line numbers the article cites. When several annotations match
+# a file, the last one wins; with precedence "closest", a header inside the file wins.
+version = 1
+
+# Text, tables, figures and derived data: CC-BY-4.0 (NOTICE, second item). Default for every file;
+# the annotations below narrow it for code.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Code and configuration: Apache-2.0 (NOTICE, first item).
+[[annotations]]
+path = [
+  "**/*.py",
+  "**/*.sh",
+  "**/*.ipynb",
+  "**/*.tape",
+  "**/*.yml",
+  "**/*.toml",
+  "Dockerfile",
+  ".dockerignore",
+  ".gitignore",
+  ".gitkeep",
+  "**/.gitkeep",
+  "requirements.txt",
+  "requirements.lock",
+  ".github/requirements/*.txt",
+  ".github/requirements/*.in",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Codex Hash Research Laboratory mark: all rights reserved, outside both licences (NOTICE).
+[[annotations]]
+path = "assets/brand/lab-lockup-*.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Codex Hash Ltda."
+SPDX-License-Identifier = "LicenseRef-CodexHash-mark"
