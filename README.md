@@ -140,6 +140,8 @@ decoding, 2-of-3 attestation, adapter loading).
 | In the simulator the p99 responds to the fallback rate, and the saturation explanation is not supported | That the Pareto theorem or the analytical bounds in `docs/` were re-validated | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` still reads 0.3.2 so the recorded hashes hold) |
 | The numbers of the article's abstract, tables and results equal the frozen data, rounded as printed | That the hypotheses file has a public timestamp: its date is declared by the author | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 printed in the article) |
 
+The 0.3.x code, tests and figures, kept unchanged, name Addverb and its Zippy vehicles: the 0.3.x baseline was modelled on the company's public descriptions, which publish no latency metrics. Where those files say "empirical", they mean measured in this simulator; no company data was used.
+
 ## Integrity
 
 `python run_all.py --verify-seal runs/<timestamp>` recomputes `checksums.sha256` (code, tests, analysis, sealed

@@ -142,6 +142,8 @@ especulativa, atestación 2-de-3, carga de adaptador).
 | En el simulador el p99 responde a la tasa de contingencia, y la explicación por saturación no se sostiene | Que el teorema de Pareto o las cotas analíticas en `docs/` hayan sido revalidados | `src/` (SHA-256 en `output/experiment_provenance.json`; `src/__init__.py` aún dice 0.3.2 para que los hashes registrados valgan) |
 | Los números del resumen, las tablas y los resultados del artículo son iguales a los datos congelados, redondeados como se imprimen | Que el archivo de hipótesis tenga sello de tiempo público: su fecha la declara el autor | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 impreso en el artículo) |
 
+El código, las pruebas y las figuras de la 0.3.x, conservados sin cambios, nombran a Addverb y sus vehículos Zippy: la línea base de la 0.3.x se modeló a partir de las descripciones públicas de la empresa, que no publican métricas de latencia. Donde esos archivos dicen "empirical", significa medido en este simulador; no se usó ningún dato de la empresa.
+
 ## Integridad
 
 `python run_all.py --verify-seal runs/<timestamp>` recalcula `checksums.sha256` (código, pruebas, análisis, salidas
