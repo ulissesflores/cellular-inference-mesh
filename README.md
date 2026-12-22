@@ -46,7 +46,7 @@
 
 *What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh* (Codex Hash Research Report
 2026-09), in English and in Portuguese (Brazil). The article is deposited in its own Zenodo record; the PDF and DOCX of
-each edition enter [`docs/paper/`](docs/paper/) in the version of this repository that prints that DOI. Every number
+each edition enter `docs/paper/` in the version of this repository that prints that DOI. Every number
 in its abstract, tables and results sections is an assertion in
 [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). Spanish, Italian and Hebrew readers are served by the
 English edition.
@@ -80,7 +80,7 @@ git history (commit [`7175369`](https://github.com/ulissesflores/cellular-infere
 | Simulator | Salabim discrete-event model: 10 vehicles send voice commands to a 32-core edge; a fraction goes to the cloud |
 | Arms | baseline (30% fallback, no speculative decoding) and proposed (4.1% fallback, speculative cloud branch, 2-of-3 attestation, adapter loading) |
 | Canonical run | 300 replicates x 3 scenarios x 2 arms; `output/results.json`, `output/raw_replicas.jsonl` |
-| Re-examination | E1 to E8 (20 to 100 replicates per point); `analysis/resultados/sumario.json` |
+| Re-examination | E1 to E8 (10 to 100 replicates per point); `analysis/resultados/sumario.json` |
 | Seal | `runs/<timestamp>/` with `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
 | Environment | Python 3.14.10, `requirements.lock` (sealed); CI installs with `--require-hashes` |
 

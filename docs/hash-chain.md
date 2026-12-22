@@ -6,6 +6,12 @@ Source-of-truth for hashes: output/experiment_provenance.json (machine-readable)
 
 # Cryptographic Integrity Chain
 
+> [!NOTE]
+> Version 0.4.0 corrected three statements of this 0.3.2 record by hand: replicates vary by seed
+> only (no parameter sampling), the Python version, and the ruff pin. The generator
+> `scripts/regen_hash_chain.py` is hash-locked and still carries the 0.3.2 wording, so a
+> regeneration restores it. The 0.4.0 seal is described in `REPRODUCIBILITY.md`.
+
 > [!IMPORTANT]
 > Single source of truth for the SHA-256 audit trail of this software artifact.
 > Mathematical reproducibility is mechanically verifiable: given the pinned
@@ -27,7 +33,7 @@ Source-of-truth for hashes: output/experiment_provenance.json (machine-readable)
 
 This document is the **human-readable companion** to `output/experiment_provenance.json`. It records the SHA-256 chain that guarantees verifiable reproducibility of the Salabim discrete-event simulation that backs the published results.
 
-Each hash is a **cryptographic proof** that, given identical source files and the canonical seed (`42`) on Python 3.14.4 with the pinned dependency set, execution is bit-deterministic across runs and across hardware. This *deterministic-by-design* property aligns the artifact with the FAIR principles (Wilkinson et al., 2016) and the ACM Artifact Review and Badging v1.1 guidelines.
+Each hash is a **cryptographic proof** that, given identical source files and the canonical seed (`42`) on Python 3.14 with the pinned dependency set (3.14.4 for this record), execution is bit-deterministic across runs and across hardware. This *deterministic-by-design* property aligns the artifact with the FAIR principles (Wilkinson et al., 2016) and the ACM Artifact Review and Badging v1.1 guidelines.
 
 ```mermaid
 flowchart LR
@@ -50,7 +56,7 @@ flowchart LR
 seed_canonical = 42
 ```
 
-Defined in `src/main.py`. Each replica `i` uses an isolated `random.Random(42 + i)` (no global state) to sample parameters from the operational range, and the same value `42 + i` is passed to `salabim.Environment(random_seed=...)` for the inner Monte-Carlo. Every execution under `seed_canonical = 42` produces the same sequence of sampled parameters and the same discrete-event trajectory per replica.
+Defined in `src/main.py`. Each replica `i` runs with seed `42 + i`, passed to `salabim.Environment(random_seed=...)` for the inner Monte-Carlo; replicates vary by seed only, with no per-replica parameter sampling. Every execution under `seed_canonical = 42` produces the same discrete-event trajectory per replica.
 
 ---
 
@@ -87,12 +93,12 @@ Defined in `src/main.py`. Each replica `i` uses an isolated `random.Random(42 + 
 | numpy | `2.4.4` |
 | pandas | `3.0.2` |
 | pytest | `9.0.3` |
-| ruff | `?` |
+| ruff | `0.5.7` |
 | salabim | `26.0.5` |
 | scipy | `1.17.1` |
 | seaborn | `0.13.2` |
 
-Full pin set in `requirements.txt`. Reproduction requires Python 3.14.4 — use the included `Dockerfile` to guarantee the runtime.
+Full pin set in `requirements.txt`. This record was produced on Python 3.14.4; the 0.4.0 seal used 3.14.10 and reproduced the outputs byte for byte (`REPRODUCIBILITY.md`). The included `Dockerfile` pins the runtime.
 
 ---
 
@@ -158,7 +164,7 @@ Modifications after this commit do not invalidate the chain but produce differen
 | Logical CPUs | `14` |
 | Python implementation | `CPython` |
 
-The hash chain is **hardware-independent**: Python 3.14.4 with the pinned dependency set produces identical results on any compatible architecture (x86-64 Linux, arm64 macOS, etc.).
+The hash chain is **hardware-independent**: Python 3.14 with the pinned dependency set produces identical results on any compatible architecture (x86-64 Linux, arm64 macOS, etc.).
 
 ---
 

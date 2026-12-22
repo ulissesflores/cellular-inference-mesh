@@ -47,7 +47,7 @@
 
 *O que a taxa de contingência move no p99 de uma malha de inferência borda-nuvem simulada* (Codex Hash Research Report
 2026-09), em português (Brasil) e em inglês; a edição em português vem primeiro, ao lado da inglesa. O artigo é
-depositado em seu próprio registro do Zenodo; o PDF e o DOCX de cada edição entram em [`docs/paper/`](docs/paper/) na
+depositado em seu próprio registro do Zenodo; o PDF e o DOCX de cada edição entram em `docs/paper/` na
 versão deste repositório que imprime esse DOI. Cada número de seu resumo, tabelas e seções de resultados é uma asserção
 em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). Os leitores de espanhol, italiano e hebraico são
 atendidos pela edição em inglês.
@@ -81,7 +81,7 @@ antigos ficam no histórico do git (commit [`7175369`](https://github.com/ulisse
 | Simulador | Modelo de eventos discretos em Salabim: 10 veículos enviam comandos de voz a uma borda de 32 núcleos; uma fração vai para a nuvem |
 | Braços | linha de base (30 % de contingência, sem decodificação especulativa) e proposta (4,1 % de contingência, ramo de nuvem especulativo, atestação 2-de-3, carga de adaptador) |
 | Execução canônica | 300 réplicas x 3 cenários x 2 braços; `output/results.json`, `output/raw_replicas.jsonl` |
-| Reexame | E1 a E8 (20 a 100 réplicas por ponto); `analysis/resultados/sumario.json` |
+| Reexame | E1 a E8 (10 a 100 réplicas por ponto); `analysis/resultados/sumario.json` |
 | Selo | `runs/<timestamp>/` com `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
 | Ambiente | Python 3.14.10, `requirements.lock` (selado); a CI instala com `--require-hashes` |
 

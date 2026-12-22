@@ -47,7 +47,7 @@
 
 *Che cosa muove il tasso di fallback nel p99 di una mesh di inferenza edge–cloud simulata* (Codex Hash Research Report
 2026-09), in inglese e in portoghese (Brasile). L'articolo è depositato in un proprio record Zenodo; il PDF e il DOCX di
-ciascuna edizione entrano in [`docs/paper/`](docs/paper/) nella versione di questo repository che stampa quel DOI. Ogni
+ciascuna edizione entrano in `docs/paper/` nella versione di questo repository che stampa quel DOI. Ogni
 numero di abstract, tabelle e sezioni dei risultati è un'asserzione in
 [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). I lettori di spagnolo, italiano ed ebraico sono serviti
 dall'edizione inglese.
@@ -83,7 +83,7 @@ di git (commit [`7175369`](https://github.com/ulissesflores/cellular-inference-m
 | Simulatore | Modello a eventi discreti in Salabim: 10 veicoli inviano comandi vocali a un edge da 32 core; una frazione va al cloud |
 | Bracci | linea di base (30% di fallback, senza decodifica speculativa) e proposta (4,1% di fallback, ramo cloud speculativo, attestazione 2-su-3, caricamento dell'adattatore) |
 | Esecuzione canonica | 300 repliche x 3 scenari x 2 bracci; `output/results.json`, `output/raw_replicas.jsonl` |
-| Riesame | da E1 a E8 (da 20 a 100 repliche per punto); `analysis/resultados/sumario.json` |
+| Riesame | da E1 a E8 (da 10 a 100 repliche per punto); `analysis/resultados/sumario.json` |
 | Sigillo | `runs/<timestamp>/` con `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
 | Ambiente | Python 3.14.10, `requirements.lock` (sigillato); la CI installa con `--require-hashes` |
 

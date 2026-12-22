@@ -50,7 +50,7 @@
 ## המאמר
 
 *מה שיעור ההסטה לענן מזיז ב־p99 של רשת הסקה מדומה בין הקצה לענן* (Codex Hash Research Report 2026-09), באנגלית
-ובפורטוגזית (ברזיל). המאמר מופקד ברשומת Zenodo משלו; ה־PDF וה־DOCX של כל מהדורה נכנסים ל־[‎`docs/paper/`‎](docs/paper/)
+ובפורטוגזית (ברזיל). המאמר מופקד ברשומת Zenodo משלו; ה־PDF וה־DOCX של כל מהדורה נכנסים ל־‎`docs/paper/`‎
 בגרסת המאגר שמדפיסה את ה־DOI הזה. כל מספר בתקציר, בטבלאות ובפרקי התוצאות הוא קביעה ב־
 [‎`tests/test_paper_numbers.py`‎](tests/test_paper_numbers.py). קוראי עברית, ספרדית ואיטלקית מסתייעים במהדורה האנגלית.
 
@@ -82,7 +82,7 @@ git (commit [‎`7175369`‎](https://github.com/ulissesflores/cellular-inferenc
 | סימולטור | מודל אירועים בדידים ב־Salabim: 10 רכבים שולחים פקודות קוליות לקצה של 32 ליבות; חלק מהן עובר לענן |
 | זרועות | קו בסיס (30% הסטה, ללא פענוח ספקולטיבי) והמוצעת (4.1% הסטה, ענף ענן ספקולטיבי, אימות 2-מתוך-3, טעינת מתאם) |
 | הרצה קנונית | 300 שכפולים x 3 תרחישים x 2 זרועות; ‎`output/results.json`‎, ‎`output/raw_replicas.jsonl`‎ |
-| בחינה מחדש | E1 עד E8 (20 עד 100 שכפולים לנקודה); ‎`analysis/resultados/sumario.json`‎ |
+| בחינה מחדש | E1 עד E8 (10 עד 100 שכפולים לנקודה); ‎`analysis/resultados/sumario.json`‎ |
 | חותם | ‎`runs/<timestamp>/`‎ עם ‎`manifest.json`‎, ‎`checksums.sha256`‎, ‎`pip-freeze.txt`‎, ‎`run.log`‎ |
 | סביבה | Python 3.14.10, ‎`requirements.lock`‎ (חתום); ה־CI מתקין עם ‎`--require-hashes`‎ |
 

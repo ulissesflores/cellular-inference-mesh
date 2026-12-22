@@ -47,7 +47,7 @@
 
 *Qué mueve la tasa de contingencia en el p99 de una malla de inferencia borde–nube simulada* (Codex Hash Research
 Report 2026-09), en inglés y en portugués (Brasil). El artículo se deposita en su propio registro de Zenodo; el PDF y
-el DOCX de cada edición entran en [`docs/paper/`](docs/paper/) en la versión de este repositorio que imprime ese DOI.
+el DOCX de cada edición entran en `docs/paper/` en la versión de este repositorio que imprime ese DOI.
 Cada número de su resumen, tablas y secciones de resultados es una aserción en
 [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). Los lectores de español, italiano y hebreo son atendidos
 por la edición en inglés.
@@ -82,7 +82,7 @@ de arriba como compañero del paquete. Los archivos anteriores siguen en el hist
 | Simulador | Modelo de eventos discretos en Salabim: 10 vehículos envían comandos de voz a un borde de 32 núcleos; una fracción va a la nube |
 | Brazos | línea base (30 % de contingencia, sin decodificación especulativa) y propuesta (4,1 % de contingencia, rama de nube especulativa, atestación 2-de-3, carga de adaptador) |
 | Ejecución canónica | 300 réplicas x 3 escenarios x 2 brazos; `output/results.json`, `output/raw_replicas.jsonl` |
-| Reexamen | E1 a E8 (20 a 100 réplicas por punto); `analysis/resultados/sumario.json` |
+| Reexamen | E1 a E8 (10 a 100 réplicas por punto); `analysis/resultados/sumario.json` |
 | Sello | `runs/<timestamp>/` con `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
 | Entorno | Python 3.14.10, `requirements.lock` (sellado); la CI instala con `--require-hashes` |
 
