@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img src="assets/brand/banner-en-light.svg" width="100%" alt="Cellular Inference Mesh. The p99 was not saturated: it is the quantile of a mixture of two branches">
+  <img src="assets/brand/banner-en-light.svg" width="100%" alt="Cellular Inference Mesh. The edge was not saturated: the p99 is the quantile of a mixture of two branches">
 </picture>
 
 <h3>A discrete-event simulator of edge–cloud LLM inference, and the re-examination of the conjecture its earlier versions made.</h3>

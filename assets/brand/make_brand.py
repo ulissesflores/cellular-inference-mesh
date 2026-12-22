@@ -37,7 +37,7 @@ holds for the simulator only.
 Claim map ("no picture without a claim")
 ----------------------------------------
 - ``banner-<language>-<theme>.svg``: the thesis of the report (Codex Hash Research Report
-  2026-09): the p99 was not saturated; it is the quantile of a mixture of two branches (edge and
+  2026-09): the edge was not saturated; the p99 is the quantile of a mixture of two branches (edge and
   cloud). The icon is the project's own: the two branches join into one output. It is not the
   laboratory mark.
 - ``findings-<language>-<theme>.svg``: the four headline findings, in the simulator only.
@@ -136,7 +136,7 @@ TEXTOS = {
         "rtl": False,
         "banner": (
             "Cellular Inference Mesh",
-            "The p99 was not saturated: it is the quantile of a mixture of two branches",
+            "The edge was not saturated: the p99 is the quantile of a mixture of two branches",
             "What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh",
             "Codex Hash Research Report 2026-09",
         ),
@@ -173,7 +173,7 @@ TEXTOS = {
         "rtl": False,
         "banner": (
             "Cellular Inference Mesh",
-            "O p99 não estava saturado: é o quantil de uma mistura de dois ramos",
+            "A borda não estava saturada: o p99 é o quantil de uma mistura de dois ramos",
             "O que a taxa de contingência move no p99 de uma malha de inferência borda–nuvem "
             "simulada",
             "Codex Hash Research Report 2026-09",
@@ -211,7 +211,7 @@ TEXTOS = {
         "rtl": False,
         "banner": (
             "Cellular Inference Mesh",
-            "El p99 no estaba saturado: es el cuantil de una mezcla de dos ramas",
+            "El borde no estaba saturado: el p99 es el cuantil de una mezcla de dos ramas",
             "Qué mueve la tasa de contingencia en el p99 de una malla de inferencia "
             "borde–nube simulada",
             "Codex Hash Research Report 2026-09",
@@ -249,7 +249,7 @@ TEXTOS = {
         "rtl": False,
         "banner": (
             "Cellular Inference Mesh",
-            "Il p99 non era saturo: è il quantile di una miscela di due rami",
+            "L'edge non era saturo: il p99 è il quantile di una miscela di due rami",
             "Che cosa muove il tasso di ripiego nel p99 di una rete di inferenza edge–cloud "
             "simulata",
             "Codex Hash Research Report 2026-09",
@@ -287,7 +287,7 @@ TEXTOS = {
         "rtl": True,
         "banner": (
             "Cellular Inference Mesh",
-            "ה־p99 לא היה רווי: הוא הקוונטיל של תערובת של שני ענפים",
+            "הקצה לא היה רווי: ה־p99 הוא הקוונטיל של תערובת של שני ענפים",
             "מה שיעור ההסטה לענן מזיז ב־p99 של רשת הסקה מדומה בין הקצה לענן",
             "Codex Hash Research Report 2026-09",
         ),

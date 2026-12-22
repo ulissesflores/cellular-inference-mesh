@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img src="assets/brand/banner-it-light.svg" width="100%" alt="Cellular Inference Mesh. Il p99 non era saturo: è il quantile di una miscela di due rami">
+  <img src="assets/brand/banner-it-light.svg" width="100%" alt="Cellular Inference Mesh. L'edge non era saturo: il p99 è il quantile di una miscela di due rami">
 </picture>
 
 <h3>Un simulatore a eventi discreti dell'inferenza di LLM edge–cloud e il riesame della congettura formulata dalle sue versioni precedenti.</h3>

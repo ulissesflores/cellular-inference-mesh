@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img src="assets/brand/banner-es-light.svg" width="100%" alt="Cellular Inference Mesh. El p99 no estaba saturado: es el cuantil de una mezcla de dos ramas">
+  <img src="assets/brand/banner-es-light.svg" width="100%" alt="Cellular Inference Mesh. El borde no estaba saturado: el p99 es el cuantil de una mezcla de dos ramas">
 </picture>
 
 <h3>Un simulador de eventos discretos de inferencia de LLM borde–nube y el reexamen de la conjetura que formularon sus versiones anteriores.</h3>

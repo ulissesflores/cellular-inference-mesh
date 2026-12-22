@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img src="assets/brand/banner-he-light.svg" width="100%" alt="Cellular Inference Mesh. ה־p99 לא היה רווי: הוא הקוונטיל של תערובת של שני ענפים">
+  <img src="assets/brand/banner-he-light.svg" width="100%" alt="Cellular Inference Mesh. הקצה לא היה רווי: ה־p99 הוא הקוונטיל של תערובת של שני ענפים">
 </picture>
 
 <h3>סימולטור אירועים בדידים של הסקה של LLM בין הקצה לענן, ובחינה מחדש של ההשערה שגרסאותיו הקודמות העלו.</h3>
