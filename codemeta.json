@@ -12,7 +12,7 @@
   "codeRepository": "https://github.com/ulissesflores/cellular-inference-mesh",
   "issueTracker": "https://github.com/ulissesflores/cellular-inference-mesh/issues",
   "programmingLanguage": "Python",
-  "runtimePlatform": "Python 3.14",
+  "runtimePlatform": "Python 3.14 (sealed run 3.14.10); pyproject.toml accepts 3.12 or later",
   "operatingSystem": [
     "Linux",
     "macOS"
@@ -25,8 +25,6 @@
     "seaborn==0.13.2",
     "networkx==3.6.1",
     "pandas==3.0.2",
-    "pytest==9.0.3",
-    "ruff==0.5.7",
     "scienceplots==2.2.1"
   ],
   "developmentStatus": "active",
