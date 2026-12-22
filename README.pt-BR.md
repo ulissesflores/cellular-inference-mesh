@@ -99,11 +99,11 @@ python run_all.py --full --workers 13 # Trilha 2, cerca de 35 min com 13 process
 Fim esperado da primeira verificação:
 
 ```text
-seal 20261222T020937Z: 66 files, 0 mismatches, chain_head d72c5eb448fe6eb4c882fb8cfb4d46e4a0213f1780ca8cd0df52a03fa0510a32
+seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8797890fb7f25b719360e3d9540e74e7f371a654343
 ```
 
 Sem nenhuma configuração local: [abra o notebook de replicação no Colab](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
-(**Runtime -> Run all**). Contêiner: `docker build -t cellular-inference-mesh:0.4.0 . && docker run --rm cellular-inference-mesh:0.4.0`.
+(**Runtime -> Run all**). Contêiner: `docker build -t cellular-inference-mesh:0.4.1 . && docker run --rm cellular-inference-mesh:0.4.1`.
 
 ## Resultados
 
@@ -194,7 +194,7 @@ o botão "Cite this repository" do GitHub.
   title     = {{Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM
                inference and the re-examination of its saturation conjecture}},
   publisher = {Zenodo},
-  version   = {0.4.0},
+  version   = {0.4.1},
   doi       = {10.5281/zenodo.20108648},
   url       = {https://doi.org/10.5281/zenodo.20108648}
 }

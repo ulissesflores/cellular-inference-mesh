@@ -60,7 +60,7 @@ ROOT = Path(__file__).resolve().parent
 PROV = ROOT / "output" / "experiment_provenance.json"
 RES = ROOT / "analysis" / "resultados"
 SCHEMA = "cim-run-manifest/1"
-PACKAGE_VERSION = "0.4.0"
+PACKAGE_VERSION = "0.4.1"
 CANONICAL_SEED = 42
 EXPERIMENTS = ("E1", "E1b", "E2", "E3", "E4", "E5", "E6", "E7", "E8")
 # Stages that exist in the pipeline, in order; a run reports exercised/existing.

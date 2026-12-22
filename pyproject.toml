@@ -1,6 +1,6 @@
 [project]
 name = "cellular-inference-mesh"
-version = "0.4.0"
+version = "0.4.1"
 description = "Salabim discrete-event simulation of edge-cloud LLM inference under PACELC. Companion software of the article that re-examines the Saturated Pipeline Conjecture (Flores, 2026)."
 authors = [{name = "Carlos Ulisses Flores"}]
 license = "Apache-2.0"
@@ -44,7 +44,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==9.0.3", "ruff==0.17.8"]
-build = ["python-docx==1.2.0", "mistune==3.2.1"]
+build = ["python-docx==1.2.0", "mistune==3.4.0"]
 
 [project.urls]
 Repository = "https://github.com/ulissesflores/cellular-inference-mesh"

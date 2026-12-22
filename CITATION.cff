@@ -19,7 +19,7 @@ authors:
     given-names: "Carlos Ulisses"
     orcid: "https://orcid.org/0000-0002-6034-7765"
     affiliation: "Codex Hash Research Laboratory"
-version: "0.4.0"
+version: "0.4.1"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.20108648"
 repository-code: "https://github.com/ulissesflores/cellular-inference-mesh"

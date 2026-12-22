@@ -8,10 +8,10 @@
 # runs/) and the packages of requirements.lock, installed from hash-pinned files.
 #
 # Build and run:
-#   docker build -t cellular-inference-mesh:0.4.0 .
-#   docker run --rm cellular-inference-mesh:0.4.0                       # smoke test
-#   docker run --rm cellular-inference-mesh:0.4.0 python -m pytest      # test suite
-#   docker run --rm -v "$PWD/output:/app/output" cellular-inference-mesh:0.4.0 \
+#   docker build -t cellular-inference-mesh:0.4.1 .
+#   docker run --rm cellular-inference-mesh:0.4.1                       # smoke test
+#   docker run --rm cellular-inference-mesh:0.4.1 python -m pytest      # test suite
+#   docker run --rm -v "$PWD/output:/app/output" cellular-inference-mesh:0.4.1 \
 #       python -m src.main --replicates 300 --duration 1800 --workers 8
 #
 # Author: Carlos Ulisses Flores (Codex Hash Research Laboratory),
@@ -26,7 +26,7 @@ LABEL org.opencontainers.image.description="Discrete-event simulator of an edge-
 LABEL org.opencontainers.image.authors="Carlos Ulisses Flores (https://orcid.org/0000-0002-6034-7765)"
 LABEL org.opencontainers.image.source="https://github.com/ulissesflores/cellular-inference-mesh"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-LABEL org.opencontainers.image.version="0.4.0"
+LABEL org.opencontainers.image.version="0.4.1"
 
 WORKDIR /app
 

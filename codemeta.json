@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "identifier": "https://doi.org/10.5281/zenodo.20108648",
   "name": "Cellular Inference Mesh",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Discrete-event simulator (Salabim) of edge-cloud LLM inference for multilingual voice commands to autonomous guided vehicles, with the analysis package and the sealed-run harness of the companion article. Version 0.4.0 records that the Saturated Pipeline Conjecture the simulator was built to illustrate is not supported in the simulator: measured utilization is 0.59 to 0.74 and the p99 responds to the fallback rate.",
   "license": [
     "https://spdx.org/licenses/Apache-2.0",
