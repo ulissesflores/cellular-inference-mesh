@@ -1,60 +1,53 @@
-# =============================================================================
-# Cellular Inference Mesh — reproducible Docker image
-# =============================================================================
-# Purpose: containerize the Salabim discrete-event simulation so any machine
-# can run `pytest` and the canonical 300-replicate Monte-Carlo with bit-identical
-# outputs. The image pins Python to 3.14.4 to match `output/experiment_provenance.json`
-# and `requirements.txt`.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 #
-# Base image rationale: python:3.14-slim is ~75 MB compressed (vs ~370 MB for
-# python:3.14-bookworm) and includes a working glibc + ssl stack — sufficient
-# for NumPy/SciPy wheels. The Apple Silicon and x86-64 multi-arch manifests
-# from Docker Hub make this image portable across ARM64 macOS and amd64 Linux.
-# =============================================================================
+# Reproducible container for the cellular-inference-mesh simulator.
+#
+# Runs the test suite, the smoke simulation (default command) or the canonical 300-replicate
+# Monte-Carlo in the sealed environment: Python 3.14.10 (the interpreter of the sealed run in
+# runs/) and the packages of requirements.lock, installed from hash-pinned files.
+#
+# Build and run:
+#   docker build -t cellular-inference-mesh:0.4.0 .
+#   docker run --rm cellular-inference-mesh:0.4.0                       # smoke test
+#   docker run --rm cellular-inference-mesh:0.4.0 python -m pytest      # test suite
+#   docker run --rm -v "$PWD/output:/app/output" cellular-inference-mesh:0.4.0 \
+#       python -m src.main --replicates 300 --duration 1800 --workers 8
+#
+# Author: Carlos Ulisses Flores (Codex Hash Research Laboratory),
+# ORCID https://orcid.org/0000-0002-6034-7765.
+# Repository: https://github.com/ulissesflores/cellular-inference-mesh
 
-FROM python:3.14-slim
+# python:3.14.10-slim, multi-architecture index pinned by digest
+FROM python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 
-# OCI standard labels (https://github.com/opencontainers/image-spec).
 LABEL org.opencontainers.image.title="cellular-inference-mesh"
-LABEL org.opencontainers.image.description="Salabim discrete-event simulation of edge-cloud LLM inference under PACELC saturation"
-LABEL org.opencontainers.image.authors="Carlos Ulisses Flores <c.ulisses@gmail.com>"
+LABEL org.opencontainers.image.description="Discrete-event simulator of an edge-cloud inference mesh and the analysis that re-examines its saturation conjecture"
+LABEL org.opencontainers.image.authors="Carlos Ulisses Flores (https://orcid.org/0000-0002-6034-7765)"
 LABEL org.opencontainers.image.source="https://github.com/ulissesflores/cellular-inference-mesh"
-LABEL org.opencontainers.image.documentation="https://github.com/ulissesflores/cellular-inference-mesh/tree/main/docs"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-LABEL org.opencontainers.image.version="0.3.0"
-
-# git is needed at install time to support `pip install -e .` from VCS dependencies
-# if any are added in the future. Removed from /var/lib/apt/lists/ to shave layer size.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
+LABEL org.opencontainers.image.version="0.4.0"
 
 WORKDIR /app
 
-# ---------------------------------------------------------------------
-# Layer ordering: dependencies installed BEFORE source copy so the
-# requirements layer is cache-hit on most code edits. Bumping any
-# package version invalidates this layer (intentional cache-bust).
-# ---------------------------------------------------------------------
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+# Dependencies first (cache layer), every file checked against its SHA-256.
+COPY .github/requirements/ci.txt ./requirements-hashed.txt
+RUN python -m pip install --no-cache-dir --require-hashes --no-deps -r requirements-hashed.txt
 
-# Copy source artifacts. The .dockerignore excludes output/, colab/, docs/,
-# .venv/, __pycache__/, .pytest_cache/ to keep the image lean.
 COPY src/ ./src/
 COPY tests/ ./tests/
 COPY scripts/ ./scripts/
-COPY pyproject.toml CITATION.cff LICENSE README.md ./
+COPY analysis/ ./analysis/
+COPY output/ ./output/
+COPY runs/ ./runs/
+COPY run_all.py pyproject.toml CITATION.cff LICENSE README.md ./
 
-# PYTHONUNBUFFERED ensures real-time stdout/stderr (no buffering), which is
-# critical for `docker logs` to show progress during the ~31-min canonical run.
-# PYTHONPATH lets `python -m src.main` resolve without requiring `pip install -e .`.
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app
+    PYTHONPATH=/app \
+    MPLBACKEND=Agg
 
-# Default: smoke test (~30 s) — confirms the image is healthy.
-# To run the full canonical simulation (~31 min, 8 cores):
-#   docker run --rm -v $(pwd)/output:/app/output \
-#       cellular-inference-mesh:0.3.0 \
-#       python -m src.main --replicates 300 --duration 1800 --workers 8
+# Unprivileged user for the default command.
+RUN useradd --create-home --uid 10001 mesh && chown -R mesh /app
+USER mesh
+
 CMD ["python", "-m", "src.main", "--smoke"]

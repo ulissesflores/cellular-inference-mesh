@@ -1,10 +1,32 @@
-"""Isolated math tests — validations of canonical formulas.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Isolated tests of the canonical formulas.
 
-These tests do not depend on simulation.py or Salabim. They validate:
-- Speculative-decoding speedup (Leviathan, Kalman & Matias, ICML 2023)
-- Little's Law (Little, 1961)
-- KV-cache multiplicative composition (DeepSeek-V3 + Brandon CLA + Beltagy)
-- Combinatorial blast radius (MacCárthaigh, 2019)
+Purpose
+-------
+Validate, without ``simulation.py`` or Salabim: speculative-decoding speedup (Leviathan, Kalman and
+Matias, ICML 2023); Little's Law (Little, 1961); multiplicative KV-cache composition (DeepSeek-V3,
+Brandon CLA, Beltagy); combinatorial blast radius (MacCárthaigh, 2019); and default configuration values.
+
+Inputs
+------
+``src/config.py``.
+
+Outputs
+-------
+Pass or fail under pytest.
+
+Usage
+-----
+::
+
+    python -m pytest tests/test_math.py
+
+Status
+------
+Part of the test suite of the repository that the companion article (Codex Hash Research Report 2026-09) cites.
+
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
 """
 
 from __future__ import annotations
@@ -18,6 +40,7 @@ from src.config import (
 )
 
 # ---------- Speculative decoding (Leviathan, Kalman & Matias 2023) ----------
+
 
 def test_speculative_speedup_alpha_07_gamma_4_c_01():
     """Conservative case: alpha=0.7, gamma=4, c=0.1 -> ~1.98x."""
@@ -45,6 +68,7 @@ def test_speculative_speedup_perfect_drafter():
 
 # ---------- Little's Law (Little 1961) ----------
 
+
 def test_little_law_validation_pass():
     """lambda=2.0 ev/s * W=0.250 s -> L = 0.500. Tolerance 5%."""
     ok, err = little_law_check(2.0, 0.250, 0.50, tol=0.05)
@@ -69,6 +93,7 @@ def test_little_law_typical_addverb_load():
 
 
 # ---------- KV-cache multiplicative composition ----------
+
 
 def test_kv_cache_baseline_mha():
     """Llama 3 8B in Multi-Head Attention BF16 with 8K tokens ~ 134 MB."""
@@ -97,6 +122,7 @@ def test_kv_cache_mla_only_intermediate():
 
 # ---------- Combinatorial blast radius (MacCarthaigh, AWS Builders' Library) ----------
 
+
 def test_blast_radius_combinatorial_m8_k2():
     """For M=8 servers and k=2 replicas, simultaneous failure of 2 servers affects:
     P = C(2,2)/C(8,2) = 1/28 ~ 3.57%."""
@@ -121,6 +147,7 @@ def test_blast_radius_naive_no_shuffle():
 
 
 # ---------- Roofline / Bandwidth-Delay Product ----------
+
 
 def test_bdp_industrial_uplink():
     """Industrial BDP: 100 Mbps * RTT 80 ms = 1.0 MB.
@@ -150,6 +177,7 @@ def test_roofline_ddr5_5600_octa_channel():
 
 
 # ---------- ExperimentConfig reproducibility ----------
+
 
 def test_seed_42_canonical():
     """seed=42 default."""

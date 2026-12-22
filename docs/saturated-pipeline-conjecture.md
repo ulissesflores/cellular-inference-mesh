@@ -1,7 +1,7 @@
 # The Saturated Pipeline Conjecture
 
-> [!IMPORTANT]
-> Original theoretical contribution articulated to explain why empirical p99 latency reduction was modest (factor 1.1×) despite massive fallback-rate reduction (factor 7.3×) and cost-per-command reduction (factor 19.7×). The conjecture is **prescriptive**, not merely observational — it dictates which platform layers must be accelerated next.
+> [!WARNING]
+> **Status (0.4.0): a claim examined and not supported in the simulator.** The conjecture below is kept as originally written, as the record of the claim; the re-examination in Section 6 and in the article measures utilization of 0.59 to 0.74 (not 0.96) and a p99 that responds to the fallback rate.
 
 ## 1. Formal statement
 
@@ -40,7 +40,7 @@ $$
 
 ### Step 3 — Application to the empirical case
 
-Empirically: $W_{\text{obs}} = 1.29$ s vs $W_{\text{est}} = 0.25$ s (5× underestimation); $\rho_{\text{edge}} \approx 0.96$.
+Empirically: $W_{\text{obs}} = 1.29$ s vs $W_{\text{est}} = 0.25$ s (5× underestimation); $\rho_{\text{edge}} \approx 0.96$. *(Re-examined in 0.4.0: measured utilization is 0.59 (baseline) and 0.74 (proposed); 0.96 is reached only at 2.6 commands per second per vehicle. See Section 6.)*
 
 ### Step 4 — Substituting values
 
@@ -89,6 +89,21 @@ To reduce $\mathrm{p99}$ under edge saturation, the pipeline must **accelerate $
 - **Energy-aware routing** redistributes load across instances, reducing per-instance $\rho_{\text{edge}}$.
 
 The Conjecture is therefore **not merely observational — it is prescriptive**.
+
+## 6. Status after re-examination (version 0.4.0)
+
+The article *What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh* (Codex Hash Research Report 2026-09, Flores) reruns this simulator, reproduces the published results byte for byte and tests the claim above with counterfactual experiments (`analysis/`, E1 to E8). Every number below is locked by `tests/test_paper_numbers.py`. The claim is **not supported in the simulator**:
+
+| Statement in Sections 1 to 5 | What the rerun measures |
+|---|---|
+| Edge utilization near 0.96 (Step 3) | 0.595 (baseline) and 0.739 (proposed) at the canonical load of 2.0 commands per second per vehicle; 0.96 is reached only at 2.6 |
+| Saturation makes the p99 insensitive to the fallback rate | Baseline p99 falls 127 ms (7.3%) when fallback goes from 30% to 4.1%; queueing adds 0.2 ms (baseline) and 25 ms (proposed) to the p99 |
+| The 1.10 ratio shows insensitivity to fallback | The 1.10 ratio compares two arms: the net 163 ms is -230.5 ms (faster speculative cloud branch) +22.2 ms (attestation) +1.8 ms (language adapter) +43.7 ms (lower fallback inside the proposal) |
+| Mixture of quantiles (chord) approximates the p99 | The chord misestimates the baseline by 2% to 7%; the exact quantile of the mixture stays between the branch quantiles |
+| Figure in Section 3 validates the conjecture | The figure plots the chord formula itself, so it is not independent evidence |
+| Reduce p99 by accelerating the edge | Consistent with E8 (-327 ms and -222 ms with a faster edge), but this follows directly from service time and is not independent validation |
+
+Under real saturation (2.6 commands per second per vehicle, utilization 0.96) the p99 is 3,813 ms, 2,274 ms and 1,571 ms at 4.1%, 10% and 30% fallback: lowering fallback raises the p99, because the simulated cloud has no queue and relieves the edge. All of this holds for the simulator only; no production fleet was examined.
 
 ## References
 

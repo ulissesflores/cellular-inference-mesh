@@ -1,9 +1,31 @@
-"""Unit tests for src/main.py CLI runner aggregation logic.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Unit tests for the aggregation logic of the ``src/main.py`` command-line runner.
 
-Covers:
-- aggregate() with mean + 95% CI computation
-- _replica_worker() for parallel execution wrapper
-- CLI parsing (smoke tests)
+Purpose
+-------
+Cover ``aggregate()`` (mean and 95% confidence interval), ``_replica_worker()`` (wrapper for
+parallel execution) and a command-line smoke run.
+
+Inputs
+------
+The ``src`` package.
+
+Outputs
+-------
+Pass or fail under pytest.
+
+Usage
+-----
+::
+
+    python -m pytest tests/test_main.py
+
+Status
+------
+Part of the test suite of the repository that the companion article (Codex Hash Research Report 2026-09) cites.
+
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
 """
 
 from __future__ import annotations
@@ -22,8 +44,16 @@ from src.main import ARMS, SCENARIOS, _replica_worker, aggregate
 
 def test_aggregate_single_replica():
     """Aggregate with N=1 yields std=0 and ci95=0."""
-    replicas = [{"p50_ms": 100.0, "p95_ms": 200.0, "p99_ms": 300.0,
-                 "fallback_rate": 0.1, "cost_usd": 0.05, "energy_j": 1000.0}]
+    replicas = [
+        {
+            "p50_ms": 100.0,
+            "p95_ms": 200.0,
+            "p99_ms": 300.0,
+            "fallback_rate": 0.1,
+            "cost_usd": 0.05,
+            "energy_j": 1000.0,
+        }
+    ]
     agg = aggregate(replicas)
     assert agg["n_replicas"] == 1
     assert agg["p99_ms"]["mean"] == 300.0
@@ -34,12 +64,30 @@ def test_aggregate_single_replica():
 def test_aggregate_multiple_replicas_ci95():
     """Aggregate with N>1 computes std + ci95 = 1.96*std/sqrt(n)."""
     replicas = [
-        {"p99_ms": 1500.0, "fallback_rate": 0.30, "cost_usd": 0.08, "energy_j": 4500.0,
-         "p50_ms": 800.0, "p95_ms": 1300.0},
-        {"p99_ms": 1600.0, "fallback_rate": 0.32, "cost_usd": 0.082, "energy_j": 4600.0,
-         "p50_ms": 810.0, "p95_ms": 1320.0},
-        {"p99_ms": 1700.0, "fallback_rate": 0.28, "cost_usd": 0.079, "energy_j": 4400.0,
-         "p50_ms": 790.0, "p95_ms": 1280.0},
+        {
+            "p99_ms": 1500.0,
+            "fallback_rate": 0.30,
+            "cost_usd": 0.08,
+            "energy_j": 4500.0,
+            "p50_ms": 800.0,
+            "p95_ms": 1300.0,
+        },
+        {
+            "p99_ms": 1600.0,
+            "fallback_rate": 0.32,
+            "cost_usd": 0.082,
+            "energy_j": 4600.0,
+            "p50_ms": 810.0,
+            "p95_ms": 1320.0,
+        },
+        {
+            "p99_ms": 1700.0,
+            "fallback_rate": 0.28,
+            "cost_usd": 0.079,
+            "energy_j": 4400.0,
+            "p50_ms": 790.0,
+            "p95_ms": 1280.0,
+        },
     ]
     agg = aggregate(replicas)
     assert agg["n_replicas"] == 3
@@ -54,10 +102,22 @@ def test_aggregate_multiple_replicas_ci95():
 def test_aggregate_skips_missing_keys():
     """Aggregate ignores replicas missing a key (None values)."""
     replicas = [
-        {"p99_ms": 100.0, "fallback_rate": None, "cost_usd": 0.05, "energy_j": 1000.0,
-         "p50_ms": 50.0, "p95_ms": 80.0},
-        {"p99_ms": 110.0, "fallback_rate": 0.1, "cost_usd": 0.06, "energy_j": 1100.0,
-         "p50_ms": 55.0, "p95_ms": 90.0},
+        {
+            "p99_ms": 100.0,
+            "fallback_rate": None,
+            "cost_usd": 0.05,
+            "energy_j": 1000.0,
+            "p50_ms": 50.0,
+            "p95_ms": 80.0,
+        },
+        {
+            "p99_ms": 110.0,
+            "fallback_rate": 0.1,
+            "cost_usd": 0.06,
+            "energy_j": 1100.0,
+            "p50_ms": 55.0,
+            "p95_ms": 90.0,
+        },
     ]
     agg = aggregate(replicas)
     assert agg["n_replicas"] == 2
@@ -121,8 +181,16 @@ def test_main_smoke_via_cli(tmp_path):
 
 def test_aggregate_handles_zero_variance():
     """All-equal values → std=0, ci95=0."""
-    replicas = [{"p99_ms": 100.0, "fallback_rate": 0.1, "cost_usd": 0.05,
-                 "energy_j": 1000.0, "p50_ms": 50.0, "p95_ms": 80.0}] * 5
+    replicas = [
+        {
+            "p99_ms": 100.0,
+            "fallback_rate": 0.1,
+            "cost_usd": 0.05,
+            "energy_j": 1000.0,
+            "p50_ms": 50.0,
+            "p95_ms": 80.0,
+        }
+    ] * 5
     agg = aggregate(replicas)
     assert agg["p99_ms"]["std"] == 0.0
     assert agg["p99_ms"]["ci95"] == 0.0

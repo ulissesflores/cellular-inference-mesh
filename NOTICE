@@ -1,0 +1,22 @@
+Cellular inference mesh: a discrete-event simulator of edge-cloud LLM inference and the
+re-examination of its saturation conjecture. Replication package: simulator, analysis code,
+sealed outputs and tests.
+Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+
+Licenses (see LICENSES/):
+- Code and configuration (every .py, .sh, .ipynb, .tape, .yml and .toml file, the Dockerfile and
+  the requirement files: src/, analysis/, scripts/, tests/, colab/, assets/, run_all.py and
+  .github/): Apache-2.0 (LICENSES/Apache-2.0.txt; copy in LICENSE).
+- Text, tables, figures and derived data (docs/, the README files, REPRODUCIBILITY.md, the
+  outputs under output/, analysis/resultados/, analysis/figures/ and runs/): CC-BY-4.0
+  (LICENSES/CC-BY-4.0.txt).
+- Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's
+  original file, and assets/brand/lab-lockup-dark.png, derived from it by
+  assets/brand/make_brand.py): all rights reserved; outside the Apache-2.0 and CC-BY-4.0
+  licenses. The README art drawn by code (banner and finding cards) is CC-BY-4.0.
+
+Files that are not edited to carry a header (the simulator under src/, whose SHA-256 values are
+recorded in output/experiment_provenance.json; the pre-registered hypotheses in
+analysis/HIPOTESES-ANTES-DE-E2-E3.md; documents whose line numbers the article cites) are
+covered file by file in REUSE.toml (https://reuse.software); `reuse lint` checks the policy.
+docs/code-reference.md describes every one of them.

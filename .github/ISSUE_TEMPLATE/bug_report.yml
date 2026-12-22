@@ -15,7 +15,7 @@ body:
     attributes:
       label: Summary
       description: One-sentence description of the bug.
-      placeholder: "pytest test_reproducibility fails with seed=42 on Python 3.14.4 / Ubuntu 24.04."
+      placeholder: "pytest test_reproducibility fails with seed=42 on Python 3.14.10 / Ubuntu 24.04."
     validations:
       required: true
 
@@ -27,9 +27,9 @@ body:
       placeholder: |
         git clone https://github.com/ulissesflores/cellular-inference-mesh.git
         cd cellular-inference-mesh
-        python -m venv .venv && source .venv/bin/activate
-        pip install -e ".[dev]"
-        pytest -q
+        python3.14 -m venv .venv && source .venv/bin/activate
+        pip install --require-hashes --no-deps -r .github/requirements/ci.txt
+        pytest
       render: bash
     validations:
       required: true
@@ -64,7 +64,7 @@ body:
     id: python
     attributes:
       label: Python version
-      placeholder: "3.14.4"
+      placeholder: "3.14.10"
     validations:
       required: true
 

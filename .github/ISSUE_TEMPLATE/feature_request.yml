@@ -54,7 +54,7 @@ body:
     id: references
     attributes:
       label: Anchor references (DOI mandatory when one exists)
-      description: One reference per line in AGTU author-date format with DOI.
+      description: One reference per line in APA 7 format with DOI.
       render: text
 
   - type: checkboxes

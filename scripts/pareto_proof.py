@@ -1,42 +1,50 @@
-"""Computational verification of Theorem — Pareto-efficiency of the Cellular
-Inference Mesh composition.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Computational check of the Pareto-efficiency theorem of the mesh composition.
 
-Enumerates the 2^9 = 512 sub-compositions of the 9 integrated techniques
-(6 core + 3 platform enablers) and verifies computationally that the
-complete composition is Pareto-efficient over the five-axis metric space
-(p99, fallback, cost, blast radius, energy). The hard constraint that
-`t6` (payload-gated verifiable commands) is mandatory for operational
-safety reduces the search space to 256 valid sub-compositions.
+Purpose
+-------
+Enumerate the 2^9 = 512 sub-compositions of the 9 integrated techniques (6 core and 3
+platform enablers) and check that the complete composition is Pareto-efficient over the five
+metrics (p99, fallback, cost, blast radius, energy). The hard constraint that ``t6``
+(payload-gated verifiable commands) is mandatory for operational safety leaves 256 valid
+sub-compositions. The check is extended to seven external architectures taken from the
+LLM-serving literature (Splitwise, DistServe, Mooncake, Sarathi-Serve, vLLM, EAGLE-3 and the
+mesh without enablers): the proposed composition dominates 6 of 7 and is incomparable with
+EAGLE-3 in single-request analytical latency only. A Monte-Carlo sensitivity analysis (1000
+realizations, factors multiplied by Uniform[0.80, 1.25]) confirms 100% robustness of the result.
+Reproduces the argument of ``docs/theorem.md``. The seed is fixed; the output JSON includes
+the verification timestamp.
 
-The verification is extended to seven external concrete architectures
-extracted from tier-1 LLM-serving literature (Splitwise, DistServe,
-Mooncake, Sarathi-Serve, vLLM, EAGLE-3, Cellular-without-enablers),
-confirming that the proposed composition Pareto-dominates 6 of 7 and
-remains Pareto-incomparable with EAGLE-3 in single-request analytical
-latency only.
+Reference: Recasens, P. G. et al. (2024). "Towards Pareto Optimal Throughput in Small
+Language Model Serving". EuroSys 2024 ML4Sys Workshop.
+https://doi.org/10.1145/3642970.3655832
 
-A Monte-Carlo sensitivity analysis (1000 realizations, +/-20% perturbation
-on `f_ij` factors) confirms 100% robustness of the result.
+Inputs
+------
+None; the multiplicative factors are written in the script.
 
-Reproduces the formal proof in `docs/theorem.md`. Deterministic seed
-ensures bit-identical output JSON across runs.
+Outputs
+-------
+``output/pareto_proof.json`` (verification, sensitivity, comparisons) and a report on stdout.
 
-Outputs:
-    output/pareto_proof.json — verification result, sensitivity, comparisons.
+Usage
+-----
+::
 
-Usage:
     python scripts/pareto_proof.py
 
-References:
-    - Recasens, P. G. et al. (2024). 'Towards Pareto Optimal Throughput in
-      Small Language Model Serving'. EuroSys 2024 ML4Sys Workshop.
-      <https://doi.org/10.1145/3642970.3655832>
+Status
+------
+Supporting script of the package (version 0.3.x line), outside the analysis experiments of the companion article (Codex Hash Research Report 2026-09).
+Analytical model with calibrated factors, not a simulation result.
+
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
 """
 
 from __future__ import annotations
 
 __author__ = "Carlos Ulisses Flores"
-__email__ = "c.ulisses@gmail.com"
 __orcid__ = "0000-0002-6034-7765"
 __license__ = "Apache-2.0"
 
@@ -88,7 +96,7 @@ EXTERNAL_ARCH_FACTORS = {
     "Splitwise_ISCA24": [0.71, 1.00, 0.80, 1.00, 1.00],
     # DistServe (Zhong et al., OSDI 2024): 7.4x goodput. Goodput != p99.
     # Conservative: assume PD-disagg improves p99 marginally (-15%).
-    "DistServe_OSDI24":  [0.85, 1.00, 0.85, 1.00, 1.00],
+    "DistServe_OSDI24": [0.85, 1.00, 0.85, 1.00, 1.00],
     # Mooncake (Qin et al., FAST 2025 Best Paper): paper focuses on KVCache reuse,
     # not single-request p99. Conservative: -10% p99, -25% cost (capacity proxy).
     "Mooncake_FAST2025": [0.90, 1.00, 0.75, 1.00, 1.00],
@@ -98,7 +106,7 @@ EXTERNAL_ARCH_FACTORS = {
     # vLLM (Kwon et al., SOSP 2023): 2-4x throughput. Conservative -15% p99.
     "vLLM_PagedAttention": [0.85, 1.00, 0.85, 1.00, 1.00],
     # EAGLE-3 (Li et al., NeurIPS 2025): 6.5x E2E speedup over autoregressive baseline.
-    "EAGLE3_NeurIPS25": [1.0/6.5, 1.00, 1.00, 1.00, 0.85],
+    "EAGLE3_NeurIPS25": [1.0 / 6.5, 1.00, 1.00, 1.00, 0.85],
     # Cellular without enablers: subset {t1..t6} of OUR factors — transparent
     "Cellular_no_enablers_subset": None,
 }
@@ -115,15 +123,21 @@ S_BASELINE = np.array([1740.0, 0.30, 0.0809, 0.25, 8.5])
 FACTORS = np.array(
     [
         # [e1_p99, e2_fb, e3_cost, e4_blast, e5_energy]
-        [1.00, 0.33, 0.50, 1.00, 1.00],   # t1 federated multi-LoRA
-        [0.77, 1.00, 0.50, 1.00, 0.83],   # t2 KV reduction (38x impacts concurrency + memory)
-        [0.83, 0.25, 0.25, 1.00, 0.67],   # t3 speculative gating (4.38x)
-        [0.43, 1.00, 1.00, 1.00, 1.00],   # t4 PD-disagg (2.35x on the fallback path; global approximation)
+        [1.00, 0.33, 0.50, 1.00, 1.00],  # t1 federated multi-LoRA
+        [0.77, 1.00, 0.50, 1.00, 0.83],  # t2 KV reduction (38x impacts concurrency + memory)
+        [0.83, 0.25, 0.25, 1.00, 0.67],  # t3 speculative gating (4.38x)
+        [
+            0.43,
+            1.00,
+            1.00,
+            1.00,
+            1.00,
+        ],  # t4 PD-disagg (2.35x on the fallback path; global approximation)
         [1.00, 1.00, 1.00, 0.143, 1.00],  # t5 shuffle (25% -> 3.57% = 7x)
-        [1.00, 1.00, 1.00, 1.00, 1.00],   # t6 payload-gating (binary; HARD CONSTRAINT)
-        [0.99, 1.00, 1.00, 1.00, 0.87],   # t7 P4 in-network (-5..-10 ms; -15% energy ASR/lang ID)
-        [0.77, 1.00, 0.67, 1.00, 1.00],   # t8 CXL pool (3.8-6.5x vs RDMA -> prefill reduction)
-        [1.00, 0.91, 0.77, 1.00, 0.70],   # t9 energy-aware routing (>30% energy reduction; 23% cost)
+        [1.00, 1.00, 1.00, 1.00, 1.00],  # t6 payload-gating (binary; HARD CONSTRAINT)
+        [0.99, 1.00, 1.00, 1.00, 0.87],  # t7 P4 in-network (-5..-10 ms; -15% energy ASR/lang ID)
+        [0.77, 1.00, 0.67, 1.00, 1.00],  # t8 CXL pool (3.8-6.5x vs RDMA -> prefill reduction)
+        [1.00, 0.91, 0.77, 1.00, 0.70],  # t9 energy-aware routing (>30% energy reduction; 23% cost)
     ]
 )
 
@@ -132,7 +146,18 @@ T6_IDX = 5
 
 
 def score(subset: tuple[int, ...]) -> np.ndarray:
-    """Compute score (e1, e2, e3, e4, e5) for a subset of techniques (0-indexed)."""
+    """Compute the five-metric score of a subset of techniques.
+
+    Parameters
+    ----------
+    subset : tuple of int
+        Zero-based technique indices.
+
+    Returns
+    -------
+    numpy.ndarray
+        Baseline multiplied by the factors of the subset.
+    """
     if not subset:
         return S_BASELINE.copy()
     factors = FACTORS[list(subset)]
@@ -141,17 +166,41 @@ def score(subset: tuple[int, ...]) -> np.ndarray:
 
 
 def is_valid(subset: tuple[int, ...]) -> bool:
-    """Sub-composition is valid only if it includes t6 (operational-safety constraint)."""
+    """Tell whether a sub-composition includes ``t6`` (operational-safety constraint).
+
+    Parameters
+    ----------
+    subset : tuple of int
+        Zero-based technique indices.
+
+    Returns
+    -------
+    bool
+        True if valid.
+    """
     return T6_IDX in subset
 
 
 def dominates(s1: np.ndarray, s2: np.ndarray, eps: float = 1e-9) -> bool:
-    """True iff s1 Pareto-dominates s2 (all <=, at least one strictly <)."""
+    """Tell whether ``s1`` Pareto-dominates ``s2`` (all lower or equal, at least one strictly lower).
+
+    Parameters
+    ----------
+    s1, s2 : numpy.ndarray
+        Score vectors; smaller is better.
+    eps : float, optional
+        Numerical tolerance.
+
+    Returns
+    -------
+    bool
+        True if ``s1`` dominates.
+    """
     return bool(np.all(s1 <= s2 + eps) and np.any(s1 < s2 - eps))
 
 
 def main() -> None:
-    """Enumerate all 2^9 sub-compositions and verify Theorem."""
+    """Enumerate all sub-compositions, verify the theorem and write the result."""
     n = len(TECHNIQUES)
     full = tuple(range(n))
     full_score = score(full)
@@ -178,9 +227,7 @@ def main() -> None:
     non_dominated: list[tuple[tuple[int, ...], np.ndarray]] = []
     for sub, s in scores_dict.items():
         is_dominated = any(
-            dominates(s_other, s)
-            for sub_other, s_other in scores_dict.items()
-            if sub_other != sub
+            dominates(s_other, s) for sub_other, s_other in scores_dict.items() if sub_other != sub
         )
         if not is_dominated:
             non_dominated.append((sub, s))
@@ -198,11 +245,13 @@ def main() -> None:
     print()
     print("Baseline score (no technique):", S_BASELINE.tolist())
     print("Full-composition score:        ", full_score.tolist())
-    print(f"  Reductions vs baseline:       p99={S_BASELINE[0]/full_score[0]:.2f}x | "
-          f"fb={S_BASELINE[1]/full_score[1]:.2f}x | "
-          f"cost={S_BASELINE[2]/full_score[2]:.2f}x | "
-          f"blast={S_BASELINE[3]/full_score[3]:.2f}x | "
-          f"energy={S_BASELINE[4]/full_score[4]:.2f}x")
+    print(
+        f"  Reductions vs baseline:       p99={S_BASELINE[0] / full_score[0]:.2f}x | "
+        f"fb={S_BASELINE[1] / full_score[1]:.2f}x | "
+        f"cost={S_BASELINE[2] / full_score[2]:.2f}x | "
+        f"blast={S_BASELINE[3] / full_score[3]:.2f}x | "
+        f"energy={S_BASELINE[4] / full_score[4]:.2f}x"
+    )
     print()
     print(f"Sub-compositions Pareto-dominating the full composition: {len(dominators_of_full)}")
     if dominators_of_full:
@@ -224,7 +273,9 @@ def main() -> None:
     print(f"  Empirical Addverb:       {empirical_proposed.tolist()}")
     print()
     # Empirical/analytical ratio (energy excluded; not measured empirically)
-    for j, (model_v, emp_v, name) in enumerate(zip(full_score[:4], empirical_proposed[:4], AXES[:4])):
+    for j, (model_v, emp_v, name) in enumerate(
+        zip(full_score[:4], empirical_proposed[:4], AXES[:4])
+    ):
         ratio = float(emp_v) / float(model_v) if model_v else float("nan")
         print(f"  {name}: analytical={model_v:.4f} | empirical={emp_v:.4f} | ratio={ratio:.3f}")
     print()
@@ -246,6 +297,18 @@ def main() -> None:
 
         # Recompute scores under perturbed factors
         def perturbed_score(subset: tuple[int, ...]) -> np.ndarray:
+            """Compute the score of a subset under the perturbed factors.
+
+            Parameters
+            ----------
+            subset : tuple of int
+                Zero-based technique indices.
+
+            Returns
+            -------
+            numpy.ndarray
+                Score vector.
+            """
             if not subset:
                 return S_BASELINE.copy()
             factors = perturbed[list(subset)]
@@ -297,31 +360,47 @@ def main() -> None:
             "relation": relation,
         }
         print(f"  {arch_name:30s} -> {relation}")
-        print(f"    score: p99={arch_score[0]:.0f}ms fb={arch_score[1]:.4f} cost=${arch_score[2]:.5f} blast={arch_score[3]:.4f} J={arch_score[4]:.2f}")
+        print(
+            f"    score: p99={arch_score[0]:.0f}ms fb={arch_score[1]:.4f} cost=${arch_score[2]:.5f} blast={arch_score[3]:.4f} J={arch_score[4]:.2f}"
+        )
 
     # Global Pareto frontier = CIM-PCE + architectures that CIM-PCE does NOT dominate
-    arch_not_dominated_count = sum(1 for r in external_results.values() if not r["cim_pce_dominates"])
+    arch_not_dominated_count = sum(
+        1 for r in external_results.values() if not r["cim_pce_dominates"]
+    )
     print()
-    print(f"External architectures dominated by CIM-PCE: "
-          f"{sum(1 for r in external_results.values() if r['cim_pce_dominates'])}/{len(EXTERNAL_ARCH_FACTORS)}")
-    print(f"External architectures Pareto-incomparable: {arch_not_dominated_count - sum(1 for r in external_results.values() if r['dominates_cim_pce'])}")
-    print(f"External architectures dominating CIM-PCE: {sum(1 for r in external_results.values() if r['dominates_cim_pce'])}")
+    print(
+        f"External architectures dominated by CIM-PCE: "
+        f"{sum(1 for r in external_results.values() if r['cim_pce_dominates'])}/{len(EXTERNAL_ARCH_FACTORS)}"
+    )
+    print(
+        f"External architectures Pareto-incomparable: {arch_not_dominated_count - sum(1 for r in external_results.values() if r['dominates_cim_pce'])}"
+    )
+    print(
+        f"External architectures dominating CIM-PCE: {sum(1 for r in external_results.values() if r['dominates_cim_pce'])}"
+    )
 
     # Extended conclusion
     if not any(r["dominates_cim_pce"] for r in external_results.values()):
-        print("  OK THEOREM EXTENDED: CIM-PCE is not Pareto-dominated by any external architecture tested")
+        print(
+            "  OK THEOREM EXTENDED: CIM-PCE is not Pareto-dominated by any external architecture tested"
+        )
     else:
         print("  WARN Theorem EXTENDED falsified by external architecture(s)")
 
     print()
     print(f"Sensitivity analysis ({N_MC} Monte-Carlo realizations, +/-20% perturbation on f_ij):")
-    print(f"  Realizations where the full composition stayed Pareto-optimal: "
-          f"{N_MC - sensitivity_dominance_count}/{N_MC} ({100*sensitivity_robust_fraction:.2f}%)")
+    print(
+        f"  Realizations where the full composition stayed Pareto-optimal: "
+        f"{N_MC - sensitivity_dominance_count}/{N_MC} ({100 * sensitivity_robust_fraction:.2f}%)"
+    )
     print(f"  Total Pareto-dominance evaluations: {sensitivity_total_subsets_evaluated}")
     if sensitivity_robust_fraction == 1.0:
         print("  OK Theorem ROBUST under +/-20% perturbations")
     else:
-        print(f"  WARN Theorem falsified in {sensitivity_dominance_count} realizations - investigate")
+        print(
+            f"  WARN Theorem falsified in {sensitivity_dominance_count} realizations - investigate"
+        )
     print()
 
     # Persist result to JSON
@@ -356,8 +435,7 @@ def main() -> None:
                 "blast_radius": 0.0357,
             },
             "ratio_empirical_vs_analytical": {
-                AXES[j]: float(empirical_proposed[j]) / float(full_score[j])
-                for j in range(4)
+                AXES[j]: float(empirical_proposed[j]) / float(full_score[j]) for j in range(4)
             },
         },
         "techniques": TECHNIQUES,
