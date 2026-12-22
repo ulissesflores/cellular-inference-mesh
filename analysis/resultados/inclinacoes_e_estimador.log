@@ -1,0 +1,8 @@
+inclinacoes em ms por ponto percentual de contingencia
+baseline  pi=0.041  Eq.(3)=  12.70  dif.finita=  13.00
+baseline  pi=0.300  Eq.(3)=   2.76  dif.finita=   2.49
+baseline  corda (E1b) = 3.08
+proposed  pi=0.041  Eq.(3)=  -0.68  dif.finita=  -0.56
+proposed  pi=0.300  Eq.(3)=  -0.92  dif.finita=  -1.02
+proposed  corda (E1b) = -1.79
+estimador: R6 media 0.11 max 0.87 ms; R7 media 0.11 max 0.34 ms (n=40)

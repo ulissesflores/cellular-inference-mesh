@@ -87,7 +87,7 @@ The flow guarantees the following invariants by construction:
 
 - Quantitative bounds for each layer: see [`proofs.md`](./proofs.md) (Propositions 1–9).
 - Pareto-efficiency of the complete composition: see [`theorem.md`](./theorem.md).
-- Why empirical p99 reduction is modest despite all the techniques: see [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md).
+- The original explanation of why the empirical p99 reduction is modest, re-examined in 0.4.0 and not supported in the simulator: see [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md), Section 6.
 - SHA-256 audit chain for reproducibility: see [`hash-chain.md`](./hash-chain.md).
 
 ## References

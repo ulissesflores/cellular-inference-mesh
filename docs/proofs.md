@@ -12,7 +12,7 @@
 | 3 | Speculative speedup (Leviathan formula, $\alpha = 0.9$) | $4.38\times$ | ✅ analytically proven |
 | 4 | Cloud-fallback rate reduction | $7.3\times$ | ✅ empirically validated |
 | 5 | Cost-per-command reduction | $19.9\times$ | ✅ empirically validated |
-| 6 | Modest p99 reduction explained by Saturated Pipeline Conjecture | $1.1\times$ | ✅ corollary |
+| 6 | Modest p99 reduction attributed to the Saturated Pipeline Conjecture | $1.1\times$ | ⚠️ examined, not supported in the simulator (0.4.0) |
 | 7 | P4 in-network NLU latency saving | 5–10 ms | △ empirical validation pending |
 | 8 | CXL 3.0 KV pool capacity uplift | +30% batch / 7.5× util | △ empirical validation pending |
 | 9 | Energy-aware routing as a fifth Pareto axis | $J/\text{cmd}$ minimized | △ empirical validation pending |
@@ -167,9 +167,12 @@ with $C_{\text{edge}} \approx \$0.001$ and $c_{\text{tok}} \approx \$0.26$ repro
 
 ---
 
-## Proposition 6 — Modest p99 reduction (1.1×) as a corollary of the Saturated Pipeline Conjecture
+## Proposition 6 — Modest p99 reduction (1.1×) attributed to the Saturated Pipeline Conjecture
 
-**Statement.** The observed p99 latency reduction ($1740 \to 1576$ ms, factor $1.10\times$) is **explained** *post hoc* by the **Saturated Pipeline Conjecture** (cf. [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md)) under the empirical regime $L_{\text{edge}} \approx L_{\text{cloud}}$. The Conjecture is articulated after the modest empirical observation; broad predictive validity is an open direction.
+> [!WARNING]
+> **Status (0.4.0).** The derivation below is kept as originally written. The re-examination (Section 6 of [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md)) measures utilization of 0.59 to 0.74 instead of the assumed saturation, and shows the 1.10 ratio comes mainly from the faster cloud branch of the proposal (speculative decoding), not from insensitivity to fallback. This proposition is therefore not supported in the simulator.
+
+**Statement.** The observed p99 latency reduction ($1740 \to 1576$ ms, factor $1.10\times$) was **attributed** *post hoc* to the **Saturated Pipeline Conjecture** (cf. [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md)) under the empirical regime $L_{\text{edge}} \approx L_{\text{cloud}}$. The Conjecture is articulated after the modest empirical observation; broad predictive validity is an open direction.
 
 **Proof sketch.** Applying the mixture model:
 

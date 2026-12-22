@@ -1,4 +1,32 @@
-"""Smoke tests + Little's Law verification."""
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Smoke tests of the simulator and Little's Law check.
+
+Purpose
+-------
+Check the speculative speedup formula, Little's Law, short replicates of both arms, the partition
+scenario and determinism under a fixed seed.
+
+Inputs
+------
+``src/config.py`` and ``src/simulation.py``.
+
+Outputs
+-------
+Pass or fail under pytest.
+
+Usage
+-----
+::
+
+    python -m pytest tests/test_simulation.py
+
+Status
+------
+Part of the test suite of the repository that the companion article (Codex Hash Research Report 2026-09) cites.
+
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
+"""
 
 from __future__ import annotations
 
@@ -26,12 +54,14 @@ def test_speculative_speedup_canonical():
 
 
 def test_little_law_check_pass():
+    """A consistent (lambda, W, L) triple is accepted."""
     ok, err = little_law_check(2.0, 0.250, 0.50, tol=0.05)
     assert ok
     assert err < 1e-9
 
 
 def test_little_law_check_fail():
+    """An observed L far from lambda times W is rejected."""
     ok, err = little_law_check(2.0, 0.250, 5.0, tol=0.05)
     assert not ok
     assert err > 0.5
@@ -46,6 +76,7 @@ def test_smoke_baseline_nominal():
 
 
 def test_smoke_proposed_nominal():
+    """One 60 s proposed replicate completes with a low fallback rate."""
     cfg = ExperimentConfig(sim_duration_s=60.0, n_replicates=1, scenario="nominal")
     summary = run_replica(cfg, proposed=True, replica_seed=42)
     assert summary["n_events"] > 0

@@ -1,27 +1,38 @@
-"""Regenerate `docs/hash-chain.md` from `output/experiment_provenance.json`.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Regenerate ``docs/hash-chain.md`` from ``output/experiment_provenance.json``.
 
-The human-readable hash-chain document is rendered from a Jinja-style
-string template populated with the canonical machine-readable record
-produced by `gen_provenance.py`. This separation guarantees that the
-two artifacts are never out of sync — the JSON is the source of truth,
-the Markdown is a derived view.
+Purpose
+-------
+Render the human-readable hash-chain document from a string template filled with the record
+produced by ``gen_provenance.py``. The JSON is the source of truth and the Markdown a derived
+view, so the two do not drift.
 
-Usage:
-    # 1. Refresh the JSON (must run after any source-file change).
+Inputs
+------
+``output/experiment_provenance.json``.
+
+Outputs
+-------
+``docs/hash-chain.md`` (overwritten). Exit code 1 if the JSON is missing.
+
+Usage
+-----
+Refresh the JSON first (required after any source change), then render::
+
     python scripts/gen_provenance.py
-    # 2. Render the Markdown view from the refreshed JSON.
     python scripts/regen_hash_chain.py
 
-Outputs:
-    docs/hash-chain.md (overwritten in place).
+Status
+------
+Maintenance script of the sealed package; produces documentation only.
 
-Exit codes: 0 on success; 1 if `output/experiment_provenance.json` is missing.
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
 """
 
 from __future__ import annotations
 
 __author__ = "Carlos Ulisses Flores"
-__email__ = "c.ulisses@gmail.com"
 __orcid__ = "0000-0002-6034-7765"
 __license__ = "Apache-2.0"
 
@@ -215,7 +226,18 @@ python scripts/regen_hash_chain.py
 
 
 def _render_source_rows(source_hashes: dict[str, str]) -> str:
-    """Render the source-file hash table rows in deterministic order."""
+    """Render the source-file hash table rows in a fixed order.
+
+    Parameters
+    ----------
+    source_hashes : dict of str to str
+        File name under ``src/`` to SHA-256.
+
+    Returns
+    -------
+    str
+        Markdown table rows.
+    """
     order = ["__init__.py", "config.py", "simulation.py", "main.py", "report.py"]
     rows = []
     for fn in order:
@@ -225,7 +247,18 @@ def _render_source_rows(source_hashes: dict[str, str]) -> str:
 
 
 def _render_package_rows(packages: dict[str, str]) -> str:
-    """Render the dependency-version table rows in alphabetical order."""
+    """Render the dependency table rows in alphabetical order.
+
+    Parameters
+    ----------
+    packages : dict of str to str
+        Package name to version.
+
+    Returns
+    -------
+    str
+        Markdown table rows.
+    """
     rows = []
     for name in sorted(packages):
         rows.append(f"| {name} | `{packages[name]}` |")
@@ -233,11 +266,10 @@ def _render_package_rows(packages: dict[str, str]) -> str:
 
 
 def main() -> None:
-    """Render `docs/hash-chain.md` from `output/experiment_provenance.json`."""
+    """Render the Markdown document; exit with code 1 if the provenance JSON is missing."""
     if not _PROVENANCE.exists():
         print(
-            f"ERROR: {_PROVENANCE} not found. "
-            "Run `python scripts/gen_provenance.py` first.",
+            f"ERROR: {_PROVENANCE} not found. Run `python scripts/gen_provenance.py` first.",
             file=sys.stderr,
         )
         sys.exit(1)

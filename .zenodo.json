@@ -1,12 +1,12 @@
 {
   "upload_type": "software",
-  "title": "Cellular Inference Mesh: Salabim DES of edge-cloud LLM inference under PACELC saturation",
-  "version": "0.3.2",
-  "description": "Discrete-event simulation in Salabim of the Cellular Inference Mesh edge-cloud architecture for industrial multilingual AGV voice command processing under PACELC. Implements 300 Monte-Carlo replicates over 3 scenarios and 2 arms for 1800 simulated seconds, with parametric variation per replicate over realistic operational ranges. Verifies the Pareto-Efficiency Theorem (over 5 axes against 256 sub-compositions and 7 external architectures) and articulates the Saturated Pipeline Conjecture, which explains the structural insensitivity of percentile-99 latency to fallback-rate reductions under edge saturation. Reproducibility guaranteed via SHA-256 hash chain, seed_canonical=42, 53 pytest tests with bit-parity.",
+  "title": "Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM inference and the re-examination of its saturation conjecture",
+  "version": "0.4.0",
+  "description": "Discrete-event simulation in Salabim of an edge-cloud architecture for industrial multilingual AGV voice commands under PACELC. Implements 300 Monte-Carlo replicates over 3 scenarios and 2 arms for 1800 simulated seconds (seed 42; replicates vary by seed only), the analysis package (non-invasive instrumentation, experiments E1 to E8) and a sealed-run harness (run_all.py, runs/<timestamp>/manifest.json). Version 0.4.0 records that the Saturated Pipeline Conjecture, which attributed the modest p99 reduction (1.10x) to edge saturation (utilization near 0.96), is not supported in the simulator: measured utilization is 0.59 to 0.74 and the p99 responds to the fallback rate. Results hold for the simulator only. Reproducibility: SHA-256 hash chain, seed_canonical=42, 69 pytest tests locking the headline and table numbers of the companion article.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
-      "affiliation": "Independent researcher",
+      "affiliation": "Codex Hash Research Laboratory",
       "orcid": "0000-0002-6034-7765"
     }
   ],
@@ -27,7 +27,12 @@
     "reproducibility"
   ],
   "language": "eng",
-  "publication_date": "2026-05-10",
-  "notes": "Bit-parity verified: re-execution under seed_canonical=42 produces SHA-256 hashes identical to docs/hash-chain.md. See test_reproducibility for the cross-check.",
-  "doi": "10.5281/zenodo.20108648"
+  "notes": "Code and configuration: Apache-2.0. Text, tables, figures and derived data: CC BY 4.0 (NOTICE, REUSE.toml). Bit parity: re-execution under seed_canonical=42 reproduces the SHA-256 of output/results.json and output/raw_replicas.jsonl recorded in output/experiment_provenance.json (tests/test_integrity.py); every number of the companion article is locked by tests/test_paper_numbers.py; python run_all.py --verify-seal runs/<timestamp> recomputes the sealed run.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ulissesflores/cellular-inference-mesh",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
 }

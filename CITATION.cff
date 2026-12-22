@@ -1,24 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this software in research, please cite it as below."
-title: "Cellular Inference Mesh: Salabim discrete-event simulation of edge-cloud LLM inference under PACELC saturation"
+title: "Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM inference and the re-examination of its saturation conjecture"
 abstract: >
-  Discrete-event simulation in Salabim of the Cellular Inference Mesh edge-cloud
-  architecture for industrial multilingual AGV voice command processing under PACELC.
-  Implements 300 Monte-Carlo replicates × 3 scenarios × 2 arms × 1800 simulated
-  seconds with parametric variation per replicate. Verifies the Theorem
-  (Pareto-efficiency over 5 axes against 256 sub-compositions and 7 external
-  architectures) and articulates the Saturated Pipeline Conjecture, which
-  explains the structural insensitivity of percentile-99 latency to fallback-rate
-  reductions under edge saturation. Reproducibility guaranteed via SHA-256 hash
-  chain and bit-parity tests.
+  Discrete-event simulation in Salabim of an edge-cloud architecture for industrial
+  multilingual AGV voice commands under PACELC: 300 Monte-Carlo replicates x 3 scenarios
+  x 2 arms x 1800 simulated seconds (seed 42; replicates vary by seed only), with the
+  tests, the analysis package (non-invasive instrumentation, experiments E1 to E8,
+  statistics) and the sealed-run harness (run_all.py) that reproduce the companion
+  article. Version 0.4.0 records that the Saturated Pipeline Conjecture, which attributed
+  the modest p99 reduction (1.10x) to edge saturation (utilization near 0.96), is not
+  supported in the simulator: measured utilization is 0.59 to 0.74, and the p99 responds
+  to the fallback rate (baseline p99 falls 127 ms when fallback goes from 30% to 4.1%).
+  Results hold for the simulator only. Reproducibility: SHA-256 hash chain, bit-parity
+  tests and a sealed run manifest.
 type: software
 authors:
   - family-names: "Flores"
     given-names: "Carlos Ulisses"
-    email: "c.ulisses@gmail.com"
     orcid: "https://orcid.org/0000-0002-6034-7765"
-version: "0.3.2"
-date-released: "2026-05-10"
+    affiliation: "Codex Hash Research Laboratory"
+version: "0.4.0"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.20108648"
 repository-code: "https://github.com/ulissesflores/cellular-inference-mesh"

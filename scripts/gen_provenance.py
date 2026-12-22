@@ -1,32 +1,41 @@
-"""Generate `output/experiment_provenance.json` — the machine-readable
-single source of truth for the SHA-256 audit chain of this artifact.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Generate ``output/experiment_provenance.json``, the machine-readable SHA-256 record.
 
-The provenance JSON consolidates:
+Purpose
+-------
+Single source of truth for the SHA-256 audit chain. It consolidates the canonical seed (42),
+dependency versions (read at run time), the Git commit, a hardware fingerprint, the SHA-256
+of every source file under ``src/`` and of the canonical outputs, the aggregated results, a
+manifest of validation tests and a list of the papers cited by the model. It feeds
+``scripts/regen_hash_chain.py``, which renders ``docs/hash-chain.md``.
 
-- canonical seed (`seed_canonical = 42`)
-- pinned dependency versions (resolved at runtime by introspection)
-- Git commit SHA at the time of generation
-- hardware fingerprint (platform, processor, Python implementation)
-- SHA-256 of every source file under `src/`
-- SHA-256 of the canonical outputs (`results.json`, `raw_replicas.jsonl`)
-- the aggregated results (`results_summary`)
-- a manifest of validation tests and their assertions
-- a manifest of canonical papers cited by the model
+Inputs
+------
+``output/results.json``, ``output/raw_replicas.jsonl`` and ``src/``.
 
-This file is the data feed for `scripts/regen_hash_chain.py`, which renders
-the human-readable companion `docs/hash-chain.md` from a template.
+Outputs
+-------
+``output/experiment_provenance.json`` and a short summary on stdout. Exit code 1 if either
+canonical output file is missing.
 
-Usage:
+Usage
+-----
+::
 
     python scripts/gen_provenance.py
 
-Exit codes: 0 on success; 1 if `results.json` or `raw_replicas.jsonl` is missing.
+Status
+------
+Maintenance script of the sealed package: running it rewrites the provenance file (timestamp,
+commit and environment) that the integrity tests read.
+
+Author: Carlos Ulisses Flores (Codex Hash Research Laboratory), ORCID https://orcid.org/0000-0002-6034-7765. Repository: https://github.com/ulissesflores/cellular-inference-mesh
 """
 
 from __future__ import annotations
 
 __author__ = "Carlos Ulisses Flores"
-__email__ = "c.ulisses@gmail.com"
 __orcid__ = "0000-0002-6034-7765"
 __license__ = "Apache-2.0"
 
@@ -46,19 +55,22 @@ from src import __version__ as _PACKAGE_VERSION  # noqa: E402
 
 
 def sha256_of(path: Path) -> str:
-    """Compute the SHA-256 hex digest of a file.
+    """Compute the SHA-256 hex digest of a file, reading it in 8 KiB chunks.
 
-    Reads the file in 8 KiB chunks to keep memory usage bounded for
-    arbitrarily large inputs (e.g. multi-megabyte JSONL).
+    Parameters
+    ----------
+    path : Path
+        File to hash.
 
-    Args:
-        path: Filesystem path to the file to hash.
+    Returns
+    -------
+    str
+        Lowercase hex string of length 64.
 
-    Returns:
-        Lowercase hex string of length 64 (256 bits).
-
-    Raises:
-        FileNotFoundError: if `path` does not exist.
+    Raises
+    ------
+    FileNotFoundError
+        If ``path`` does not exist.
     """
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -68,15 +80,15 @@ def sha256_of(path: Path) -> str:
 
 
 def package_versions() -> dict[str, str]:
-    """Resolve the runtime versions of all pinned dependencies.
+    """Resolve the runtime versions of the listed dependencies.
 
-    Each package listed in the canonical pin set is imported and its
-    `__version__` attribute is captured. Packages that fail to import are
-    reported as `<not installed: ...>` so the provenance JSON is always
-    a complete record (no silent omissions).
+    Packages that fail to import are reported as ``<not installed: ...>``, so the record has no
+    silent omissions.
 
-    Returns:
-        Mapping from package name to version string (or error marker).
+    Returns
+    -------
+    dict of str to str
+        Package name to version string or error marker.
     """
     out: dict[str, str] = {}
     pkgs = [
@@ -100,34 +112,35 @@ def package_versions() -> dict[str, str]:
 
 
 def git_commit_sha() -> str:
-    """Return the current Git commit SHA-1, or a sentinel if unavailable.
+    """Return the current Git commit SHA-1.
 
-    Uses `git rev-parse HEAD` rather than parsing `.git/HEAD` directly so
-    that detached-HEAD states and worktrees are handled correctly.
+    Uses ``git rev-parse HEAD`` so that detached HEAD and worktrees are handled.
 
-    Returns:
-        40-character lowercase hex SHA-1, or `<not in git repo>` when the
-        working directory is not inside a Git repository.
+    Returns
+    -------
+    str
+        40-character hex SHA-1, or ``<not in git repo>``.
     """
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL
-        ).decode().strip()
+        return (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
+            .decode()
+            .strip()
+        )
     except Exception:
         return "<not in git repo>"
 
 
 def hardware_info() -> dict[str, str]:
-    """Capture a hardware fingerprint for the execution environment.
+    """Capture a fingerprint of the execution environment.
 
-    The fingerprint is informative — the SHA-256 chain is **hardware
-    independent**. This record exists so that anyone reproducing the
-    artifact can confirm the environment they used and report it in
-    case of a hash mismatch.
+    It is informative: the hash chain does not depend on hardware. It lets a reader report the
+    environment used in case of a mismatch.
 
-    Returns:
-        Mapping with platform, machine, processor, CPU count, Python
-        implementation, and Python version.
+    Returns
+    -------
+    dict of str to str
+        Platform, machine, processor, CPU count, Python implementation and version.
     """
     return {
         "platform": platform.platform(),
@@ -140,15 +153,7 @@ def hardware_info() -> dict[str, str]:
 
 
 def main() -> None:
-    """Build and persist `output/experiment_provenance.json`.
-
-    Side effects:
-        - Reads `output/results.json` and `output/raw_replicas.jsonl`.
-        - Writes `output/experiment_provenance.json`.
-        - Prints a short summary of the canonical hashes to stdout.
-
-    Exits with code 1 if either canonical output file is missing.
-    """
+    """Build and write the provenance file; exit with code 1 if a canonical output is missing."""
     root = Path(__file__).resolve().parent.parent
     output_dir = root / "output"
     results_path = output_dir / "results.json"
@@ -179,8 +184,8 @@ def main() -> None:
         "orcid": __orcid__,
         "license": __license__,
         "version": _PACKAGE_VERSION,
-        # Public deposit metadata (set after operator-authorized publication
-        # on 2026-05-10; Concept DOI auto-routes to the latest version).
+        # Public deposit metadata (published on 2026-05-10; the Concept DOI
+        # resolves to the latest version).
         "doi_external": "10.5281/zenodo.20108648",
         "external_repo_url": "https://github.com/ulissesflores/cellular-inference-mesh",
         "publication_status": (

@@ -79,7 +79,7 @@ quadrantChart
 
 | Axis | Analytical reduction | Empirical observation | Comment |
 |---|---|---|---|
-| p99 latency | $4.77\times$ | $1.10\times$ | Discrepancy explained by the **Saturated Pipeline Conjecture** — see [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md). The analytical model assumes independent techniques; edge saturation collapses all latencies onto $\mathrm{p99} \approx L_{\text{edge}} \approx L_{\text{cloud}}$. |
+| p99 latency | $4.77\times$ | $1.10\times$ | Discrepancy originally attributed to the **Saturated Pipeline Conjecture**; re-examined in 0.4.0 and not supported in the simulator (see Section 6 of [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md)). The analytical model assumes independent techniques; edge saturation collapses all latencies onto $\mathrm{p99} \approx L_{\text{edge}} \approx L_{\text{cloud}}$. |
 | Fallback rate | $13.32\times$ | $7.37\times$ | Within $1.81\times$ of analytical bound. |
 | Cost-per-command | $31.01\times$ | $19.87\times$ | Analytical model more optimistic than empirical. |
 | Blast radius | $6.99\times$ | $6.99\times$ | Combinatorial — exact match. |
