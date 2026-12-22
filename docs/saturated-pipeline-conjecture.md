@@ -92,7 +92,7 @@ The Conjecture is therefore **not merely observational — it is prescriptive**.
 
 ## 6. Status after re-examination (version 0.4.0)
 
-The article *What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh* (Codex Hash Research Report 2026-09, Flores) reruns this simulator, reproduces the published results byte for byte and tests the claim above with counterfactual experiments (`analysis/`, E1 to E8). Every number below is locked by `tests/test_paper_numbers.py`. The claim is **not supported in the simulator**:
+The article *What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh* (Codex Hash Research Report 2026-09, Flores) reruns this simulator, reproduces the published results byte for byte and tests the claim above with counterfactual experiments (`analysis/`, E1 to E8). The numbers below come from `analysis/resultados/sumario.json`; the headline and table numbers of the article are locked by `tests/test_paper_numbers.py`. The claim is **not supported in the simulator**:
 
 | Statement in Sections 1 to 5 | What the rerun measures |
 |---|---|

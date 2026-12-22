@@ -11,6 +11,7 @@
     }
   ],
   "license": "Apache-2.0",
+  "imprint_publisher": "Codex Hash Research Laboratory",
   "access_right": "open",
   "keywords": [
     "cellular inference mesh",
@@ -27,12 +28,22 @@
     "reproducibility"
   ],
   "language": "eng",
-  "notes": "Code and configuration: Apache-2.0. Text, tables, figures and derived data: CC BY 4.0 (NOTICE, REUSE.toml). Bit parity: re-execution under seed_canonical=42 reproduces the SHA-256 of output/results.json and output/raw_replicas.jsonl recorded in output/experiment_provenance.json (tests/test_integrity.py); every number of the companion article is locked by tests/test_paper_numbers.py; python run_all.py --verify-seal runs/<timestamp> recomputes the sealed run.",
+  "notes": "Code and configuration: Apache-2.0. Text, tables, figures and derived data: CC BY 4.0 (NOTICE, REUSE.toml). Bit parity: re-execution under seed_canonical=42 reproduces the SHA-256 of output/results.json and output/raw_replicas.jsonl recorded in output/experiment_provenance.json (tests/test_integrity.py); the headline and table numbers of the companion article are locked by tests/test_paper_numbers.py; python run_all.py --verify-seal runs/<timestamp> recomputes the sealed run.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/ulissesflores/cellular-inference-mesh",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25514767",
+      "relation": "isDocumentedBy",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25514743",
+      "relation": "isDocumentedBy",
+      "scheme": "doi"
     }
   ]
 }

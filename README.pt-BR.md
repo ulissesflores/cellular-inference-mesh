@@ -28,7 +28,7 @@
 </picture>
 
 <picture>
-  <img src="assets/demo/verify.gif" width="100%" alt="Gravação de terminal: run_all.py --verify-seal recalcula as somas de verificação da execução selada e relata zero divergências; em seguida o pytest roda os testes que travam cada número impresso pelo artigo">
+  <img src="assets/demo/verify.gif" width="100%" alt="Gravação de terminal: run_all.py --verify-seal recalcula as somas de verificação da execução selada e relata zero divergências; em seguida o pytest roda os testes que travam os números de manchete e das tabelas do artigo">
 </picture>
 <p align="center"><sub>Reprodução da verificação selada, sem rede. Roteirizada com <a href="https://github.com/charmbracelet/vhs">vhs</a> em <a href="assets/demo/">assets/demo/</a>; gravada de um checkout limpo depois do selo final.</sub></p>
 
@@ -46,9 +46,7 @@
 ## O artigo
 
 *O que a taxa de contingência move no p99 de uma malha de inferência borda-nuvem simulada* (Codex Hash Research Report
-2026-09), em português (Brasil) e em inglês; a edição em português vem primeiro, ao lado da inglesa. O artigo é
-depositado em seu próprio registro do Zenodo; o PDF e o DOCX de cada edição entram em `docs/paper/` na
-versão deste repositório que imprime esse DOI. Cada número de seu resumo, tabelas e seções de resultados é uma asserção
+2026-09), em português (Brasil) e em inglês; a edição em português vem primeiro, ao lado da inglesa. O artigo está depositado em registros próprios do Zenodo: edição em português [PDF](docs/paper/paper-final.pdf), DOI [10.5281/zenodo.25514743](https://doi.org/10.5281/zenodo.25514743); edição em inglês [PDF](docs/paper/paper-final-en.pdf), DOI [10.5281/zenodo.25514767](https://doi.org/10.5281/zenodo.25514767). O DOCX de cada edição fica ao lado do PDF. Os números de manchete e das tabelas são asserções
 em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). Os leitores de espanhol, italiano e hebraico são
 atendidos pela edição em inglês.
 
@@ -161,7 +159,7 @@ cellular-inference-mesh/
   analysis/             instrumentation, experiments E1-E8, figures, hypotheses, results
   output/               canonical results of the 0.3.x run
   runs/<timestamp>/     sealed run record
-  tests/                pytest: math, simulation, integrity, every number of the article
+  tests/                pytest: math, simulation, integrity, headline and table numbers of the article
   scripts/              provenance, hash table, Pareto enumeration, conjecture plot
   docs/                 algorithm, theorem, proofs, conjecture (annotated), code reference, ADRs
   colab/                replication notebook
@@ -201,6 +199,31 @@ o botão "Cite this repository" do GitHub.
 }
 ```
 
+```bibtex
+@techreport{flores_fallback_p99_2026_en,
+  author      = {Flores, Carlos Ulisses},
+  title       = {{What the fallback rate moves in the p99 of a simulated edge--cloud inference mesh}},
+  institution = {Codex Hash Research Laboratory},
+  type        = {Codex Hash Research Report},
+  number      = {2026-09},
+  year        = {2026},
+  doi         = {10.5281/zenodo.25514767},
+  url         = {https://doi.org/10.5281/zenodo.25514767}
+}
+
+@techreport{flores_fallback_p99_2026_pt,
+  author      = {Flores, Carlos Ulisses},
+  title       = {{O que a taxa de conting{\^e}ncia move no p99 de uma malha de infer{\^e}ncia borda-nuvem simulada}},
+  institution = {Codex Hash Research Laboratory},
+  type        = {Codex Hash Research Report},
+  number      = {2026-09},
+  year        = {2026},
+  language    = {portuguese},
+  doi         = {10.5281/zenodo.25514743},
+  url         = {https://doi.org/10.5281/zenodo.25514743}
+}
+```
+
 ## Licença
 
 Código sob [Apache-2.0](LICENSE); dados, figuras e texto sob [CC BY 4.0](LICENSES/CC-BY-4.0.txt); a marca do
@@ -208,9 +231,9 @@ laboratório não é licenciada ([`NOTICE`](NOTICE), [`REUSE.toml`](REUSE.toml))
 
 ## Referências âncora
 
-- Dean, J., & Barroso, L. A. (2013). The tail at scale. *Communications of the ACM*, 56(2), 74–80. https://doi.org/10.1145/2408776.2408794
-- Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast inference from transformers via speculative decoding. *Proceedings of ICML 2023*. https://proceedings.mlr.press/v202/leviathan23a.html
-- Patel, P., et al. (2024). Splitwise: Efficient generative LLM inference using phase splitting. *ISCA 2024*. https://doi.org/10.1109/ISCA59077.2024.00019
-- Ruhe, F., & Lucas, M. (2008). *Salabim* discrete-event simulation package. https://www.salabim.org
+- Dean, J., & Barroso, L. A. (2013). The tail at scale. *Communications of the ACM, 56*(2), 74–80. https://doi.org/10.1145/2408776.2408794
+- Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast inference from transformers via speculative decoding. *Proceedings of the 40th International Conference on Machine Learning* (PMLR Vol. 202, pp. 19274–19286). https://proceedings.mlr.press/v202/leviathan23a.html
+- Patel, P., Choukse, E., Zhang, C., Shah, A., Goiri, Í., Maleki, S., & Bianchini, R. (2024). Splitwise: Efficient generative LLM inference using phase splitting. *2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)* (pp. 118–132). IEEE. https://doi.org/10.1109/ISCA59077.2024.00019
 - Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero trust architecture* (NIST SP 800-207). https://doi.org/10.6028/NIST.SP.800-207
-- Shapley, L. S. (1953). A value for n-person games. In *Contributions to the Theory of Games II*. https://doi.org/10.1515/9781400881970-018
+- Shapley, L. S. (1953). A value for *n*-person games. In H. W. Kuhn & A. W. Tucker (Eds.), *Contributions to the theory of games* (Vol. 2, pp. 307–318). Princeton University Press. https://doi.org/10.1515/9781400881970-018
+- van der Ham, R. (2018). salabim: Discrete event simulation and animation in Python. *Journal of Open Source Software, 3*(27), Article 767. https://doi.org/10.21105/joss.00767

@@ -38,5 +38,3 @@ analysis/resultados/E1b.json
 # Local virtual environments and sealed-run scratch
 .venv/
 
-# Article PDF and DOCX enter only with their DOI (published with the article's own record)
-docs/paper/
