@@ -1,220 +1,213 @@
-# Cellular Inference Mesh
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
+  <img src="assets/brand/banner-en-light.svg" width="100%" alt="Cellular Inference Mesh. The p99 was not saturated: it is the quantile of a mixture of two branches">
+</picture>
+
+<h3>A discrete-event simulator of edge–cloud LLM inference, and the re-examination of the conjecture its earlier versions made.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20108648.svg)](https://doi.org/10.5281/zenodo.20108648)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-53%2F53_passing-brightgreen?logo=pytest&logoColor=white)](./tests)
-[![FAIR](https://img.shields.io/badge/FAIR-compliant-success)](https://www.go-fair.org/fair-principles/)
-[![CITATION](https://img.shields.io/badge/cite-CITATION.cff-orange?logo=zotero&logoColor=white)](./CITATION.cff)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
+[![Data and text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
+[![Python 3.14](https://img.shields.io/badge/python-3.14_(sealed)-blue.svg)](requirements.lock)
+[![tests](https://img.shields.io/badge/tests-75_passing-brightgreen.svg)](tests/)
+[![CI](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml)
+[![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/cellular-inference-mesh/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/cellular-inference-mesh)
+[![reproducible](https://img.shields.io/badge/reproducible-SHA--256_seal-blueviolet.svg)](REPRODUCIBILITY.md)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
 
-**Salabim discrete-event simulation of edge-cloud LLM inference under PACELC saturation.** Reproducible bit-identical outputs under a SHA-256 hash chain; ~31 minutes for the canonical 300-replicate Monte-Carlo on 8 cores.
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-en-dark.svg">
+  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Four findings, in the simulator. Edge utilization measured at 59% (baseline) and 74% (proposed), not the 96% the conjecture assumed. Queueing adds 25 ms to a p99 of 1,577 ms. The baseline p99 falls 127 ms when fallback goes from 30% to 4.1%. The 162.9 ms difference between the canonical cells is −230.5 ms from the faster speculative cloud branch, +22.2 ms attestation, +1.8 ms adapter and +43.7 ms from lower fallback.">
+</picture>
+
+<picture>
+  <img src="assets/demo/verify.gif" width="100%" alt="Terminal recording: run_all.py --verify-seal recomputes the checksums of the sealed run and reports zero divergences, then pytest runs the tests that lock every number the article prints">
+</picture>
+<p align="center"><sub>Replay of the sealed check, no network. Scripted with <a href="https://github.com/charmbracelet/vhs">vhs</a> in <a href="assets/demo/">assets/demo/</a>; recorded from a clean checkout after the final seal.</sub></p>
 
 > [!IMPORTANT]
-> **Saturated Pipeline Conjecture.** In edge-cloud LLM pipelines with $L_{\text{edge}} \approx L_{\text{cloud}}$, the 99th percentile of total latency is **structurally insensitive** to fallback-rate reductions: $\mathrm{p99}(L_{\text{total}}) \approx p_{fb} \cdot \mathrm{p99}(L_{\text{cloud}}) + (1 - p_{fb}) \cdot \mathrm{p99}(L_{\text{edge}})$. A 7.3× drop in fallback yields only a 1.1× drop in p99 — the optimization lever shifts from routing to serial-path acceleration. Full statement and numerical validation in [`docs/saturated-pipeline-conjecture.md`](./docs/saturated-pipeline-conjecture.md).
+> **Finding.** Versions 0.3.x said the p99 latency of the mesh is insensitive to the cloud fallback rate because the
+> edge is saturated (utilization near 0.96). In this simulator it is not: measured edge utilization is 59% (baseline)
+> and 74% (proposed); queueing adds 0.2 ms and 25 ms to the p99; the baseline p99 falls 127 ms (7.3%) when fallback
+> goes from 30% to 4.1%. The p99 is the quantile of a mixture of two branches and lies between their p99. The 1.10x
+> ratio between the arms is mostly the faster cloud branch of the proposal (speculative decoding, −230.5 ms), partly
+> offset by attestation (+22.2 ms) and by lowering fallback inside the proposal (+43.7 ms). Under real saturation
+> (2.6 commands/s per vehicle) lowering fallback raises the p99 from 1,571 ms to 3,813 ms, because the simulated cloud
+> has no queue. The results hold for the simulator, not for a real fleet.
+
+## The article
+
+*What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh* (Codex Hash Research Report
+2026-09), in English and in Portuguese (Brazil). The article is deposited in its own Zenodo record; the PDF and DOCX of
+each edition enter [`docs/paper/`](docs/paper/) in the version of this repository that prints that DOI. Every number
+in its abstract, tables and results sections is an assertion in
+[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py). Spanish, Italian and Hebrew readers are served by the
+English edition.
+
+## Origin and what changed
+
+This repository began in May 2026 as academic work: versions 0.1.0 to 0.3.2 accompanied a graduate course report, and
+the report's PDF and DOCX were added to `docs/paper/` after the 0.3.2 release. Two things in those versions were wrong:
+the Saturated Pipeline Conjecture explained the small p99 gain by an edge near 96% utilization that was never computed
+(the measured utilization is 59% and 74%), and the 0.3.0 changelog says replicas sample their parameters while the
+code varies only the seed; the continuous integration also failed at installation on every run. Version 0.4.0 removes
+the report from the current tree, fixes the installation, instruments the unchanged simulator, re-examines the
+conjecture in place ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)) and adds the article above as the companion of this package. The earlier files stay in the
+git history (commit [`7175369`](https://github.com/ulissesflores/cellular-inference-mesh/commit/7175369)), and version 0.3.2 stays archived under its own DOI ([10.5281/zenodo.20109260](https://doi.org/10.5281/zenodo.20109260)).
 
 ## What this contributes
 
-1. **Pareto-efficient composition** of nine peer-reviewed techniques over five axes (p99 latency, fallback rate, cost-per-command, blast radius, energy) — verified by enumeration of all 256 valid sub-compositions plus seven external concrete architectures (Splitwise, DistServe, Mooncake, Sarathi-Serve, vLLM, EAGLE-3, core-without-enablers). Dominates 6 of 7 externals; remains Pareto-incomparable with EAGLE-3 in single-request analytical latency only. See [`docs/theorem.md`](./docs/theorem.md).
-2. **Saturated Pipeline Conjecture** — original theoretical result articulated above, supported by mixture decomposition (Glasserman, 2003) over Pollaczek–Khinchine, with anti-HARKing chronology. See [`docs/saturated-pipeline-conjecture.md`](./docs/saturated-pipeline-conjecture.md).
-3. **Empirical validation** via 300 Monte-Carlo replicates × 3 scenarios × 2 arms × 1800 simulated seconds, with parametric variation per replicate. Bit-parity guaranteed by the SHA-256 hash chain in [`docs/hash-chain.md`](./docs/hash-chain.md).
-4. **Payload-differentiated cryptographic gating** under Zero Trust (Rose et al., 2020 NIST 800-207): low-mass commands operate in PA/EL with local auto-approval; high-mass commands require Intel TDX 2-of-3 attestation in PC/EC, operationalizing the PACELC trade-off (Abadi, 2012) under IEC 61508 functional-safety guidance. See [`docs/algorithm.md`](./docs/algorithm.md).
+1. **A re-examination in place.** The 0.3.x claim stays in [`docs/saturated-pipeline-conjecture.md`](docs/saturated-pipeline-conjecture.md)
+   with a status note: examined, not supported in the simulator ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)).
+2. **An analysis package** ([`analysis/`](analysis/)): instrumentation of the simulator that reproduces
+   `output/raw_replicas.jsonl` replicate by replicate, experiments E1 to E8, the exact quantile of a two-branch mixture,
+   a 2x2 factorial with Shapley attribution, and the hypotheses written before E2 and E3 (SHA-256 printed in the article).
+3. **A sealed, re-runnable record.** `python run_all.py --full` reruns the canonical Monte-Carlo (300 replicates x
+   3 scenarios x 2 arms x 1,800 simulated seconds, seed 42) and E1 to E8, and requires byte identity with the
+   committed outputs; `--verify-seal` recomputes the seal in seconds.
 
-## Architecture overview
+## At a glance
 
-```mermaid
-flowchart TD
-    A[Voice command<br/>5–30 s, 98 langs] --> B[P4 in-network NLU<br/>wake-word + lang-ID]
-    B --> C[Whisper Large-v3 ASR]
-    C --> D[Multi-LoRA<br/>S-LoRA Unified Paging]
-    D --> E[KV cache<br/>MLA + sliding 128 + CLA-2<br/>~38× reduction]
-    E --> F{Speculative gate<br/>EAGLE-3 drafter γ=8<br/>entropy ≤ τ?}
-    F -- "yes ≈96%" --> G[Edge decode<br/>Llama 3 8B INT4]
-    F -- "no ≈4%" --> H[Cloud fallback<br/>Mooncake PD-disagg]
-    G --> I[Energy-aware routing]
-    H --> I
-    I --> J{Payload mass ≥ 100 kg?}
-    J -- yes --> K[TDX 2-of-3<br/>PC/EC]
-    J -- no --> L[Local auto-approve<br/>PA/EL]
-    K --> M[Action]
-    L --> M
-    style F fill:#fff3bf,stroke:#a37500
-    style J fill:#fde4cf,stroke:#c75300
-    style M fill:#d4f1d4,stroke:#0a8043
-```
-
-Detailed flow with per-layer references: [`docs/algorithm.md`](./docs/algorithm.md).
+| | |
+|---|---|
+| Simulator | Salabim discrete-event model: 10 vehicles send voice commands to a 32-core edge; a fraction goes to the cloud |
+| Arms | baseline (30% fallback, no speculative decoding) and proposed (4.1% fallback, speculative cloud branch, 2-of-3 attestation, adapter loading) |
+| Canonical run | 300 replicates x 3 scenarios x 2 arms; `output/results.json`, `output/raw_replicas.jsonl` |
+| Re-examination | E1 to E8 (20 to 100 replicates per point); `analysis/resultados/sumario.json` |
+| Seal | `runs/<timestamp>/` with `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
+| Environment | Python 3.14.10, `requirements.lock` (sealed); CI installs with `--require-hashes` |
 
 ## Quick start
-
-### Option 1 — Google Colab (zero local setup)
-
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
-
-Click **Runtime → Run all**. The 20-cell notebook clones the repo, installs pinned dependencies, runs the 53-test suite, executes a smoke simulation, verifies SHA-256 bit-parity dynamically against `output/experiment_provenance.json`, re-verifies Theorem, and renders the five paper-ready figures inline.
-
-### Option 2 — Local clone
 
 ```bash
 git clone https://github.com/ulissesflores/cellular-inference-mesh.git
 cd cellular-inference-mesh
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest -q                                       # 53 tests, ~5.5 s
-python -m src.main --smoke                       # ~30 s sanity check
+python3.14 -m venv .venv && . .venv/bin/activate
+pip install --require-hashes --no-deps -r .github/requirements/ci.txt
+python run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
+python run_all.py                    # Track 1, minutes: hashes, equivalence, tests; seals a new runs/<timestamp>/
+python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes: reruns everything, byte identity
 ```
 
-### Option 3 — Docker (sealed reproducible runtime)
-
-```bash
-docker build -t cellular-inference-mesh:0.3.2 .
-docker run --rm cellular-inference-mesh:0.3.2    # smoke run by default
-docker run --rm -v $(pwd)/output:/app/output \
-    cellular-inference-mesh:0.3.2 \
-    python -m src.main --replicates 300 --duration 1800 --workers 8
-```
-
-## Replication of canonical results
-
-Mathematical reproducibility is mechanically verifiable. The five steps below regenerate the bit-identical artifacts the paper cites.
-
-### Step 1 — Verify source file integrity
-
-The canonical SHA-256 of every `src/*.py` file is the **single source of truth** in [`docs/hash-chain.md`](./docs/hash-chain.md), which is auto-generated by `scripts/regen_hash_chain.py` from `output/experiment_provenance.json`. To verify locally:
-
-```bash
-shasum -a 256 src/__init__.py src/config.py src/simulation.py src/main.py src/report.py
-```
-
-Then compare against the table in [`docs/hash-chain.md`](./docs/hash-chain.md#source-file-hashes-sha-256). Any divergence indicates a modified file.
-
-> [!NOTE]
-> Hashes are not duplicated here in `README.md` to avoid drift between documents. The hash chain is regenerated whenever `src/` changes; `docs/hash-chain.md` is always current and is the binding reference for reproducibility audits.
-
-### Step 2 — Run the canonical Monte-Carlo (~31 min on 8 cores)
-
-```bash
-python -m src.main --replicates 300 --duration 1800 --workers 8
-```
-
-### Step 3 — Verify regenerated outputs
-
-```bash
-shasum -a 256 output/results.json output/raw_replicas.jsonl
-```
-
-Expected:
+Expected end of the first check:
 
 ```text
-5fd8724c627cfa94c4631428cf085e64a9defa123d1d3cc488f61d81af8b5f2c  output/results.json
-3a61144775eed7b173b2c8e9e751e8c2088013512085dd0bb2936cfce427cf5e  output/raw_replicas.jsonl
+seal 20261222T020937Z: 66 files, 0 mismatches, chain_head d72c5eb448fe6eb4c882fb8cfb4d46e4a0213f1780ca8cd0df52a03fa0510a32
 ```
 
-### Step 4 — Verify Theorem by computational enumeration
+Zero local setup: [open the replication notebook in Colab](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
+(**Runtime -> Run all**). Container: `docker build -t cellular-inference-mesh:0.4.0 . && docker run --rm cellular-inference-mesh:0.4.0`.
 
-```bash
-python scripts/pareto_proof.py
-```
+## Results
 
-Expected: `0 sub-compositions Pareto-dominate the complete CIM-PCE; 1000/1000 Monte-Carlo realizations under ±20% perturbation remain Pareto-optimal`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/results-en-dark.svg">
+  <img src="assets/brand/results-en-light.svg" width="100%" alt="p99 latency against the cloud fallback rate, 0 to 100%, for both arms: the baseline p99 rises from about 1,580 ms to 1,840 ms as fallback grows and the proposed p99 falls from about 1,590 ms to 1,390 ms; the chord between the two ends (Equation 4 of the article) is shown dashed">
+</picture>
 
-### Step 5 — Cross-validate via the test suite
-
-```bash
-pytest -v
-```
-
-Expected: 53 tests pass in ~5.5 s. The test `test_reproducibility` enforces bit-parity of the p99 metric across two seeded runs.
-
-> [!WARNING]
-> If any of the five steps fails, the chain is broken. Open an issue with the diverging hash. Do not ship downstream artifacts (figures, tables) until the chain is restored.
-
-The complete machine-readable record (every source hash, dependency version, Git commit, hardware fingerprint) is in [`output/experiment_provenance.json`](./output/experiment_provenance.json). Its human-readable companion (auto-generated) is [`docs/hash-chain.md`](./docs/hash-chain.md).
-
-## Empirical results (n = 300 Monte-Carlo replicates; 95% CI)
-
-| Metric | Baseline (public reference) | Proposed (CIM) | Reduction factor |
+| Metric (n = 300 replicates, 95% interval) | Baseline | Proposed | Ratio |
 |---|---:|---:|---:|
-| p99 latency, nominal | 1740.06 ± 0.55 ms | 1576.04 ± 0.97 ms | **1.10×** |
-| Cloud fallback rate | 29.95% ± 0.03% | 4.10% ± 0.01% | **7.30×** |
-| Cost-per-command | US\$ 0.08085 ± 0.00009 | US\$ 0.00410 ± 0.00001 | **19.74×** |
-| p99 latency, partition | 1798.93 ms | 1588.21 ms | 1.13× |
-| Little's Law (L = λW) error | < 10⁻⁹ | < 10⁻⁹ | — |
+| p99 latency, nominal | 1,740.06 ± 0.55 ms | 1,576.04 ± 0.97 ms | 1.10x |
+| Cloud fallback rate | 29.95% ± 0.03% | 4.10% ± 0.01% | 7.30x |
+| Cloud cost per replicate (1,800 s) | US$ 0.08085 ± 0.00009 | US$ 0.00410 ± 0.00001 | 19.74x |
+| p99 latency, partition | 1,798.93 ms | 1,588.21 ms | 1.13x |
 
-The modest p99 reduction (1.10×) under massive fallback reduction (7.30×) is the empirical phenomenon explained by the Saturated Pipeline Conjecture — see [`docs/saturated-pipeline-conjecture.md`](./docs/saturated-pipeline-conjecture.md).
+| Question (analysis package) | Measured |
+|---|---|
+| Edge utilization at the canonical load | 59.5% (baseline), 73.9% (proposed); 96% only at 2.6 commands/s per vehicle |
+| Share of the p99 that is queueing | 0.2 ms (baseline), 25 ms (proposed, 1.6%) |
+| Baseline p99, fallback 30% -> 4.1% | −127 ms (± 6) |
+| Proposed p99, fallback 30% -> 4.1% | +44 ms (± 5) |
+| Net difference between the canonical cells | −162.9 ms = −230.5 (speculative cloud) + 22.2 (attestation) + 1.8 (adapter) + 43.7 (lower fallback) |
+| Real saturation, proposed, 4.1% / 10% / 30% fallback | p99 3,813 / 2,274 / 1,571 ms |
 
-## Repository layout
+The cost is per replicate of 1,800 simulated seconds, not per command. The architecture documented in
+[`docs/algorithm.md`](docs/algorithm.md) has nine techniques; three of them change the simulated latency (speculative
+decoding, 2-of-3 attestation, adapter loading).
+
+## What is and is not claimed
+
+| Claimed | Not claimed | Frozen |
+|---|---|---|
+| The simulator reproduces its published outputs byte for byte | That any number describes a real fleet: parameters come from the literature and the simulated cloud has no capacity limit or queue | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| In the simulator the p99 responds to the fallback rate, and the saturation explanation is not supported | That the Pareto theorem or the analytical bounds in `docs/` were re-validated | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` still reads 0.3.2 so the recorded hashes hold) |
+| The numbers of the article's abstract, tables and results equal the frozen data, rounded as printed | That the hypotheses file has a public timestamp: its date is declared by the author | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 printed in the article) |
+
+## Integrity
+
+`python run_all.py --verify-seal runs/<timestamp>` recomputes `checksums.sha256` (code, tests, analysis, sealed
+outputs, the run's package freeze) and the `chain_head` of `manifest.json`, and names any file that changed. The
+two seals (re-derivable results versus frozen evidence) and what cannot be re-run are in
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Files that cannot carry a header without breaking a recorded hash are
+documented in [`docs/code-reference.md`](docs/code-reference.md); design decisions are in [`docs/adr/`](docs/adr/).
+
+## Layout
 
 ```text
 cellular-inference-mesh/
-├── src/                    # 5 modules: config, simulation, main, report, __init__
-├── tests/                  # 53 pytest tests (math, simulation, main, report)
-├── scripts/                # 4 utilities (gen_provenance, regen_hash_chain, pareto_proof, ...)
-├── docs/                   # algorithm, theorem, proofs, conjecture, hash-chain (all in EN)
-├── colab/replication.ipynb # 20-cell auditable notebook
-├── output/                 # canonical results (1.5 MB) committed for bit-parity audit
-├── pyproject.toml          # PEP 621 build metadata
-├── CITATION.cff            # CFF v1.2.0 (machine-readable citation)
-├── .zenodo.json            # Zenodo deposit metadata
-├── codemeta.json           # CodeMeta 2.0 cross-platform metadata
-├── CHANGELOG.md            # Keep a Changelog format
-├── CODE_OF_CONDUCT.md      # Contributor Covenant 2.1
-├── CONTRIBUTING.md         # FAIR replication guidelines
-├── LICENSE                 # Apache-2.0
-├── Dockerfile              # python:3.14-slim sealed runtime
-├── requirements.txt        # exact pin set (resolved on Python 3.14.4)
-└── .github/workflows/ci.yml
+  run_all.py            single entry point: verify, test, (--full) rerun, seal
+  REPRODUCIBILITY.md    two seals, two tracks, what cannot be re-run
+  src/                  the simulator (hash-locked, version 0.3.2 code)
+  analysis/             instrumentation, experiments E1-E8, figures, hypotheses, results
+  output/               canonical results of the 0.3.x run
+  runs/<timestamp>/     sealed run record
+  tests/                pytest: math, simulation, integrity, every number of the article
+  scripts/              provenance, hash table, Pareto enumeration, conjecture plot
+  docs/                 algorithm, theorem, proofs, conjecture (annotated), code reference, ADRs
+  colab/                replication notebook
+  assets/               README artwork (by code) and the terminal recording
+  .github/              CI, CodeQL, Scorecard, Dependabot, hash-pinned requirements
 ```
 
-## Documentation
+## Author
 
-- [`docs/algorithm.md`](./docs/algorithm.md) — formal pseudocode of the 8-layer inference flow with payload-gated attestation.
-- [`docs/theorem.md`](./docs/theorem.md) — Theorem (Pareto-efficiency) with three lemmas, computational verification over 256 sub-compositions and 7 external architectures, and a Monte-Carlo robustness analysis.
-- [`docs/proofs.md`](./docs/proofs.md) — nine propositions with analytical bounds, complexity analysis, and validation status.
-- [`docs/saturated-pipeline-conjecture.md`](./docs/saturated-pipeline-conjecture.md) — the Saturated Pipeline Conjecture with proof sketch, numerical validation across four $L_{\text{edge}}/L_{\text{cloud}}$ regimes, and an explicit anti-HARKing chronology.
-- [`docs/hash-chain.md`](./docs/hash-chain.md) — auto-generated SHA-256 audit trail (regenerated by `scripts/regen_hash_chain.py` from `output/experiment_provenance.json`).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lab-lockup-dark.png">
+  <img src="assets/brand/lab-lockup-light.png" height="44" alt="Codex Hash Research Laboratory">
+</picture>
+
+**Carlos Ulisses Flores**, Codex Hash Research Laboratory ·
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
+[![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue)](https://lattes.cnpq.br/6905246706890561)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-black)](https://ulissesflores.com/research/)
+
+Security reports: [private advisory form](https://github.com/ulissesflores/cellular-inference-mesh/security/advisories/new) ([`SECURITY.md`](SECURITY.md)).
 
 ## Citation
 
-If you use this software in research, please cite the software (this repo). The machine-readable [`CITATION.cff`](./CITATION.cff) renders a "Cite this repository" button on GitHub.
+Cite the software by its **concept DOI**, which always resolves to the latest version; each release also has its own
+version DOI. The article has its own record and is cited separately. [`CITATION.cff`](CITATION.cff) renders GitHub's
+"Cite this repository" button.
 
 ```bibtex
-@software{flores_cellular_inference_mesh_2026,
-  author       = {Flores, Carlos Ulisses},
-  title        = {{Cellular Inference Mesh: Salabim DES of Edge-Cloud
-                   LLM Inference under PACELC Saturation}},
-  year         = 2026,
-  month        = may,
-  publisher    = {Zenodo},
-  version      = {0.3.2},
-  doi          = {10.5281/zenodo.20108648},
-  url          = {https://doi.org/10.5281/zenodo.20108648},
-  orcid        = {0000-0002-6034-7765}
+@software{flores_cellular_inference_mesh,
+  author    = {Flores, Carlos Ulisses},
+  title     = {{Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM
+               inference and the re-examination of its saturation conjecture}},
+  publisher = {Zenodo},
+  version   = {0.4.0},
+  doi       = {10.5281/zenodo.20108648},
+  url       = {https://doi.org/10.5281/zenodo.20108648}
 }
 ```
 
-## Acknowledgments
-
-The author thanks the maintainers of Salabim, NumPy, SciPy, matplotlib, NetworkX, and pytest for the scientific Python ecosystem that makes work like this possible. The figure stylesheet uses [scienceplots](https://github.com/garrettj403/SciencePlots) with the colorblind-safe Okabe-Ito palette.
-
 ## License
 
-Apache License 2.0 — see [`LICENSE`](./LICENSE) for the full text. The figures and Mermaid diagrams in `docs/` are released under the same license unless otherwise noted.
+Code under [Apache-2.0](LICENSE); data, figures and text under [CC BY 4.0](LICENSES/CC-BY-4.0.txt); the laboratory
+mark is not licensed ([`NOTICE`](NOTICE), [`REUSE.toml`](REUSE.toml)).
 
-## Tier-1 anchor references
+## Anchor references
 
-A complete bibliography is available across the documentation files. Tier-1 anchors:
-
-- Abadi, D. J. (2012). 'Consistency tradeoffs in modern distributed database system design: CAP is only part of the story', *IEEE Computer*, 45(2). [DOI](https://doi.org/10.1109/MC.2012.33)
-- Dean, J. & Barroso, L. A. (2013). 'The Tail at Scale', *CACM* 56(2). [DOI](https://doi.org/10.1145/2408776.2408794)
-- Leviathan, Y., Kalman, M., & Matias, Y. (2023). 'Fast inference from transformers via speculative decoding', ICML 2023. [arXiv](https://arxiv.org/abs/2211.17192)
-- Patel, P. et al. (2024). 'Splitwise', ISCA 2024. [DOI](https://doi.org/10.1109/ISCA59077.2024.00019)
-- Qin, R. et al. (2025). 'Mooncake' (FAST 2025 Best Paper). [USENIX](https://www.usenix.org/conference/fast25/presentation/qin)
-- MacCárthaigh, C. (2019). *Shuffle sharding*. [AWS Builders' Library](https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/)
-- Wilkinson, M. D. et al. (2016). 'The FAIR Guiding Principles', *Scientific Data* 3, 160018. [DOI](https://doi.org/10.1038/sdata.2016.18)
-- Rose, S. et al. (2020). *Zero Trust Architecture* (NIST SP 800-207).
-
-## Contact
-
-Carlos Ulisses Flores — [c.ulisses@gmail.com](mailto:c.ulisses@gmail.com) — [ORCID 0000-0002-6034-7765](https://orcid.org/0000-0002-6034-7765)
-
-For bug reports and reproducibility issues, please [open a GitHub issue](https://github.com/ulissesflores/cellular-inference-mesh/issues). For scientific questions or collaboration inquiries, please cite this work and contact the author by email.
+- Dean, J., & Barroso, L. A. (2013). The tail at scale. *Communications of the ACM*, 56(2), 74–80. https://doi.org/10.1145/2408776.2408794
+- Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast inference from transformers via speculative decoding. *Proceedings of ICML 2023*. https://proceedings.mlr.press/v202/leviathan23a.html
+- Patel, P., et al. (2024). Splitwise: Efficient generative LLM inference using phase splitting. *ISCA 2024*. https://doi.org/10.1109/ISCA59077.2024.00019
+- Ruhe, F., & Lucas, M. (2008). *Salabim* discrete-event simulation package. https://www.salabim.org
+- Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero trust architecture* (NIST SP 800-207). https://doi.org/10.6028/NIST.SP.800-207
+- Shapley, L. S. (1953). A value for n-person games. In *Contributions to the Theory of Games II*. https://doi.org/10.1515/9781400881970-018
