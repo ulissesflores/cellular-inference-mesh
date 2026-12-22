@@ -143,7 +143,7 @@ speculativa, attestazione 2-su-3, caricamento dell'adattatore).
 | Nel simulatore il p99 risponde al tasso di fallback, e la spiegazione per saturazione non regge | Che il teorema di Pareto o i limiti analitici in `docs/` siano stati rivalidati | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` riporta ancora 0.3.2 perché gli hash registrati valgano) |
 | I numeri di abstract, tabelle e risultati dell'articolo sono uguali ai dati congelati, arrotondati come stampati | Che il file delle ipotesi abbia un timestamp pubblico: la sua data è dichiarata dall'autore | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 stampato nell'articolo) |
 
-Il codice, i test e le figure della 0.3.x, conservati senza modifiche, nominano Addverb e i suoi veicoli Zippy: la linea di base della 0.3.x è stata modellata sulle descrizioni pubbliche dell'azienda, che non pubblicano metriche di latenza. Dove quei file dicono "empirical", intendono misurato in questo simulatore; nessun dato dell'azienda è stato usato.
+Il codice, i test e le figure della 0.3.x, conservati senza modifiche, nominano Addverb e i suoi veicoli Zippy: la linea di base della 0.3.x è stata modellata sulle descrizioni pubbliche dell'azienda, che non pubblicano metriche di latenza, e il tasso di fallback del 30% è un input fisso del codice. Dove quei file dicono "empirical", i numeri sono quell'input o misure di questo simulatore; nessun dato dell'azienda è stato usato.
 
 ## Integrità
 

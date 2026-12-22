@@ -141,7 +141,7 @@ especulativa, atestação 2-de-3, carga de adaptador).
 | No simulador o p99 responde à taxa de contingência, e a explicação por saturação não se sustenta | Que o teorema de Pareto ou os limites analíticos em `docs/` tenham sido revalidados | `src/` (SHA-256 em `output/experiment_provenance.json`; `src/__init__.py` ainda lê 0.3.2 para que os hashes registrados valham) |
 | Os números do resumo, das tabelas e dos resultados do artigo são iguais aos dados congelados, arredondados como impressos | Que o arquivo de hipóteses tenha carimbo de tempo público: sua data é declarada pelo autor | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 impresso no artigo) |
 
-O código, os testes e as figuras da 0.3.x, mantidos sem alteração, citam a Addverb e os veículos Zippy: a linha de base da 0.3.x foi modelada a partir das descrições públicas da empresa, que não publicam métricas de latência. Onde esses arquivos dizem "empirical", querem dizer medido neste simulador; nenhum dado da empresa foi usado.
+O código, os testes e as figuras da 0.3.x, mantidos sem alteração, citam a Addverb e os veículos Zippy: a linha de base da 0.3.x foi modelada a partir das descrições públicas da empresa, que não publicam métricas de latência, e a taxa de contingência de 30 % é uma entrada fixa do código. Onde esses arquivos dizem "empirical", os números são essa entrada ou medidas deste simulador; nenhum dado da empresa foi usado.
 
 ## Integridade
 
