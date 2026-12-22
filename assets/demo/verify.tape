@@ -33,8 +33,8 @@
 Output assets/demo/verify.gif
 Set Shell "bash"
 Set FontSize 16
-Set Width 1200
-Set Height 460
+Set Width 1340
+Set Height 300
 Set Padding 24
 Set Theme "Builtin Dark"
 Set TypingSpeed 35ms
@@ -49,6 +49,6 @@ Type 'python -I run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"' Enter
 Sleep 4s
 Type "# 2. The tests, including every number the article prints" Enter
 Sleep 400ms
-Type "python -m pytest -q -p no:cacheprovider 2>&1 | tail -n 3" Enter
+Type "python -m pytest -p no:cacheprovider 2>&1 | tail -n 3" Enter
 Wait+Screen@180s /passed/
 Sleep 5s
