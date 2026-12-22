@@ -14,8 +14,8 @@ those files would change the values or move the lines.
 
 Those files keep their bytes. Their licence is declared in `REUSE.toml`, their purpose, inputs
 and outputs in `docs/code-reference.md`, and the formatter excludes `src/` (`pyproject.toml`).
-Every other code file carries an SPDX header and a numpy-style docstring, and the formatter runs
-on it in CI.
+Every other code file carries an SPDX header and a numpy-style docstring; CI runs the formatter
+on it and `interrogate -f 100 --exclude src` checks that every function has a docstring.
 
 ## Alternatives
 

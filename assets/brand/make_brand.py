@@ -470,6 +470,7 @@ class Tela:
     """
 
     def __init__(self, largura, altura, rtl=False):
+        """Create the transparent figure and one axes spanning it in point units."""
         self.fig = plt.figure(figsize=(largura / 72, altura / 72), facecolor="none")
         self.ax = self.fig.add_axes((0, 0, 1, 1))
         self.ax.set_xlim(0, largura)
@@ -556,6 +557,7 @@ def icone(tl, x, y, s, t):
     ax, x0 = tl.ax, tl.mx(x, s)
 
     def p(u, v):
+        """Map icon-relative coordinates (0 to 1) to canvas points."""
         return (x0 + u * s, y + v * s)
 
     caixa(ax, x0, y, s, s, t["card"], t["line"], 1.5, r=s * 0.18)
@@ -675,6 +677,7 @@ def cartao_queda(tl, x, y, t, L, n):
     lo, hi, x0, larg = 1550, 1800, x + 56, 488
 
     def px(v):
+        """Map a p99 value in ms to the x coordinate of the card scale."""
         return x0 + (v - lo) / (hi - lo) * larg
 
     yy = y + 104

@@ -10,7 +10,8 @@
 #   test suite (which locks every number printed in the companion article), runs a smoke
 #   simulation and renders the package figures.
 # - lint: ruff check, ruff format --check (src/ is hash-locked and excluded by pyproject.toml)
-#   and reuse lint (licence and copyright of every file, REUSE.toml).
+#   interrogate (a docstring on every function outside the hash-locked src/) and reuse lint
+#   (licence and copyright of every file, REUSE.toml).
 #
 # Every action is pinned to a full commit SHA (version in the comment); the token is read-only.
 #
@@ -67,7 +68,7 @@ jobs:
           retention-days: 7
 
   lint:
-    name: Lint + format + REUSE
+    name: Lint + format + docstrings + REUSE
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -80,4 +81,5 @@ jobs:
         run: python -m pip install --require-hashes --no-deps -r .github/requirements/lint.txt
       - run: ruff check .
       - run: ruff format --check .
+      - run: interrogate -f 100 --exclude src --exclude runs .
       - run: reuse lint
