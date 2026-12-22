@@ -11,6 +11,7 @@
     }
   ],
   "license": "Apache-2.0",
+  "imprint_publisher": "Codex Hash Research Laboratory",
   "access_right": "open",
   "keywords": [
     "cellular inference mesh",
