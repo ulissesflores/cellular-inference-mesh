@@ -55,5 +55,5 @@ New text in these files goes after the cited lines, never above them.
 `output/results.json` and `output/raw_replicas.jsonl` (canonical run, 300 replicas x 3 scenarios
 x 2 arms, seed 42), `output/experiment_provenance.json`, `analysis/resultados/*.json` and the two
 logs there, and the run records under `runs/<timestamp>/` are generated files. They are not
-edited; `python run_all.py --full` regenerates them and requires byte identity, and
+edited; `python run_all.py --full` regenerates the canonical outputs and the files of `analysis/resultados/` in a temporary directory and requires byte identity for the canonical outputs and `sumario.json`, the same text for the slope log (leading and trailing whitespace ignored) and equal values for E1 to E8; each run writes a new record under `runs/`; and
 `python run_all.py --verify-seal runs/<timestamp>` recomputes their checksums.

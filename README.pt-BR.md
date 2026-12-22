@@ -70,8 +70,8 @@ antigos ficam no histórico do git (commit [`7175369`](https://github.com/ulisse
    `output/raw_replicas.jsonl` réplica a réplica, experimentos E1 a E8, o quantil exato de uma mistura de dois ramos,
    um fatorial 2x2 com atribuição de Shapley e as hipóteses escritas antes de E2 e E3 (SHA-256 impresso no artigo).
 3. **Um registro selado e reexecutável.** `python run_all.py --full` reexecuta o Monte Carlo canônico (300 réplicas x
-   3 cenários x 2 braços x 1.800 segundos simulados, semente 42) e E1 a E8, e exige identidade byte a byte com as
-   saídas versionadas; `--verify-seal` recalcula o selo em segundos.
+   3 cenários x 2 braços x 1.800 segundos simulados, semente 42) e E1 a E8, e exige que as saídas canônicas e o `sumario.json` sejam idênticos byte a byte aos guardados, o log das inclinações coincida como texto (espaços no início e no fim ignorados) e os valores de E1 a E8 sejam iguais;
+   `--verify-seal` recalcula o selo em segundos.
 
 ## Em resumo
 
@@ -93,7 +93,7 @@ python3.14 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes --no-deps -r .github/requirements/ci.txt
 python run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
 python run_all.py                    # Trilha 1, minutos: hashes, equivalência, testes; sela um novo runs/<timestamp>/
-python run_all.py --full --workers 13 # Trilha 2, cerca de 35 min com 13 processos: reexecuta tudo, identidade byte a byte
+python run_all.py --full --workers 13 # Trilha 2, cerca de 35 min com 13 processos: reexecuta tudo: saídas canônicas e `sumario.json` idênticos byte a byte, log das inclinações igual como texto, E1 a E8 iguais em valor
 ```
 
 Fim esperado da primeira verificação:
@@ -121,7 +121,7 @@ Sem nenhuma configuração local: [abra o notebook de replicação no Colab](htt
 
 | Pergunta (pacote de análise) | Medido |
 |---|---|
-| Utilização da borda na carga canônica | 59,5 % (linha de base), 73,9 % (proposta); 96 % só a 2,6 comandos/s por veículo |
+| Utilização da borda na carga canônica | 59,5 % (linha de base), 73,9 % (proposta); braço proposto com 4,1 % de contingência a 2,4, 2,6 e 2,8 comandos/s por veículo: 88,7 %, 96,3 % e 99,9 % (E3, 10 réplicas por ponto) |
 | Parcela do p99 que é fila | 0,2 ms (linha de base), 25 ms (proposta, 1,6 %) |
 | p99 da linha de base, contingência 30 % -> 4,1 % | −127 ms (± 6) |
 | p99 da proposta, contingência 30 % -> 4,1 % | +44 ms (± 5) |
@@ -136,7 +136,7 @@ especulativa, atestação 2-de-3, carga de adaptador).
 
 | Afirmado | Não afirmado | Congelado |
 |---|---|---|
-| O simulador reproduz suas saídas publicadas byte a byte | Que algum número descreva uma frota real: os parâmetros vêm da literatura e a nuvem simulada não tem limite de capacidade nem fila | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| O simulador reproduz `output/results.json` e `output/raw_replicas.jsonl` byte a byte. Registrado em macOS (arm64): saídas feitas com CPython 3.14.4 foram reproduzidas com 3.14.10 (artigo, seção 6.1; execução selada); não há registro de execução em outros sistemas operacionais nem processadores; o CI roda o selo e os testes, não `--full` | Que algum número descreva uma frota real: os parâmetros vêm da literatura e a nuvem simulada não tem limite de capacidade nem fila | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
 | No simulador o p99 responde à taxa de contingência, e a explicação por saturação não se sustenta | Que o teorema de Pareto ou os limites analíticos em `docs/` tenham sido revalidados | `src/` (SHA-256 em `output/experiment_provenance.json`; `src/__init__.py` ainda lê 0.3.2 para que os hashes registrados valham) |
 | Os números do resumo, das tabelas e dos resultados do artigo são iguais aos dados congelados, arredondados como impressos | Que o arquivo de hipóteses tenha carimbo de tempo público: sua data é declarada pelo autor | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 impresso no artigo) |
 

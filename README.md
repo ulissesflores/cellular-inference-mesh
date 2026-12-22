@@ -70,8 +70,9 @@ git history (commit [`7175369`](https://github.com/ulissesflores/cellular-infere
    `output/raw_replicas.jsonl` replicate by replicate, experiments E1 to E8, the exact quantile of a two-branch mixture,
    a 2x2 factorial with Shapley attribution, and the hypotheses written before E2 and E3 (SHA-256 printed in the article).
 3. **A sealed, re-runnable record.** `python run_all.py --full` reruns the canonical Monte-Carlo (300 replicates x
-   3 scenarios x 2 arms x 1,800 simulated seconds, seed 42) and E1 to E8, and requires byte identity with the
-   committed outputs; `--verify-seal` recomputes the seal in seconds.
+   3 scenarios x 2 arms x 1,800 simulated seconds, seed 42) and E1 to E8, and requires the canonical outputs and
+   `sumario.json` to be byte-identical to the committed ones, the slope log to match as text (leading and trailing
+   whitespace ignored) and the values of E1 to E8 to equal them; `--verify-seal` recomputes the seal in seconds.
 
 ## At a glance
 
@@ -93,7 +94,7 @@ python3.14 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes --no-deps -r .github/requirements/ci.txt
 python run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
 python run_all.py                    # Track 1, minutes: hashes, equivalence, tests; seals a new runs/<timestamp>/
-python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes: reruns everything, byte identity
+python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes: reruns everything: canonical outputs and `sumario.json` byte-identical, slope log equal as text, E1 to E8 equal in value
 ```
 
 Expected end of the first check:
@@ -121,7 +122,7 @@ Zero local setup: [open the replication notebook in Colab](https://colab.researc
 
 | Question (analysis package) | Measured |
 |---|---|
-| Edge utilization at the canonical load | 59.5% (baseline), 73.9% (proposed); 96% only at 2.6 commands/s per vehicle |
+| Edge utilization at the canonical load | 59.5% (baseline), 73.9% (proposed); proposed arm with 4.1% fallback at 2.4, 2.6 and 2.8 commands/s per vehicle: 88.7%, 96.3% and 99.9% (E3, 10 replicates per point) |
 | Share of the p99 that is queueing | 0.2 ms (baseline), 25 ms (proposed, 1.6%) |
 | Baseline p99, fallback 30% -> 4.1% | −127 ms (± 6) |
 | Proposed p99, fallback 30% -> 4.1% | +44 ms (± 5) |
@@ -136,7 +137,7 @@ decoding, 2-of-3 attestation, adapter loading).
 
 | Claimed | Not claimed | Frozen |
 |---|---|---|
-| The simulator reproduces its published outputs byte for byte | That any number describes a real fleet: parameters come from the literature and the simulated cloud has no capacity limit or queue | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| The simulator reproduces `output/results.json` and `output/raw_replicas.jsonl` byte for byte. Recorded on macOS (arm64): outputs made with CPython 3.14.4 were reproduced with 3.14.10 (article, Section 6.1; sealed run); no run record exists for other operating systems or processors; CI runs the seal and the tests, not `--full` | That any number describes a real fleet: parameters come from the literature and the simulated cloud has no capacity limit or queue | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
 | In the simulator the p99 responds to the fallback rate, and the saturation explanation is not supported | That the Pareto theorem or the analytical bounds in `docs/` were re-validated | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` still reads 0.3.2 so the recorded hashes hold) |
 | The numbers of the article's abstract, tables and results equal the frozen data, rounded as printed | That the hypotheses file has a public timestamp: its date is declared by the author | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 printed in the article) |
 

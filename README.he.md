@@ -72,8 +72,8 @@ git (commit [‎`7175369`‎](https://github.com/ulissesflores/cellular-inferenc
    ‎`output/raw_replicas.jsonl`‎ שכפול אחר שכפול, ניסויים E1 עד E8, הקוונטיל המדויק של תערובת של שני ענפים,
    פקטוריאלי 2x2 עם ייחוס שאפלי, וההשערות שנכתבו לפני E2 ו־E3 (SHA-256 מודפס במאמר).
 3. **רישום חתום שאפשר להריץ מחדש.** ‎`python run_all.py --full`‎ מריץ מחדש את מונטה קרלו הקנוני (300 שכפולים x
-   3 תרחישים x 2 זרועות x 1,800 שניות מדומות, זרע 42) ואת E1 עד E8, ודורש זהות בייט־בייט עם הפלטים
-   שנשמרו; ‎`--verify-seal`‎ מחשב מחדש את החותם תוך שניות.
+   3 תרחישים x 2 זרועות x 1,800 שניות מדומות, זרע 42) ואת E1 עד E8, ודורש שהפלטים הקנוניים ו־‎`sumario.json`‎ יהיו זהים בייט־בייט לשמורים, יומן השיפועים יתאים כטקסט (רווחים בתחילה ובסוף מתעלמים) ושערכי E1 עד E8 יהיו שווים;
+   ‎`--verify-seal`‎ מחשב מחדש את החותם תוך שניות.
 
 ## במבט אחד
 
@@ -97,7 +97,7 @@ python3.14 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes --no-deps -r .github/requirements/ci.txt
 python run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
 python run_all.py                    # Track 1, minutes: hashes, equivalence, tests; seals a new runs/<timestamp>/
-python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes: reruns everything, byte identity
+python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes: reruns everything: canonical outputs and `sumario.json` byte-identical, slope log equal as text, E1 to E8 equal in value
 ```
 
 </div>
@@ -131,7 +131,7 @@ seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8
 
 | שאלה (חבילת הניתוח) | נמדד |
 |---|---|
-| ניצול הקצה בעומס הקנוני | 59.5% (קו בסיס), 73.9% (מוצעת); 96% רק ב־2.6 פקודות לשנייה לכל רכב |
+| ניצול הקצה בעומס הקנוני | 59.5% (קו בסיס), 73.9% (מוצעת); הזרוע המוצעת עם 4.1% הסטה ב־2.4, 2.6 ו־2.8 פקודות לשנייה לכל רכב: ‎88.7%‎, ‎96.3%‎ ו־‎99.9%‎ (E3, ‏10 שחזורים לכל נקודה) |
 | חלק ה־p99 שהוא תור | 0.2 ms (קו בסיס), 25 ms (מוצעת, 1.6%) |
 | p99 של קו הבסיס, הסטה 30% -> 4.1% | ‎−127 ms (± 6) |
 | p99 של המוצעת, הסטה 30% -> 4.1% | ‎+44 ms (± 5) |
@@ -146,7 +146,7 @@ seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8
 
 | נטען | לא נטען | קפוא |
 |---|---|---|
-| הסימולטור משחזר את הפלטים שפורסמו בייט־בייט | שמספר כלשהו מתאר צי אמיתי: הפרמטרים לקוחים מהספרות ולענן המדומה אין מגבלת קיבולת או תור | ‎`output/results.json`‎, ‎`output/raw_replicas.jsonl`‎, ‎`analysis/resultados/*.json`‎ |
+| הסימולטור משחזר את ‎`output/results.json`‎ ואת ‎`output/raw_replicas.jsonl`‎ בייט־בייט. נרשם ב־macOS (arm64): פלטים שנוצרו עם CPython 3.14.4 שוחזרו עם 3.14.10 (המאמר, סעיף 6.1; הריצה החתומה); אין רישום ריצה במערכות הפעלה או במעבדים אחרים; ה־CI מריץ את החותם ואת הבדיקות, לא ‎`--full`‎ | שמספר כלשהו מתאר צי אמיתי: הפרמטרים לקוחים מהספרות ולענן המדומה אין מגבלת קיבולת או תור | ‎`output/results.json`‎, ‎`output/raw_replicas.jsonl`‎, ‎`analysis/resultados/*.json`‎ |
 | בסימולטור ה־p99 מגיב לשיעור ההסטה, וההסבר בריווי אינו נתמך | שמשפט פארטו או החסמים האנליטיים ב־‎`docs/`‎ אומתו מחדש | ‎`src/`‎ (SHA-256 ב־‎`output/experiment_provenance.json`‎; ‎`src/__init__.py`‎ עדיין מציין 0.3.2 כדי שהגיבובים הרשומים יישארו תקפים) |
 | המספרים בתקציר, בטבלאות ובתוצאות של המאמר שווים לנתונים הקפואים, מעוגלים כפי שהודפסו | שלקובץ ההשערות יש חותמת זמן ציבורית: תאריכו מוצהר על ידי המחבר | ‎`analysis/HIPOTESES-ANTES-DE-E2-E3.md`‎ (SHA-256 מודפס במאמר) |
 

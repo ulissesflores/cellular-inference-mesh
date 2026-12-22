@@ -73,8 +73,8 @@ di git (commit [`7175369`](https://github.com/ulissesflores/cellular-inference-m
    rami, un fattoriale 2x2 con attribuzione di Shapley e le ipotesi scritte prima di E2 ed E3 (SHA-256 stampato
    nell'articolo).
 3. **Un record sigillato e rieseguibile.** `python run_all.py --full` riesegue il Monte Carlo canonico (300 repliche x
-   3 scenari x 2 bracci x 1.800 secondi simulati, seme 42) ed E1–E8, e richiede identità byte per byte con gli output
-   versionati; `--verify-seal` ricalcola il sigillo in pochi secondi.
+   3 scenari x 2 bracci x 1.800 secondi simulati, seme 42) ed E1–E8, e richiede che gli output canonici e `sumario.json` siano identici byte per byte a quelli salvati, il log delle pendenze coincida come testo (spazi iniziali e finali ignorati) e i valori di E1–E8 coincidano;
+   `--verify-seal` ricalcola il sigillo in pochi secondi.
 
 ## In sintesi
 
@@ -96,7 +96,7 @@ python3.14 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes --no-deps -r .github/requirements/ci.txt
 python run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"
 python run_all.py                    # Percorso 1, minuti: hash, equivalenza, test; sigilla un nuovo runs/<timestamp>/
-python run_all.py --full --workers 13 # Percorso 2, circa 35 min con 13 processi: riesegue tutto, identità byte per byte
+python run_all.py --full --workers 13 # Percorso 2, circa 35 min con 13 processi: riesegue tutto: output canonici e `sumario.json` identici byte per byte, log delle pendenze uguale come testo, E1–E8 uguali nei valori
 ```
 
 Fine attesa del primo controllo:
@@ -124,7 +124,7 @@ Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](
 
 | Domanda (pacchetto di analisi) | Misurato |
 |---|---|
-| Utilizzo dell'edge al carico canonico | 59,5% (linea di base), 73,9% (proposta); 96% solo a 2,6 comandi/s per veicolo |
+| Utilizzo dell'edge al carico canonico | 59,5% (linea di base), 73,9% (proposta); braccio proposto con 4,1% di fallback a 2,4, 2,6 e 2,8 comandi/s per veicolo: 88,7%, 96,3% e 99,9% (E3, 10 repliche per punto) |
 | Quota del p99 dovuta all'accodamento | 0,2 ms (linea di base), 25 ms (proposta, 1,6%) |
 | p99 della linea di base, fallback 30% -> 4,1% | −127 ms (± 6) |
 | p99 della proposta, fallback 30% -> 4,1% | +44 ms (± 5) |
@@ -139,7 +139,7 @@ speculativa, attestazione 2-su-3, caricamento dell'adattatore).
 
 | Affermato | Non affermato | Congelato |
 |---|---|---|
-| Il simulatore riproduce i propri output pubblicati byte per byte | Che un qualsiasi numero descriva una flotta reale: i parametri vengono dalla letteratura e il cloud simulato non ha limiti di capacità né coda | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| Il simulatore riproduce `output/results.json` e `output/raw_replicas.jsonl` byte per byte. Registrato su macOS (arm64): output prodotti con CPython 3.14.4 sono stati riprodotti con 3.14.10 (articolo, sezione 6.1; esecuzione sigillata); non esiste registro di esecuzione su altri sistemi operativi né processori; la CI esegue il sigillo e i test, non `--full` | Che un qualsiasi numero descriva una flotta reale: i parametri vengono dalla letteratura e il cloud simulato non ha limiti di capacità né coda | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
 | Nel simulatore il p99 risponde al tasso di fallback, e la spiegazione per saturazione non regge | Che il teorema di Pareto o i limiti analitici in `docs/` siano stati rivalidati | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` riporta ancora 0.3.2 perché gli hash registrati valgano) |
 | I numeri di abstract, tabelle e risultati dell'articolo sono uguali ai dati congelati, arrotondati come stampati | Che il file delle ipotesi abbia un timestamp pubblico: la sua data è dichiarata dall'autore | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 stampato nell'articolo) |
 

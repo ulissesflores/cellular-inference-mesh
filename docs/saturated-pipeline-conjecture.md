@@ -40,7 +40,7 @@ $$
 
 ### Step 3 — Application to the empirical case
 
-Empirically: $W_{\text{obs}} = 1.29$ s vs $W_{\text{est}} = 0.25$ s (5× underestimation); $\rho_{\text{edge}} \approx 0.96$. *(Re-examined in 0.4.0: measured utilization is 0.59 (baseline) and 0.74 (proposed); 0.96 is reached only at 2.6 commands per second per vehicle. See Section 6.)*
+Empirically: $W_{\text{obs}} = 1.29$ s vs $W_{\text{est}} = 0.25$ s (5× underestimation); $\rho_{\text{edge}} \approx 0.96$. *(Re-examined in 0.4.0: measured utilization is 0.59 (baseline) and 0.74 (proposed); 0.96 is the measured utilization of the proposed arm with 4.1% fallback at 2.6 commands per second per vehicle (0.89 at 2.4 and 1.00 at 2.8). See Section 6.)*
 
 ### Step 4 — Substituting values
 
@@ -96,7 +96,7 @@ The article *What the fallback rate moves in the p99 of a simulated edge–cloud
 
 | Statement in Sections 1 to 5 | What the rerun measures |
 |---|---|
-| Edge utilization near 0.96 (Step 3) | 0.595 (baseline) and 0.739 (proposed) at the canonical load of 2.0 commands per second per vehicle; 0.96 is reached only at 2.6 |
+| Edge utilization near 0.96 (Step 3) | 0.595 (baseline) and 0.739 (proposed) at the canonical load of 2.0 commands per second per vehicle; 0.96 is the proposed arm with 4.1% fallback at 2.6 (0.89 at 2.4 and 1.00 at 2.8; E3) |
 | Saturation makes the p99 insensitive to the fallback rate | Baseline p99 falls 127 ms (7.3%) when fallback goes from 30% to 4.1%; queueing adds 0.2 ms (baseline) and 25 ms (proposed) to the p99 |
 | The 1.10 ratio shows insensitivity to fallback | The 1.10 ratio compares two arms: the net 163 ms is -230.5 ms (faster speculative cloud branch) +22.2 ms (attestation) +1.8 ms (language adapter) +43.7 ms (lower fallback inside the proposal) |
 | Mixture of quantiles (chord) approximates the p99 | The chord misestimates the baseline by 2% to 7%; the exact quantile of the mixture stays between the branch quantiles |
