@@ -14,7 +14,7 @@ git clone https://github.com/ulissesflores/cellular-inference-mesh.git
 cd cellular-inference-mesh
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                                         # 53 tests, ~5.5 s
+pytest -q                                         # 69 tests, ~20 s
 shasum -a 256 output/results.json                 # must match docs/hash-chain.md
 ```
 
@@ -44,7 +44,7 @@ shasum -a 256 output/results.json                 # must match docs/hash-chain.m
 
 ## Replication checklist for any code change
 
-- [ ] `pytest -q` passes (53/53 currently).
+- [ ] `pytest -q` passes (69/69 currently).
 - [ ] `shasum -a 256 output/results.json output/raw_replicas.jsonl` matches `docs/hash-chain.md`, or hashes are updated coherently via `scripts/gen_provenance.py` + `scripts/regen_hash_chain.py`.
 - [ ] `python scripts/pareto_proof.py` confirms Theorem still holds.
 - [ ] Figures regenerated via `python -m src.report` if data changed.
@@ -75,7 +75,7 @@ Structured reports use GitHub issue forms:
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant 2.1](./CODE_OF_CONDUCT.md). Enforcement contact: c.ulisses@gmail.com.
+This project follows the [Contributor Covenant 2.1](./CODE_OF_CONDUCT.md). Enforcement contact: the private reporting form at https://github.com/ulissesflores/cellular-inference-mesh/security/advisories/new (see [SECURITY.md](./SECURITY.md)).
 
 ## Scientific contact
 

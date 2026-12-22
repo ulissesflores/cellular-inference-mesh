@@ -1,8 +1,8 @@
 [project]
 name = "cellular-inference-mesh"
-version = "0.3.2"
-description = "Salabim discrete-event simulation of edge-cloud LLM inference under PACELC. Companion software to the Saturated Pipeline Conjecture (Flores, 2026)."
-authors = [{name = "Carlos Ulisses Flores", email = "c.ulisses@gmail.com"}]
+version = "0.4.0"
+description = "Salabim discrete-event simulation of edge-cloud LLM inference under PACELC. Companion software of the article that re-examines the Saturated Pipeline Conjecture (Flores, 2026)."
+authors = [{name = "Carlos Ulisses Flores"}]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 readme = "README.md"
@@ -22,7 +22,6 @@ keywords = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.12",
@@ -44,7 +43,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.0.3", "ruff==0.5.7"]
+dev = ["pytest==9.0.3", "ruff==0.17.8"]
 build = ["python-docx==1.2.0", "mistune==3.2.1"]
 
 [project.urls]
@@ -80,6 +79,7 @@ ignore = [
   "PLW1510",   # subprocess.run check= — explicit in code where needed
   "SIM108",    # ternary preference — readability call
   "B007",      # unused loop var — common in matplotlib enumerate idioms
+  "PLR0917",   # positional parameters — sealed simulator signatures (src/ is hash-locked, never reformatted)
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -89,6 +89,13 @@ ignore = [
   "PLR0912",   # branches in single-script main()
   "PLR0915",   # statements in single-script main()
   "B023",      # closure binding inside main() loops is intentional
+]
+"analysis/*.py" = [
+  "E402",      # sys.path insertion before importing the read-only simulator package
+  "N812",      # `simulation as S`, the short alias used throughout the analysis notes
+  "SIM115",    # one-shot reads of sealed JSON files in linear analysis scripts
+  "PLR0912",   # one experiment dispatcher per script
+  "PLR0915",   # figure functions are long, linear drawing scripts
 ]
 "scripts/gen_provenance.py" = ["N812"]   # _PACKAGE_VERSION alias intentional
 "src/report.py" = [
@@ -100,3 +107,7 @@ ignore = [
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-q --tb=short"
+
+[tool.ruff.format]
+# src/ is hash-locked by output/experiment_provenance.json and the article; it is never reformatted.
+exclude = ["src/*"]
