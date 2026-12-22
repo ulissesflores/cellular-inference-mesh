@@ -28,6 +28,8 @@ shasum -a 256 output/results.json                 # must match docs/hash-chain.m
 | **New reference** | DOI mandatory whenever one exists. Verify via [Crossref](https://search.crossref.org/) and [OpenAlex](https://openalex.org/) before submitting. |
 | **Documentation improvement** | Renders correctly on GitHub (test math, Mermaid diagrams, callouts). |
 
+**Tests.** New functionality (a scenario, an arm, a script) comes with a test in `tests/`, added or updated in the same pull request; `pytest` runs the suite and the CI runs it on every pull request.
+
 ## What we reject
 
 - Any change that modifies the SHA-256 of `output/results.json` or `output/raw_replicas.jsonl` without coherently updating `docs/hash-chain.md`, `output/experiment_provenance.json`, and the version in `CHANGELOG.md`.

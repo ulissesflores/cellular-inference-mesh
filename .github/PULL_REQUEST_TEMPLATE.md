@@ -28,6 +28,7 @@
 
 ## Reproducibility checklist
 
+- [ ] New functionality has a test in `tests/`, added or updated in this pull request
 - [ ] `pytest` passes (75/75 currently)
 - [ ] `shasum -a 256 output/results.json output/raw_replicas.jsonl` matches `docs/hash-chain.md`, **or** the hashes were regenerated coherently via `scripts/gen_provenance.py` + `scripts/regen_hash_chain.py`
 - [ ] `python scripts/pareto_proof.py` confirms Theorem still holds
