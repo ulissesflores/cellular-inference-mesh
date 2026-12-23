@@ -9,6 +9,6 @@ matplotlib==3.10.9
 seaborn==0.13.2
 networkx==3.6.1
 pandas==3.0.2
-pytest==9.0.3
+pytest==9.2.0
 ruff==0.5.7
 scienceplots==2.2.1
