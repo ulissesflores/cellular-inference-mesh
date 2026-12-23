@@ -5,7 +5,7 @@
 
 ## Context
 
-Every run of the previous workflow failed at installation: `pyproject.toml` declared both
+The previous workflow failed at installation: `pyproject.toml` declared both
 `license = "Apache-2.0"` and a licence classifier, which current setuptools rejects (PEP 639).
 The workflow also installed unpinned packages and used actions by tag.
 

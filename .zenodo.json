@@ -2,7 +2,7 @@
   "upload_type": "software",
   "title": "Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM inference and the re-examination of its saturation conjecture",
   "version": "0.4.1",
-  "description": "Discrete-event simulation in Salabim of an edge-cloud architecture for industrial multilingual AGV voice commands under PACELC. Implements 300 Monte-Carlo replicates over 3 scenarios and 2 arms for 1800 simulated seconds (seed 42; replicates vary by seed only), the analysis package (non-invasive instrumentation, experiments E1 to E8) and a sealed-run harness (run_all.py, runs/TIMESTAMP/manifest.json). Version 0.4.0 records that the Saturated Pipeline Conjecture, which attributed the modest p99 reduction (1.10x) to edge saturation (utilization near 0.96), is not supported in the simulator: measured utilization is 0.59 to 0.74 and the p99 responds to the fallback rate. Results hold for the simulator only. Reproducibility: SHA-256 hash chain, seed_canonical=42, 75 pytest tests locking the headline and table numbers of the companion article.",
+  "description": "Discrete-event simulation in Salabim of an edge-cloud architecture for industrial multilingual AGV voice commands under PACELC. Implements 300 Monte-Carlo replicates over 3 scenarios and 2 arms for 1800 simulated seconds (seed 42; replicates vary by seed only), the analysis package (non-invasive instrumentation, experiments E1 to E8) and a sealed-run harness (run_all.py, runs/TIMESTAMP/manifest.json). Version 0.4.0 records that the Saturated Pipeline Conjecture, which attributed the modest p99 reduction (1.10x) to edge saturation (utilization near 0.96), is not supported in the simulator: measured utilization is 0.59 to 0.74 and the p99 responds to the fallback rate. Results hold for the simulator only. Reproducibility: SHA-256 hash chain, seed_canonical=42, 75 pytest tests, among them the comparison of selected article numbers with the frozen data.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -28,7 +28,7 @@
     "reproducibility"
   ],
   "language": "eng",
-  "notes": "Code and configuration: Apache-2.0. Text, tables, figures and derived data: CC BY 4.0 (NOTICE, REUSE.toml). Bit parity: re-execution under seed_canonical=42 reproduces the SHA-256 of output/results.json and output/raw_replicas.jsonl recorded in output/experiment_provenance.json (tests/test_integrity.py); the headline and table numbers of the companion article are locked by tests/test_paper_numbers.py; python run_all.py --verify-seal runs/TIMESTAMP recomputes the checksums of the sealed run (python run_all.py --full reruns the computation).",
+  "notes": "Code and configuration: Apache-2.0. Text, tables, figures and derived data: CC BY 4.0 (NOTICE, REUSE.toml). Bit parity: the full rerun under seed_canonical=42 (python run_all.py --full, runs/20261222T230416Z/run.log) reproduces the SHA-256 of output/results.json and output/raw_replicas.jsonl recorded in output/experiment_provenance.json; tests/test_paper_numbers.py compares selected numbers of the companion article with the frozen data; python run_all.py --verify-seal runs/TIMESTAMP recomputes the checksums of the sealed run (python run_all.py --full reruns the computation).",
   "related_identifiers": [
     {
       "identifier": "https://github.com/ulissesflores/cellular-inference-mesh",

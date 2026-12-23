@@ -33,6 +33,6 @@ Replicate `i` of every experiment uses seed `42 + i` (`src/main.py`; `analysis/e
 - `analysis/resultados/E1b.json` (28 MB) is not committed; `--full` regenerates it and checks its derived outputs.
 - `src/__init__.py` still reports `0.3.2` and `docs/hash-chain.md` still lists the 0.3.2 source hashes: no file under `src/` changed in 0.4.0, and changing either would break the sealed hashes.
 
-## Tests that lock the published numbers
+## Tests of the published numbers
 
-`tests/test_paper_numbers.py` asserts the numbers the companion article prints in its abstract, tables and results sections against the frozen data, rounded as the article rounds it. `tests/test_integrity.py` asserts the source and output hashes, the shape of `raw_replicas.jsonl`, one replicate rerun against its sealed row, and the instrumented E1 against the package rows.
+`tests/test_paper_numbers.py` compares selected numbers of the companion article (abstract, tables and results sections) with the frozen data; it does not read the PDF. `tests/test_integrity.py` asserts the source and output hashes, the shape of `raw_replicas.jsonl`, one replicate rerun against its sealed row, and the instrumented E1 against the package rows.
