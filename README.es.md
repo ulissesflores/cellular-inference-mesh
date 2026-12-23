@@ -101,7 +101,7 @@ python run_all.py --full --workers 13 # Vía 2, unos 35 min con 13 procesos: ree
 Final esperado de la primera verificación:
 
 ```text
-seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8797890fb7f25b719360e3d9540e74e7f371a654343
+seal 20261222T230416Z: 66 files, 0 mismatches, chain_head 156df4a7f4611a165d03bd403934ef4396080cdca19501405cbd32cc55002745
 ```
 
 Sin configuración local: [abre el cuaderno de replicación en Colab](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
@@ -124,10 +124,10 @@ Sin configuración local: [abre el cuaderno de replicación en Colab](https://co
 | Pregunta (paquete de análisis) | Medido |
 |---|---|
 | Utilización del borde a la carga canónica | 59,5 % (línea base), 73,9 % (propuesta); brazo propuesto con 4,1 % de contingencia a 2,4, 2,6 y 2,8 comandos/s por vehículo: 88,7 %, 96,3 % y 99,9 % (E3, 10 réplicas por punto) |
-| Parte del p99 que es cola | 0,2 ms (línea base), 25 ms (propuesta, 1,6 %) |
+| Parte del p99 que es cola | 0,2 ms (línea base), 25 ms (propuesta, 1,6 %): diferencias de medias no pareadas; pareadas en las 20 semillas que comparte con la ejecución sin cola, son −0,6 ± 2,9 ms (indistinguible de cero) y +23,1 ± 4,5 ms (IC del 95 %) |
 | p99 de la línea base, contingencia 30 % -> 4,1 % | −127 ms (± 6) |
 | p99 de la propuesta, contingencia 30 % -> 4,1 % | +44 ms (± 5) |
-| Diferencia neta entre las celdas canónicas | −162,9 ms = −230,5 (nube especulativa) + 22,2 (atestación) + 1,8 (adaptador) + 43,7 (menor tasa de contingencia) |
+| Diferencia neta entre las celdas canónicas | −162,9 ms = −230,5 (nube especulativa) + 22,2 (atestación) + 1,8 (adaptador) + 43,7 (menor tasa de contingencia); las partes redondeadas suman −162,8 |
 | Saturación real, propuesta, contingencia de 4,1 % / 10 % / 30 % | p99 3.813 / 2.274 / 1.571 ms |
 
 El costo es por réplica de 1.800 segundos simulados, no por comando. La arquitectura documentada en

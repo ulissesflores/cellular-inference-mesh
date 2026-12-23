@@ -102,7 +102,7 @@ python run_all.py --full --workers 13 # Percorso 2, circa 35 min con 13 processi
 Fine attesa del primo controllo:
 
 ```text
-seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8797890fb7f25b719360e3d9540e74e7f371a654343
+seal 20261222T230416Z: 66 files, 0 mismatches, chain_head 156df4a7f4611a165d03bd403934ef4396080cdca19501405cbd32cc55002745
 ```
 
 Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
@@ -125,10 +125,10 @@ Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](
 | Domanda (pacchetto di analisi) | Misurato |
 |---|---|
 | Utilizzo dell'edge al carico canonico | 59,5% (linea di base), 73,9% (proposta); braccio proposto con 4,1% di fallback a 2,4, 2,6 e 2,8 comandi/s per veicolo: 88,7%, 96,3% e 99,9% (E3, 10 repliche per punto) |
-| Quota del p99 dovuta all'accodamento | 0,2 ms (linea di base), 25 ms (proposta, 1,6%) |
+| Quota del p99 dovuta all'accodamento | 0,2 ms (linea di base), 25 ms (proposta, 1,6%): differenze di medie non appaiate; appaiate sui 20 seed condivisi con l'esecuzione senza coda, sono −0,6 ± 2,9 ms (indistinguibile da zero) e +23,1 ± 4,5 ms (IC al 95%) |
 | p99 della linea di base, fallback 30% -> 4,1% | −127 ms (± 6) |
 | p99 della proposta, fallback 30% -> 4,1% | +44 ms (± 5) |
-| Differenza netta tra le celle canoniche | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback) |
+| Differenza netta tra le celle canoniche | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback); le parti arrotondate sommano −162,8 |
 | Saturazione reale, proposta, fallback al 4,1% / 10% / 30% | p99 3.813 / 2.274 / 1.571 ms |
 
 Il costo è per replica di 1.800 secondi simulati, non per comando. L'architettura documentata in

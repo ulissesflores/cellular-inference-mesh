@@ -100,7 +100,7 @@ python run_all.py --full --workers 13 # Track 2, about 35 min with 13 processes:
 Expected end of the first check:
 
 ```text
-seal 20261222T203129Z: 66 files, 0 mismatches, chain_head e35e0ca7619c44422df4f8797890fb7f25b719360e3d9540e74e7f371a654343
+seal 20261222T230416Z: 66 files, 0 mismatches, chain_head 156df4a7f4611a165d03bd403934ef4396080cdca19501405cbd32cc55002745
 ```
 
 Zero local setup: [open the replication notebook in Colab](https://colab.research.google.com/github/ulissesflores/cellular-inference-mesh/blob/main/colab/replication.ipynb)
@@ -123,10 +123,10 @@ Zero local setup: [open the replication notebook in Colab](https://colab.researc
 | Question (analysis package) | Measured |
 |---|---|
 | Edge utilization at the canonical load | 59.5% (baseline), 73.9% (proposed); proposed arm with 4.1% fallback at 2.4, 2.6 and 2.8 commands/s per vehicle: 88.7%, 96.3% and 99.9% (E3, 10 replicates per point) |
-| Share of the p99 that is queueing | 0.2 ms (baseline), 25 ms (proposed, 1.6%) |
+| Share of the p99 that is queueing | 0.2 ms (baseline), 25 ms (proposed, 1.6%): unpaired differences of means; paired on the 20 seeds shared with the no-queue run they are −0.6 ± 2.9 ms (indistinguishable from zero) and +23.1 ± 4.5 ms (95% CI) |
 | Baseline p99, fallback 30% -> 4.1% | −127 ms (± 6) |
 | Proposed p99, fallback 30% -> 4.1% | +44 ms (± 5) |
-| Net difference between the canonical cells | −162.9 ms = −230.5 (speculative cloud) + 22.2 (attestation) + 1.8 (adapter) + 43.7 (lower fallback) |
+| Net difference between the canonical cells | −162.9 ms = −230.5 (speculative cloud) + 22.2 (attestation) + 1.8 (adapter) + 43.7 (lower fallback); the rounded parts add to −162.8 |
 | Real saturation, proposed, 4.1% / 10% / 30% fallback | p99 3,813 / 2,274 / 1,571 ms |
 
 The cost is per replicate of 1,800 simulated seconds, not per command. The architecture documented in

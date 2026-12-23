@@ -38,9 +38,9 @@ Since each $f_{ij} \in (0, 1] \cup \{1\}$, adding technique $t_i$ to a subset ne
 
 ### Lemma 2 (Maximality over $\mathcal{P}(T)$)
 
-By construction, every $t_i \in T$ has at least one $j$ with $f_{ij} < 1$ (verified in matrix `FACTORS` of `scripts/pareto_proof.py`). Therefore, any strict subset is dominated by a superset that adds the missing technique.
+Technique $t_6$ (payload gating) is a hard constraint with all factors equal to $1$ (`FACTORS` in `scripts/pareto_proof.py`): it is part of every valid sub-composition and is not compared. Every other $t_i \in T$ has at least one $j$ with $f_{ij} < 1$. Therefore, any strict subset that contains $t_6$ is dominated by a superset that adds a missing technique.
 
-*Proof.* Given $T' \subsetneq T$, there exists $t_l \in T \setminus T'$. By Lemma 1, adding $t_l$ improves at least one axis. Hence $T' \cup \{t_l\}$ Pareto-dominates $T'$, and by induction $T$ Pareto-dominates every strict subset. $\quad\square$
+*Proof.* Given a valid $T' \subsetneq T$ (one that contains $t_6$), there exists $t_l \in T \setminus T'$ with $l \neq 6$. By Lemma 1, adding $t_l$ improves at least one axis. Hence $T' \cup \{t_l\}$ Pareto-dominates $T'$, and by induction $T$ Pareto-dominates every strict subset. $\quad\square$
 
 ### Lemma 3 (Non-domination by external architectures)
 
@@ -80,8 +80,8 @@ quadrantChart
 | Axis | Analytical reduction | Empirical observation | Comment |
 |---|---|---|---|
 | p99 latency | $4.77\times$ | $1.10\times$ | Discrepancy originally attributed to the **Saturated Pipeline Conjecture**; re-examined in 0.4.0 and not supported in the simulator (see Section 6 of [`saturated-pipeline-conjecture.md`](./saturated-pipeline-conjecture.md)). The analytical model assumes independent techniques; edge saturation collapses all latencies onto $\mathrm{p99} \approx L_{\text{edge}} \approx L_{\text{cloud}}$. |
-| Fallback rate | $13.32\times$ | $7.37\times$ | Within $1.81\times$ of analytical bound. |
-| Cost-per-command | $31.01\times$ | $19.87\times$ | Analytical model more optimistic than empirical. |
+| Fallback rate | $13.32\times$ | $7.30\times$ | Within $1.82\times$ of analytical bound. |
+| Cost-per-command | $31.01\times$ | $19.74\times$ | Analytical model more optimistic than empirical. |
 | Blast radius | $6.99\times$ | $6.99\times$ | Combinatorial — exact match. |
 | Energy | $2.95\times$ | (no empirical) | Analytical bound only. |
 
@@ -129,7 +129,7 @@ This verification lifts Theorem from intra-$T$ multiplicative monotonicity (Lemm
 
 ### Sensitivity analysis
 
-To verify robustness of Theorem to perturbations of $f_{ij}$, a Monte-Carlo experiment with $N = 1000$ realizations was run, applying multiplicative perturbations $\xi_{ij} \sim \mathrm{Uniform}(0.80, 1.25)$ to every $f_{ij} < 1$ (preserving $f_{ij} = 1$). Across all $N \times 256 = 256{,}000$ Pareto-optimality evaluations, the complete composition remained non-dominated — confirming that the result is stable under $\pm 20\%$ perturbations of the factors.
+To verify robustness of Theorem to perturbations of $f_{ij}$, a Monte-Carlo experiment with $N = 1000$ realizations was run, applying multiplicative perturbations $\xi_{ij} \sim \mathrm{Uniform}(0.80, 1.25)$ to every $f_{ij} < 1$ (preserving $f_{ij} = 1$; the perturbed factor is clipped to at most $1$, so the perturbation is $-20\%$ to $+25\%$ before clipping). Across all $N \times 256 = 256{,}000$ Pareto-optimality evaluations, the complete composition remained non-dominated — confirming that the result is stable under perturbations of $-20\%$ to $+25\%$ of the factors (clipped at $1$).
 
 ### Scope of the augmented design space
 
@@ -156,7 +156,7 @@ The originality is not in rediscovering each individual technique (all of which 
 
 (a) identifying the composition that maximizes Pareto-efficiency under the mandatory payload-gating constraint;
 (b) formally verifying this optimality against an augmented design space that includes seven real alternatives;
-(c) demonstrating Pareto-efficiency by reproducible computational enumeration with Monte-Carlo sensitivity that is robust to $\pm 20\%$ perturbations.
+(c) demonstrating Pareto-efficiency by reproducible computational enumeration with Monte-Carlo sensitivity that is robust to perturbations of $-20\%$ to $+25\%$ (clipped at $1$).
 
 ## References
 

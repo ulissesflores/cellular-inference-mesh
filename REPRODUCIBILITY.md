@@ -14,13 +14,13 @@ Two seals, two tracks, and a list of what cannot be rerun.
 | Track | Command | Time | Stages |
 |---|---|---|---|
 | 1 (light) | `python run_all.py` | under 1 minute | source hashes, sealed-output hashes, instrumentation equivalence on the 200 sealed E1 replicates, the pytest suite: 4 of 9 stages |
-| 2 (complete) | `python run_all.py --full --workers N` | about 35 minutes with 13 processes (canonical run 1,333 s; E1 to E8 about 12 minutes) | adds canonical rerun, E1 to E8 rerun, `sumario.json` recompute, slope log recompute, instrumentation equivalence rerun: 9 of 9 stages |
+| 2 (complete) | `python run_all.py --full --workers N` | about 35 minutes with 13 processes (canonical run 1,333 s; E1 to E8 about 12 minutes); 57 minutes with 8 processes on a loaded machine (canonical run 2,238 s, seal `20261222T230416Z`) | adds canonical rerun, E1 to E8 rerun, `sumario.json` recompute, slope log recompute, instrumentation equivalence rerun: 9 of 9 stages |
 
 The seal of a release is a Track 2 run. Each invocation writes `runs/<timestamp>/manifest.json` (environment, verbatim package freeze, commands, seeds, stage fraction `exercised/existing`), `checksums.sha256`, `pip-freeze.txt` and `run.log`.
 
 ## Environment
 
-The sealed run used Python 3.14.10 (the original publication used 3.14.4) with the pins of `requirements.txt`; `requirements.lock` is the verbatim freeze of the sealed environment. Reruns on a different Python micro version reproduced the published outputs byte for byte (article, Section 6.1).
+The sealed run used Python 3.14.10 (the original publication used 3.14.4) with the pins of `requirements.txt`; `requirements.lock` is the freeze of the runtime and test packages of the sealed environment; the full `pip freeze` of that run (`runs/<timestamp>/pip-freeze.txt`) also lists `lxml`, `mistune`, `python-docx` and `typing_extensions`, which only the article-export tooling needs. Reruns on a different Python micro version reproduced the published outputs byte for byte (article, Section 6.1).
 
 ## Seeds
 

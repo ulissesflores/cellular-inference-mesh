@@ -39,6 +39,7 @@ COPY tests/ ./tests/
 COPY scripts/ ./scripts/
 COPY analysis/ ./analysis/
 COPY output/ ./output/
+COPY assets/brand/make_brand.py ./assets/brand/make_brand.py
 COPY runs/ ./runs/
 COPY run_all.py pyproject.toml CITATION.cff LICENSE README.md ./
 
