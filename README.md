@@ -37,7 +37,7 @@
 > **Finding.** In this simulator the edge is not saturated at the canonical load: measured utilization is 59% (baseline)
 > and 74% (proposed). Queueing has no detectable effect on the baseline p99 and adds about 25 ms in the proposal. The
 > p99 responds to the cloud fallback rate: the baseline p99 falls 127 ms (7.3%) when fallback goes from 30% to 4.1%. It
-> is the quantile of a mixture of two branches and lies between their p99. The 1.10x ratio between the arms is mostly
+> is the quantile of a mixture of two branches and lies between their p99 values. The 1.10x ratio between the arms is mostly
 > the faster cloud branch of the proposal (speculative decoding, −230.5 ms), partly offset by attestation (+22.2 ms) and
 > by lowering fallback inside the proposal (+43.7 ms). At 2.6 commands/s per vehicle, lowering fallback from 30% to 4.1%
 > raises edge utilization from 77% to 96% and the p99 from 1,571 ms to 3,813 ms; cloud capacity is
@@ -129,7 +129,7 @@ decoding, 2-of-3 attestation, adapter loading).
 | In the simulator the p99 responds to the fallback rate, and the saturation explanation is not supported | That the Pareto theorem or the analytical bounds in `docs/` were re-validated | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` still reads 0.3.2 so the recorded hashes hold) |
 | The article numbers that the tests list equal the frozen data | That the hypotheses file has a public timestamp: its date is declared by the author | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 printed in the article) |
 
-The 0.3.2 simulator, kept unchanged, and the retained figures name Addverb and its Zippy vehicles: the 0.3.x baseline was modelled on the company's public descriptions, which publish no latency metrics, and its 30% fallback rate is a fixed input of the code. Where those files say "empirical", the numbers are assumptions, hard-coded comparisons or outputs of this simulator; no company data was used.
+The 0.3.2 simulator, kept unchanged, and the retained figures name Addverb and its Zippy vehicles: the 0.3.x baseline was modelled on the company's public descriptions, and its 30% fallback rate is a fixed input of the code. Where those files say "empirical", the numbers are assumptions, hard-coded comparisons or outputs of this simulator; the repository supplies no company measurements.
 
 ## Integrity
 

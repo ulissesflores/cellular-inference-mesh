@@ -125,11 +125,11 @@ especulativa, atestação 2-de-3, carga de adaptador).
 
 | Afirmado | Não afirmado | Congelado |
 |---|---|---|
-| O simulador reproduz `output/results.json` e `output/raw_replicas.jsonl` byte a byte. Registrado em macOS (arm64): saídas feitas com CPython 3.14.4 foram reproduzidas com 3.14.10 (artigo, seção 6.1; execução selada); não há registro de execução em outros sistemas operacionais nem processadores; o CI roda o selo e os testes, não `--full` | Que algum número descreva uma frota real: os parâmetros são valores da literatura e suposições de modelagem, e a nuvem simulada não tem limite de capacidade nem fila | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| O simulador reproduz `output/results.json` e `output/raw_replicas.jsonl` byte a byte. Registrado em macOS (arm64): saídas feitas com CPython 3.14.4 foram reproduzidas com 3.14.10 (artigo, seção 6.1; execução selada); não há registro de execução em outros sistemas operacionais nem processadores; a CI roda o selo e os testes, não `--full` | Que algum número descreva uma frota real: os parâmetros são valores da literatura e suposições de modelagem, e a nuvem simulada não tem limite de capacidade nem fila | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
 | No simulador o p99 responde à taxa de contingência, e a explicação por saturação não se sustenta | Que o teorema de Pareto ou os limites analíticos em `docs/` tenham sido revalidados | `src/` (SHA-256 em `output/experiment_provenance.json`; `src/__init__.py` ainda lê 0.3.2 para que os hashes registrados valham) |
 | Os números do artigo listados nos testes são iguais aos dados congelados | Que o arquivo de hipóteses tenha carimbo de tempo público: sua data é declarada pelo autor | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 impresso no artigo) |
 
-O simulador da 0.3.2, mantido sem alteração, e as figuras conservadas citam a Addverb e os veículos Zippy: a linha de base da 0.3.x foi modelada a partir das descrições públicas da empresa, que não publicam métricas de latência, e a taxa de contingência de 30 % é uma entrada fixa do código. Onde esses arquivos dizem "empirical", os números são suposições, comparações fixadas no código ou saídas deste simulador; nenhum dado da empresa foi usado.
+O simulador da 0.3.2, mantido sem alteração, e as figuras conservadas citam a Addverb e os veículos Zippy: a linha de base da 0.3.x foi modelada a partir das descrições públicas da empresa, e a taxa de contingência de 30 % é uma entrada fixa do código. Onde esses arquivos dizem "empirical", os números são suposições, comparações fixadas no código ou saídas deste simulador; o repositório não traz medições da empresa.
 
 ## Integridade
 

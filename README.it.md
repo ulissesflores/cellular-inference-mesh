@@ -34,8 +34,8 @@
 <p align="center"><sub>Riproduzione della verifica sigillata, senza rete. Scriptata con <a href="https://github.com/charmbracelet/vhs">vhs</a> in <a href="assets/demo/">assets/demo/</a>; registrata da un checkout pulito dopo il sigillo finale.</sub></p>
 
 > [!IMPORTANT]
-> **Risultato.** In questo simulatore l'edge non è saturo al carico canonico: l'utilizzo misurato è 59% (linea di base) e
-> 74% (proposta). L'accodamento non ha un effetto rilevabile sul p99 della linea di base e aggiunge circa 25 ms nella
+> **Risultato.** In questo simulatore l'edge non è saturo al carico canonico: l'utilizzo misurato è del 59% (linea di base)
+> e del 74% (proposta). L'accodamento non ha un effetto rilevabile sul p99 della linea di base e aggiunge circa 25 ms nella
 > proposta. Il p99 risponde al tasso di fallback verso il cloud: quello della linea di base scende di 127 ms (7,3%)
 > quando il tasso passa dal 30% al 4,1%. È il quantile di una miscela di due rami e sta tra i loro p99. Il rapporto di
 > 1,10x tra i bracci dipende soprattutto dal ramo cloud più veloce della proposta (decodifica speculativa, −230,5 ms), in
@@ -115,7 +115,7 @@ Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](
 | Quota del p99 dovuta all'accodamento | 0,2 ms (linea di base), 25 ms (proposta, 1,6%): differenze di medie non appaiate; appaiate sui 20 seed condivisi con l'esecuzione senza coda, sono −0,6 ± 2,9 ms (indistinguibile da zero) e +23,1 ± 4,5 ms (IC al 95%) |
 | p99 della linea di base, fallback 30% -> 4,1% | −127 ms (± 6) |
 | p99 della proposta, fallback 30% -> 4,1% | +44 ms (± 5) |
-| Differenza netta tra le due celle ai tassi di fallback canonici (E2 ed E5, 20 repliche per cella; −164,0 ms nell'esecuzione canonica) | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback); le parti arrotondate sommano −162,8 |
+| Differenza netta tra le due celle ai tassi di fallback canonici (E2 ed E5, 20 repliche per cella; −164,0 ms nell'esecuzione canonica) | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback); le parti arrotondate ammontano a −162,8 |
 | 2,6 comandi/s per veicolo, proposta, fallback al 4,1% / 10% / 30% | p99 3.813 / 2.274 / 1.571 ms |
 
 Il costo è per replica di 1.800 secondi simulati, non per comando. L'architettura definita in
@@ -126,11 +126,11 @@ speculativa, attestazione 2-su-3, caricamento dell'adattatore).
 
 | Affermato | Non affermato | Congelato |
 |---|---|---|
-| Il simulatore riproduce `output/results.json` e `output/raw_replicas.jsonl` byte per byte. Registrato su macOS (arm64): output prodotti con CPython 3.14.4 sono stati riprodotti con 3.14.10 (articolo, sezione 6.1; esecuzione sigillata); non esiste registro di esecuzione su altri sistemi operativi né processori; la CI esegue il sigillo e i test, non `--full` | Che un qualsiasi numero descriva una flotta reale: i parametri sono valori della letteratura e ipotesi di modellazione, e il cloud simulato non ha limiti di capacità né coda | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
+| Il simulatore riproduce `output/results.json` e `output/raw_replicas.jsonl` byte per byte. Registrato su macOS (arm64): output prodotti con CPython 3.14.4 sono stati riprodotti con 3.14.10 (articolo, sezione 6.1; esecuzione sigillata); non esiste alcun registro di esecuzione su altri sistemi operativi né processori; la CI esegue il sigillo e i test, non `--full` | Che un qualsiasi numero descriva una flotta reale: i parametri sono valori della letteratura e ipotesi di modellazione, e il cloud simulato non ha limiti di capacità né coda | `output/results.json`, `output/raw_replicas.jsonl`, `analysis/resultados/*.json` |
 | Nel simulatore il p99 risponde al tasso di fallback, e la spiegazione per saturazione non regge | Che il teorema di Pareto o i limiti analitici in `docs/` siano stati rivalidati | `src/` (SHA-256 in `output/experiment_provenance.json`; `src/__init__.py` riporta ancora 0.3.2 perché gli hash registrati valgano) |
 | I numeri dell'articolo elencati nei test sono uguali ai dati congelati | Che il file delle ipotesi abbia un timestamp pubblico: la sua data è dichiarata dall'autore | `analysis/HIPOTESES-ANTES-DE-E2-E3.md` (SHA-256 stampato nell'articolo) |
 
-Il simulatore della 0.3.2, conservato senza modifiche, e le figure conservate nominano Addverb e i suoi veicoli Zippy: la linea di base della 0.3.x è stata modellata sulle descrizioni pubbliche dell'azienda, che non pubblicano metriche di latenza, e il tasso di fallback del 30% è un input fisso del codice. Dove quei file dicono "empirical", i numeri sono ipotesi, confronti fissati nel codice o output di questo simulatore; nessun dato dell'azienda è stato usato.
+Il simulatore della 0.3.2, conservato senza modifiche, e le figure conservate nominano Addverb e i suoi veicoli Zippy: la linea di base della 0.3.x è stata modellata sulle descrizioni pubbliche dell'azienda, e il tasso di fallback del 30% è un input fisso del codice. Dove quei file dicono "empirical", i numeri sono ipotesi, confronti fissati nel codice o output di questo simulatore; il repository non fornisce misure dell'azienda.
 
 ## Integrità
 
@@ -235,6 +235,6 @@ laboratorio non è concesso in licenza ([`NOTICE`](NOTICE), [`REUSE.toml`](REUSE
 
 ## Correzione
 
-Le versioni 0.3.x attribuivano il piccolo guadagno sul p99 a un edge vicino al 96% di utilizzo; l'utilizzo misurato è 59%
-e 74%. Il loro changelog dice che le repliche estraggono i parametri; il codice varia solo il seme. La versione 0.3.2
+Le versioni 0.3.x attribuivano il piccolo guadagno sul p99 a un edge vicino al 96% di utilizzo; l'utilizzo misurato è del 59% e
+del 74%. Il loro changelog dice che le repliche estraggono i parametri; il codice varia solo il seme. La versione 0.3.2
 resta archiviata con il proprio DOI ([10.5281/zenodo.20109260](https://doi.org/10.5281/zenodo.20109260)).

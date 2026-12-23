@@ -35,4 +35,4 @@ Replicate `i` of every experiment uses seed `42 + i` (`src/main.py`; `analysis/e
 
 ## Tests of the published numbers
 
-`tests/test_paper_numbers.py` compares selected numbers of the companion article (abstract, tables and results sections) with the frozen data; it does not read the PDF. `tests/test_integrity.py` asserts the source and output hashes, the shape of `raw_replicas.jsonl`, one replicate rerun against its sealed row, and the instrumented E1 against the package rows.
+`tests/test_paper_numbers.py` compares selected numbers of the companion article (abstract, tables and results sections) with the frozen data; it does not read the PDF. `tests/test_integrity.py` asserts the source and output hashes, the shape of `raw_replicas.jsonl`, one replicate per nominal arm rerun against its sealed row, and the instrumented E1 against the package rows.

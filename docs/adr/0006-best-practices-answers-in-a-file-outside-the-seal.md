@@ -11,7 +11,7 @@ like any other change and lets a reader compare it with the code it cites. The p
 
 ## Decision
 
-1. `.bestpractices.json` is added at the root. It records the criteria that are true on `main` (Met or N/A) and two declared Unmet (`dynamic_analysis`, `test_most`); criteria that are not measured are left out, so the file does not go stale when something changes.
+1. `.bestpractices.json` is added at the root. It records the criteria that are true on `main` (Met or N/A) and two declared Unmet (`dynamic_analysis`, `test_most`); criteria that are not measured are left out, to reduce maintenance.
 2. The 5 READMEs show the project badge, which reads the real state of the project.
 3. The sealed artefacts (the five source files in `experiment_provenance.json`, `results.json` and `raw_replicas.jsonl`, and the run records under `runs/`) do not include the root metadata, the READMEs or CONTRIBUTING, so neither the file nor the badge changes them; `run_all.py` passes unchanged.
 
