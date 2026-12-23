@@ -4,7 +4,7 @@
 # hash chain via `scripts/gen_provenance.py` + `scripts/regen_hash_chain.py`.
 salabim==26.0.5
 numpy==2.4.4
-scipy==1.17.1
+scipy==1.18.1
 matplotlib==3.10.9
 seaborn==0.13.2
 networkx==3.6.1
