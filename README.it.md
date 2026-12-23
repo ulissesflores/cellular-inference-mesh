@@ -182,7 +182,8 @@ cellular-inference-mesh/
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory ·
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue)](https://lattes.cnpq.br/6905246706890561)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-black)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-black)](https://ulissesflores.com) ·
+[Pagina di questo repository](https://ulissesflores.com/it/repositorios/cellular-inference-mesh)
 
 Segnalazioni di sicurezza: [modulo privato di avviso](https://github.com/ulissesflores/cellular-inference-mesh/security/advisories/new) ([`SECURITY.md`](SECURITY.md)).
 
@@ -191,6 +192,8 @@ Segnalazioni di sicurezza: [modulo privato di avviso](https://github.com/ulisses
 Cita il software tramite il suo **DOI di concetto**, che risolve sempre all'ultima versione; ogni release ha anche il
 proprio DOI di versione. L'articolo ha un record proprio e si cita separatamente. [`CITATION.cff`](CITATION.cff)
 alimenta il pulsante "Cite this repository" di GitHub.
+
+L'albero è alla versione 0.4.1. Le versioni archiviate e i loro DOI sono elencati nel [record Zenodo](https://doi.org/10.5281/zenodo.20108648).
 
 ```bibtex
 @software{flores_cellular_inference_mesh,

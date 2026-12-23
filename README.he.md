@@ -192,7 +192,8 @@ cellular-inference-mesh/
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory ·
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue)](https://lattes.cnpq.br/6905246706890561)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-black)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-black)](https://ulissesflores.com) ·
+[העמוד של מאגר זה](https://ulissesflores.com/he/repositorios/cellular-inference-mesh)
 
 דיווחי אבטחה: [טופס פרטי להודעת אבטחה](https://github.com/ulissesflores/cellular-inference-mesh/security/advisories/new) ([‎`SECURITY.md`‎](SECURITY.md)).
 
@@ -202,6 +203,8 @@ cellular-inference-mesh/
 יש רשומה משלו והוא מצוטט בנפרד. הקובץ [‎`CITATION.cff`‎](CITATION.cff) מזין את הכפתור "Cite this repository" של GitHub.
 
 <div dir="ltr">
+
+העץ נמצא בגרסה 0.4.1. הגרסאות שהופקדו וה־DOI שלהן מפורטים ב[רשומת Zenodo](https://doi.org/10.5281/zenodo.20108648).
 
 ```bibtex
 @software{flores_cellular_inference_mesh,
