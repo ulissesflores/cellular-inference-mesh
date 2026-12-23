@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20108648.svg)](https://doi.org/10.5281/zenodo.20108648)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Data and text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
-[![Python 3.14](https://img.shields.io/badge/python-3.14_(sealed)-blue.svg)](requirements.lock)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.lock)
 [![tests](https://img.shields.io/badge/tests-75_passing-brightgreen.svg)](tests/)
 [![CI](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
@@ -41,7 +41,7 @@
 > 1,10x tra i bracci dipende soprattutto dal ramo cloud più veloce della proposta (decodifica speculativa, −230,5 ms), in
 > parte compensato dall'attestazione (+22,2 ms) e dalla riduzione del tasso di fallback all'interno della proposta
 > (+43,7 ms). A 2,6 comandi/s per veicolo, ridurre il tasso di fallback dal 30% al 4,1% porta l'utilizzo dell'edge dal
-> 77% al 96% e il p99 da 1.571 ms a 3.813 ms, perché il cloud simulato non ha coda. I risultati valgono per il
+> 77% al 96% e il p99 da 1.571 ms a 3.813 ms; in questo modello la capacità del cloud è illimitata. I risultati valgono per il
 > simulatore, non per una flotta reale.
 
 ## L'articolo
@@ -56,7 +56,7 @@ dall'edizione inglese.
 1. **Un riesame sul posto.** L'affermazione della serie 0.3.x resta in [`docs/saturated-pipeline-conjecture.md`](docs/saturated-pipeline-conjecture.md)
    con una nota di stato: esaminata, non sostenuta nel simulatore ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)).
 2. **Un pacchetto di analisi** ([`analysis/`](analysis/)): strumentazione del simulatore che coincide in
-   sette campi di riepilogo di `output/raw_replicas.jsonl` nelle sue 200 repliche nominali (100 per braccio), esperimenti da E1 a E8, il quantile di una miscela
+   sette campi di riepilogo di `output/raw_replicas.jsonl` nelle 200 repliche di E1 (100 per braccio), esperimenti da E1 a E8, il quantile di una miscela
    di due rami, un fattoriale 2x2 con attribuzione di Shapley e le ipotesi che l'autore data a prima di E2 ed E3 (SHA-256 stampato
    nell'articolo).
 3. **Un record sigillato e rieseguibile.** `python run_all.py --full` riesegue il Monte Carlo canonico (300 repliche x
@@ -72,7 +72,7 @@ dall'edizione inglese.
 | Esecuzione canonica | 300 repliche x 3 scenari x 2 bracci; `output/results.json`, `output/raw_replicas.jsonl` |
 | Riesame | da E1 a E8 (da 10 a 100 repliche per punto); `analysis/resultados/sumario.json` |
 | Sigillo | `runs/<timestamp>/` con `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
-| Ambiente | Python 3.14.10, `requirements.lock` (sigillato); la CI installa con `--require-hashes` |
+| Ambiente | Python 3.14.10, `requirements.lock` (versioni di esecuzione e di test); la CI installa con `--require-hashes` |
 
 ## Avvio rapido
 
@@ -99,7 +99,7 @@ Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/results-it-dark.svg">
-  <img src="assets/brand/results-it-light.svg" width="100%" alt="Latenza p99 contro il tasso di fallback verso il cloud, da 0 a 100%, per i due bracci: il p99 della linea di base sale da 1.575 ms a 1.839 ms al crescere del tasso di fallback e il p99 della proposta scende da circa 1.590 ms a 1.390 ms; la corda tra i due estremi (Equazione 4 dell'articolo) è tratteggiata">
+  <img src="assets/brand/results-it-light.svg" width="100%" alt="Latenza p99 contro il tasso di fallback verso il cloud, da 0 a 100%, per i due bracci: il p99 della linea di base sale da 1.575 ms a 1.839 ms al crescere del tasso di fallback e il p99 della proposta scende, nel complesso, da 1.590 ms a 1.386 ms; la corda tra i due estremi (Equazione 4 dell'articolo) è tratteggiata">
 </picture>
 
 | Metrica (n = 300 repliche, intervallo al 95%) | Linea di base | Proposta | Rapporto |
@@ -115,7 +115,7 @@ Senza alcuna configurazione locale: [apri il notebook di replicazione in Colab](
 | Quota del p99 dovuta all'accodamento | 0,2 ms (linea di base), 25 ms (proposta, 1,6%): differenze di medie non appaiate; appaiate sui 20 seed condivisi con l'esecuzione senza coda, sono −0,6 ± 2,9 ms (indistinguibile da zero) e +23,1 ± 4,5 ms (IC al 95%) |
 | p99 della linea di base, fallback 30% -> 4,1% | −127 ms (± 6) |
 | p99 della proposta, fallback 30% -> 4,1% | +44 ms (± 5) |
-| Differenza netta tra le due celle ai tassi di fallback canonici (E2, 20 repliche; −164,0 ms nell'esecuzione canonica) | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback); le parti arrotondate sommano −162,8 |
+| Differenza netta tra le due celle ai tassi di fallback canonici (E2 ed E5, 20 repliche per cella; −164,0 ms nell'esecuzione canonica) | −162,9 ms = −230,5 (cloud speculativo) + 22,2 (attestazione) + 1,8 (adattatore) + 43,7 (minor tasso di fallback); le parti arrotondate sommano −162,8 |
 | 2,6 comandi/s per veicolo, proposta, fallback al 4,1% / 10% / 30% | p99 3.813 / 2.274 / 1.571 ms |
 
 Il costo è per replica di 1.800 secondi simulati, non per comando. L'architettura definita in

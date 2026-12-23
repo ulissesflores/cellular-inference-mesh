@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20108648.svg)](https://doi.org/10.5281/zenodo.20108648)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Data and text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
-[![Python 3.14](https://img.shields.io/badge/python-3.14_(sealed)-blue.svg)](requirements.lock)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.lock)
 [![tests](https://img.shields.io/badge/tests-75_passing-brightgreen.svg)](tests/)
 [![CI](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
@@ -31,7 +31,7 @@
 </picture>
 
 <picture>
-  <img src="assets/demo/verify.gif" width="100%" alt="הקלטת מסוף: run_all.py --verify-seal מחשב מחדש את סכומי הביקורת של ההרצה החתומה ומדווח על אפס סטיות; אחר כך pytest מריץ את הבדיקות שקושרות את המספרים המרכזיים ואת מספרי הטבלאות של המאמר">
+  <img src="assets/demo/verify.gif" width="100%" alt="הקלטת מסוף: run_all.py --verify-seal מחשב מחדש את סכומי הביקורת של ההרצה החתומה ומדווח על אפס סטיות; אחר כך pytest מריץ את הבדיקות">
 </picture>
 <p align="center"><sub>הפעלה חוזרת של הבדיקה החתומה, ללא רשת. תסריט ב־<a href="https://github.com/charmbracelet/vhs">vhs</a> ב־<a href="assets/demo/">assets/demo/</a>; מוקלט מ־checkout נקי אחרי החותם הסופי.</sub></p>
 
@@ -43,7 +43,7 @@
 > ב־127 ms (7.3%) כששיעור ההסטה יורד מ־30% ל־4.1%. הוא הקוונטיל של תערובת של שני ענפים ונמצא בין ערכי ה־p99 שלהם. היחס
 > ‎1.10x‎ בין הזרועות נובע בעיקר מענף הענן המהיר יותר של המוצעת (פענוח ספקולטיבי, ‎−230.5 ms), ובחלקו מקוזז על ידי האימות
 > (‎+22.2 ms) ועל ידי הורדת שיעור ההסטה בתוך המוצעת (‎+43.7 ms). ב־2.6 פקודות לשנייה לכל רכב, הורדת שיעור ההסטה מ־30%
-> ל־4.1% מעלה את ניצול הקצה מ־77% ל־96% ואת ה־p99 מ־1,571 ms ל־3,813 ms, כי לענן המדומה אין תור. התוצאות תקפות
+> ל־4.1% מעלה את ניצול הקצה מ־77% ל־96% ואת ה־p99 מ־1,571 ms ל־3,813 ms; במודל הזה קיבולת הענן אינה מוגבלת. התוצאות תקפות
 > לסימולטור, לא לצי אמיתי.
 
 <div dir="rtl">
@@ -59,10 +59,10 @@
 1. **בחינה מחדש במקום.** הטענה של סדרת ‎0.3.x‎ נשארת ב־[‎`docs/saturated-pipeline-conjecture.md`‎](docs/saturated-pipeline-conjecture.md)
    עם הערת מצב: נבחנה, ללא תמיכה בסימולטור ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)).
 2. **חבילת ניתוח** ([‎`analysis/`‎](analysis/)): מכשור של הסימולטור שתואם בשבעה שדות סיכום את
-   ‎`output/raw_replicas.jsonl`‎ ב־200 השכפולים הנומינליים שלו (100 לכל זרוע), ניסויים E1 עד E8, הקוונטיל של תערובת של שני ענפים,
+   ‎`output/raw_replicas.jsonl`‎ ב־200 השכפולים של E1 (100 לכל זרוע), ניסויים E1 עד E8, הקוונטיל של תערובת של שני ענפים,
    פקטוריאלי 2x2 עם ייחוס שאפלי, והשערות שהמחבר מתארך לפני E2 ו־E3 (SHA-256 מודפס במאמר).
 3. **רישום חתום שאפשר להריץ מחדש.** ‎`python run_all.py --full`‎ מריץ מחדש את מונטה קרלו הקנוני (300 שכפולים x
-   3 תרחישים x 2 זרועות x 1,800 שניות מדומות, זרע 42) ואת E1 עד E8, ודורש שהפלטים הקנוניים ו־‎`sumario.json`‎ יהיו זהים בייט־בייט לשמורים, יומן השיפועים יתאים כטקסט (רווחים בתחילה ובסוף מתעלמים) ושערכי E1 עד E8 יהיו שווים;
+   3 תרחישים x 2 זרועות x 1,800 שניות מדומות, זרע 42) ואת E1 עד E8, ודורש שהפלטים הקנוניים ו־‎`sumario.json`‎ יהיו זהים בייט־בייט לשמורים, יומן השיפועים יתאים כטקסט (מתעלמים מרווחים בתחילה ובסוף) ושערכי E1 עד E8 יהיו שווים;
    ‎`--verify-seal`‎ מחשב מחדש את החותם תוך שניות.
 
 ## במבט אחד
@@ -74,7 +74,7 @@
 | הרצה קנונית | 300 שכפולים x 3 תרחישים x 2 זרועות; ‎`output/results.json`‎, ‎`output/raw_replicas.jsonl`‎ |
 | בחינה מחדש | E1 עד E8 (10 עד 100 שכפולים לנקודה); ‎`analysis/resultados/sumario.json`‎ |
 | חותם | ‎`runs/<timestamp>/`‎ עם ‎`manifest.json`‎, ‎`checksums.sha256`‎, ‎`pip-freeze.txt`‎, ‎`run.log`‎ |
-| סביבה | Python 3.14.10, ‎`requirements.lock`‎ (חתום); ה־CI מתקין עם ‎`--require-hashes`‎ |
+| סביבה | Python 3.14.10, ‎`requirements.lock`‎ (גרסאות הרצה ובדיקות); ה־CI מתקין עם ‎`--require-hashes`‎ |
 
 ## התחלה מהירה
 
@@ -109,7 +109,7 @@ seal 20261222T230416Z: 66 files, 0 mismatches, chain_head 156df4a7f4611a165d03bd
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/results-he-dark.svg">
-  <img src="assets/brand/results-he-light.svg" width="100%" alt="השהיית p99 מול שיעור ההסטה לענן, מ־0 עד 100%, לשתי הזרועות: ה־p99 של קו הבסיס עולה מ־1,575 ms ל־1,839 ms ככל ששיעור ההסטה גדל, וה־p99 של המוצעת יורד מכ־1,590 ms ל־1,390 ms; המיתר בין שני הקצוות (משוואה 4 במאמר) מוצג בקו מקווקו">
+  <img src="assets/brand/results-he-light.svg" width="100%" alt="השהיית p99 מול שיעור ההסטה לענן, מ־0 עד 100%, לשתי הזרועות: ה־p99 של קו הבסיס עולה מ־1,575 ms ל־1,839 ms ככל ששיעור ההסטה גדל, וה־p99 של המוצעת יורד בסך הכול מ־1,590 ms ל־1,386 ms; המיתר בין שני הקצוות (משוואה 4 במאמר) מוצג בקו מקווקו">
 </picture>
 
 | מדד (n = 300 שכפולים, רווח של 95%) | קו בסיס | מוצעת | יחס |
@@ -125,7 +125,7 @@ seal 20261222T230416Z: 66 files, 0 mismatches, chain_head 156df4a7f4611a165d03bd
 | חלק ה־p99 שהוא תור | 0.2 ms (קו בסיס), 25 ms (מוצעת, 1.6%): הפרשי ממוצעים לא מזווגים; מזווגים על 20 הזרעים המשותפים להרצה ללא תור הם ‎−0.6 ± 2.9 ms‎ (לא ניתן להבחין מאפס) ו־‎+23.1 ± 4.5 ms‎ (רווח סמך 95%) |
 | p99 של קו הבסיס, הסטה 30% -> 4.1% | ‎−127 ms (± 6) |
 | p99 של המוצעת, הסטה 30% -> 4.1% | ‎+44 ms (± 5) |
-| ההפרש נטו בין שני התאים בשיעורי ההסטה הקנוניים (E2, ‏20 שכפולים; ‎−164.0 ms‎ בהרצה הקנונית) | ‎−162.9 ms = ‎−230.5 (ענן ספקולטיבי) + 22.2 (אימות) + 1.8 (מתאם) + 43.7 (שיעור הסטה נמוך יותר); החלקים המעוגלים מסתכמים ב־‎−162.8 |
+| ההפרש נטו בין שני התאים בשיעורי ההסטה הקנוניים (E2 ו־E5, ‏20 שכפולים לכל תא; ‎−164.0 ms‎ בהרצה הקנונית) | ‎−162.9 ms = ‎−230.5 (ענן ספקולטיבי) + 22.2 (אימות) + 1.8 (מתאם) + 43.7 (שיעור הסטה נמוך יותר); החלקים המעוגלים מסתכמים ב־‎−162.8 |
 | 2.6 פקודות לשנייה לכל רכב, מוצעת, הסטה של 4.1% / 10% / 30% | p99 3,813 / 2,274 / 1,571 ms |
 
 העלות היא לשכפול של 1,800 שניות מדומות, לא לפקודה. לארכיטקטורה המוגדרת ב־

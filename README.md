@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20108648.svg)](https://doi.org/10.5281/zenodo.20108648)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Data and text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
-[![Python 3.14](https://img.shields.io/badge/python-3.14_(sealed)-blue.svg)](requirements.lock)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.lock)
 [![tests](https://img.shields.io/badge/tests-75_passing-brightgreen.svg)](tests/)
 [![CI](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
@@ -40,8 +40,8 @@
 > is the quantile of a mixture of two branches and lies between their p99. The 1.10x ratio between the arms is mostly
 > the faster cloud branch of the proposal (speculative decoding, −230.5 ms), partly offset by attestation (+22.2 ms) and
 > by lowering fallback inside the proposal (+43.7 ms). At 2.6 commands/s per vehicle, lowering fallback from 30% to 4.1%
-> raises edge utilization from 77% to 96% and the p99 from 1,571 ms to 3,813 ms, because the simulated cloud has no
-> queue. The results hold for the simulator, not for a real fleet.
+> raises edge utilization from 77% to 96% and the p99 from 1,571 ms to 3,813 ms; cloud capacity is
+> unlimited in this model. The results hold for the simulator, not for a real fleet.
 
 ## The article
 
@@ -55,7 +55,7 @@ English edition.
 1. **A re-examination in place.** The 0.3.x claim stays in [`docs/saturated-pipeline-conjecture.md`](docs/saturated-pipeline-conjecture.md)
    with a status note: examined, not supported in the simulator ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)).
 2. **An analysis package** ([`analysis/`](analysis/)): instrumentation of the simulator that matches
-   seven summary fields of `output/raw_replicas.jsonl` in its 200 nominal replicates (100 per arm), experiments E1 to E8, the quantile of a two-branch
+   seven summary fields of `output/raw_replicas.jsonl` in the 200 replicates of E1 (100 per arm), experiments E1 to E8, the quantile of a two-branch
    mixture, a 2x2 factorial with Shapley attribution, and hypotheses the author dates before E2 and E3 (SHA-256 printed in the article).
 3. **A sealed, re-runnable record.** `python run_all.py --full` reruns the canonical Monte-Carlo (300 replicates x
    3 scenarios x 2 arms x 1,800 simulated seconds, seed 42) and E1 to E8, and requires the canonical outputs and
@@ -71,7 +71,7 @@ English edition.
 | Canonical run | 300 replicates x 3 scenarios x 2 arms; `output/results.json`, `output/raw_replicas.jsonl` |
 | Re-examination | E1 to E8 (10 to 100 replicates per point); `analysis/resultados/sumario.json` |
 | Seal | `runs/<timestamp>/` with `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
-| Environment | Python 3.14.10, `requirements.lock` (sealed); CI installs with `--require-hashes` |
+| Environment | Python 3.14.10, `requirements.lock` (runtime and test pins); CI installs with `--require-hashes` |
 
 ## Quick start
 
@@ -98,7 +98,7 @@ Zero local setup: [open the replication notebook in Colab](https://colab.researc
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/results-en-dark.svg">
-  <img src="assets/brand/results-en-light.svg" width="100%" alt="p99 latency against the cloud fallback rate, 0 to 100%, for both arms: the baseline p99 rises from 1,575 ms to 1,839 ms as fallback grows and the proposed p99 falls from about 1,590 ms to 1,390 ms; the chord between the two ends (Equation 4 of the article) is shown dashed">
+  <img src="assets/brand/results-en-light.svg" width="100%" alt="p99 latency against the cloud fallback rate, 0 to 100%, for both arms: the baseline p99 rises from 1,575 ms to 1,839 ms as fallback grows and the proposed p99 falls overall from 1,590 ms to 1,386 ms; the chord between the two ends (Equation 4 of the article) is shown dashed">
 </picture>
 
 | Metric (n = 300 replicates, 95% interval) | Baseline | Proposed | Ratio |
@@ -114,7 +114,7 @@ Zero local setup: [open the replication notebook in Colab](https://colab.researc
 | Share of the p99 that is queueing | 0.2 ms (baseline), 25 ms (proposed, 1.6%): unpaired differences of means; paired on the 20 seeds shared with the no-queue run they are −0.6 ± 2.9 ms (indistinguishable from zero) and +23.1 ± 4.5 ms (95% CI) |
 | Baseline p99, fallback 30% -> 4.1% | −127 ms (± 6) |
 | Proposed p99, fallback 30% -> 4.1% | +44 ms (± 5) |
-| Net difference between the two cells at the canonical fallback rates (E2, 20 replicates; −164.0 ms in the canonical run) | −162.9 ms = −230.5 (speculative cloud) + 22.2 (attestation) + 1.8 (adapter) + 43.7 (lower fallback); the rounded parts add to −162.8 |
+| Net difference between the two cells at the canonical fallback rates (E2 and E5, 20 replicates per cell; −164.0 ms in the canonical run) | −162.9 ms = −230.5 (speculative cloud) + 22.2 (attestation) + 1.8 (adapter) + 43.7 (lower fallback); the rounded parts add to −162.8 |
 | 2.6 commands/s per vehicle, proposed, 4.1% / 10% / 30% fallback | p99 3,813 / 2,274 / 1,571 ms |
 
 The cost is per replicate of 1,800 simulated seconds, not per command. The architecture defined in

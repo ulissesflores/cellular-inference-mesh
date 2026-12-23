@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 #
-# Record the README demo GIF: verification of the sealed run, then the tests that lock the article.
+# Record the README demo GIF: verification of the sealed run, then the test suite.
 #
 # This VHS tape types two commands in a clean shell, with no network: the recomputation of the
-# SHA-256 checksums of the latest sealed run, then the pytest suite, which locks the headline and
-# table numbers of the companion article. The recording shell runs the sealed environment
+# SHA-256 checksums of the latest sealed run, then the pytest suite, which includes
+# selected article numbers. The recording shell runs the sealed environment
 # (Python 3.14.10).
 #
 # Inputs
@@ -48,7 +48,7 @@ Type "# 1. The seal: recompute the checksums of the latest sealed run" Enter
 Sleep 400ms
 Type 'python -I run_all.py --verify-seal "$(ls -d runs/*/ | tail -1)"' Enter
 Sleep 4s
-Type "# 2. The tests, which lock the headline and table numbers" Enter
+Type "# 2. The tests, including selected article numbers" Enter
 Sleep 400ms
 Type "python -m pytest -p no:cacheprovider 2>&1 | tail -n 3" Enter
 Wait+Screen@180s /passed/

@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20108648.svg)](https://doi.org/10.5281/zenodo.20108648)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Data and text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
-[![Python 3.14](https://img.shields.io/badge/python-3.14_(sealed)-blue.svg)](requirements.lock)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.lock)
 [![tests](https://img.shields.io/badge/tests-75_passing-brightgreen.svg)](tests/)
 [![CI](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/cellular-inference-mesh/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
@@ -41,7 +41,7 @@
 > entre los brazos se debe sobre todo a la rama de nube más rápida de la propuesta (decodificación especulativa,
 > −230,5 ms), compensada en parte por la atestación (+22,2 ms) y por la reducción de la tasa de contingencia dentro de la
 > propuesta (+43,7 ms). A 2,6 comandos/s por vehículo, reducir la tasa de contingencia de 30 % a 4,1 % eleva la
-> utilización del borde de 77 % a 96 % y el p99 de 1.571 ms a 3.813 ms, porque la nube simulada no tiene cola. Los
+> utilización del borde de 77 % a 96 % y el p99 de 1.571 ms a 3.813 ms; en este modelo la capacidad de la nube es ilimitada. Los
 > resultados valen para el simulador, no para una flota real.
 
 ## El artículo
@@ -57,7 +57,7 @@ por la edición en inglés.
 1. **Un reexamen en el lugar.** La afirmación de la serie 0.3.x permanece en [`docs/saturated-pipeline-conjecture.md`](docs/saturated-pipeline-conjecture.md)
    con una nota de estado: examinada, no sustentada en el simulador ([ADR 0001](docs/adr/0001-re-examine-the-conjecture-in-place.md)).
 2. **Un paquete de análisis** ([`analysis/`](analysis/)): instrumentación del simulador que coincide en
-   siete campos de resumen de `output/raw_replicas.jsonl` en sus 200 réplicas nominales (100 por brazo), experimentos E1 a E8, el cuantil de una mezcla de
+   siete campos de resumen de `output/raw_replicas.jsonl` en las 200 réplicas de E1 (100 por brazo), experimentos E1 a E8, el cuantil de una mezcla de
    dos ramas, un factorial 2x2 con atribución de Shapley y las hipótesis que el autor fecha antes de E2 y E3 (SHA-256 impreso en el artículo).
 3. **Un registro sellado y reejecutable.** `python run_all.py --full` reejecuta el Monte Carlo canónico (300 réplicas x
    3 escenarios x 2 brazos x 1.800 segundos simulados, semilla 42) y E1 a E8, y exige que las salidas canónicas y el `sumario.json` sean idénticos byte a byte a los guardados, el registro de las pendientes coincida como texto (espacios al inicio y al final ignorados) y los valores de E1 a E8 sean iguales;
@@ -72,7 +72,7 @@ por la edición en inglés.
 | Ejecución canónica | 300 réplicas x 3 escenarios x 2 brazos; `output/results.json`, `output/raw_replicas.jsonl` |
 | Reexamen | E1 a E8 (10 a 100 réplicas por punto); `analysis/resultados/sumario.json` |
 | Sello | `runs/<timestamp>/` con `manifest.json`, `checksums.sha256`, `pip-freeze.txt`, `run.log` |
-| Entorno | Python 3.14.10, `requirements.lock` (sellado); la CI instala con `--require-hashes` |
+| Entorno | Python 3.14.10, `requirements.lock` (versiones de ejecución y de prueba); la CI instala con `--require-hashes` |
 
 ## Inicio rápido
 
@@ -99,7 +99,7 @@ Sin configuración local: [abre el cuaderno de replicación en Colab](https://co
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/results-es-dark.svg">
-  <img src="assets/brand/results-es-light.svg" width="100%" alt="Latencia p99 frente a la tasa de contingencia hacia la nube, de 0 a 100 %, para los dos brazos: el p99 de la línea base sube de 1.575 ms a 1.839 ms al crecer la tasa de contingencia y el p99 de la propuesta baja de unos 1.590 ms a 1.390 ms; la cuerda entre los dos extremos (Ecuación 4 del artículo) aparece discontinua">
+  <img src="assets/brand/results-es-light.svg" width="100%" alt="Latencia p99 frente a la tasa de contingencia hacia la nube, de 0 a 100 %, para los dos brazos: el p99 de la línea base sube de 1.575 ms a 1.839 ms al crecer la tasa de contingencia y el p99 de la propuesta baja, en conjunto, de 1.590 ms a 1.386 ms; la cuerda entre los dos extremos (Ecuación 4 del artículo) aparece discontinua">
 </picture>
 
 | Métrica (n = 300 réplicas, intervalo del 95 %) | Línea base | Propuesta | Razón |
@@ -115,7 +115,7 @@ Sin configuración local: [abre el cuaderno de replicación en Colab](https://co
 | Parte del p99 que es cola | 0,2 ms (línea base), 25 ms (propuesta, 1,6 %): diferencias de medias no pareadas; pareadas en las 20 semillas que comparte con la ejecución sin cola, son −0,6 ± 2,9 ms (indistinguible de cero) y +23,1 ± 4,5 ms (IC del 95 %) |
 | p99 de la línea base, contingencia 30 % -> 4,1 % | −127 ms (± 6) |
 | p99 de la propuesta, contingencia 30 % -> 4,1 % | +44 ms (± 5) |
-| Diferencia neta entre las dos celdas a las tasas de contingencia canónicas (E2, 20 réplicas; −164,0 ms en la ejecución canónica) | −162,9 ms = −230,5 (nube especulativa) + 22,2 (atestación) + 1,8 (adaptador) + 43,7 (menor tasa de contingencia); las partes redondeadas suman −162,8 |
+| Diferencia neta entre las dos celdas a las tasas de contingencia canónicas (E2 y E5, 20 réplicas por celda; −164,0 ms en la ejecución canónica) | −162,9 ms = −230,5 (nube especulativa) + 22,2 (atestación) + 1,8 (adaptador) + 43,7 (menor tasa de contingencia); las partes redondeadas suman −162,8 |
 | 2,6 comandos/s por vehículo, propuesta, contingencia de 4,1 % / 10 % / 30 % | p99 3.813 / 2.274 / 1.571 ms |
 
 El costo es por réplica de 1.800 segundos simulados, no por comando. La arquitectura definida en

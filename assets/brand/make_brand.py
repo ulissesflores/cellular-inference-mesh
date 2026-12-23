@@ -51,7 +51,7 @@ Claim map ("no picture without a claim")
   <- ``E1_proposed.p99_ms`` minus ``E4_proposed.p99_ms``;
   (c) the baseline p99 falls 127 ms when the fallback rate goes from 30% to 4.1%
   <- ``E2.baseline["0.3"]`` minus ``E2.baseline["0.041"]``;
-  (d) the net -162.9 ms between the two canonical cells splits into -230.5 (faster speculative
+  (d) the net -162.9 ms at the canonical fallback rates (20 replicates) splits into -230.5 (faster speculative
   cloud branch), +22.2 (attestation), +1.8 (language adapter) and +43.7 (fallback within the
   proposal) <- ``E5["0.3"]`` and ``fatorial``; the rounded parts add to -162.8 and the card
   says so.
@@ -687,7 +687,7 @@ def cartao_queda(tl, x, y, t, L, n):
     tl.linha(x0, x0 + larg, yy, yy, color=t["line"], lw=3, solid_capstyle="round")
     xa, xb = px(f["p99_from"]), px(f["p99_to"])
     tl.linha(xa, xb, yy + 26, yy + 26, color=t["down"], lw=3)
-    tl.ponto(xb - 1, yy + 26, color=t["down"], marker="<", ms=10)
+    tl.ponto(xb - 1, yy + 26, color=t["down"], marker=">" if tl.rtl else "<", ms=10)
     tl.texto(
         (xa + xb) / 2,
         yy + 40,

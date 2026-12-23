@@ -265,14 +265,14 @@ L 1071.024 500
     <path d="M 1072.024 500 
 " clip-path="url(#pf6ffd92b4b)" style="fill: none; stroke: #56b4e9; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m2b6cb299ba" d="M -5 -0 
-L 5 5 
-L 5 -5 
+     <path id="m34a5dc412c" d="M 5 0 
+L -5 -5 
+L -5 5 
 z
 " style="stroke: #56b4e9; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#pf6ffd92b4b)">
-     <use xlink:href="#m2b6cb299ba" x="1072.024" y="500" style="fill: #56b4e9; stroke: #56b4e9; stroke-linejoin: miter"/>
+     <use xlink:href="#m34a5dc412c" x="1072.024" y="500" style="fill: #56b4e9; stroke: #56b4e9; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="line2d_4">
