@@ -79,7 +79,7 @@ TECHNIQUES = [
 # conservatively from the primary numbers reported in the anchor abstracts:
 #   - Mooncake (Qin et al., FAST 2025): KVCache pool + PD-disagg
 #   - DistServe (Zhong et al., OSDI 2024): PD-disagg, 7.4x goodput
-#   - vLLM (Kwon et al., SOSP 2023): PagedAttention, ~24x throughput baseline
+#   - vLLM (Kwon et al., SOSP 2023): PagedAttention, 2-4x throughput over the state of the art (the paper's own figure)
 #   - Sarathi-Serve (Agrawal et al., OSDI 2024): chunked prefills, 5.6x capacity
 #   - Splitwise (Patel et al., ISCA 2024): PD over heterogeneous pools, 2.35x throughput
 #   - EAGLE-3 (Li et al., NeurIPS 2025): speculative, 6.5x total speedup
@@ -136,7 +136,7 @@ FACTORS = np.array(
         [1.00, 1.00, 1.00, 0.143, 1.00],  # t5 shuffle (25% -> 3.57% = 7x)
         [1.00, 1.00, 1.00, 1.00, 1.00],  # t6 payload-gating (binary; HARD CONSTRAINT)
         [0.99, 1.00, 1.00, 1.00, 0.87],  # t7 P4 in-network (-5..-10 ms; -15% energy ASR/lang ID)
-        [0.77, 1.00, 0.67, 1.00, 1.00],  # t8 CXL pool (3.8-6.5x vs RDMA -> prefill reduction)
+        [0.77, 1.00, 0.67, 1.00, 1.00],  # t8 CXL pool (assumed prefill reduction; no source figure)
         [1.00, 0.91, 0.77, 1.00, 0.70],  # t9 energy-aware routing (>30% energy reduction; 23% cost)
     ]
 )

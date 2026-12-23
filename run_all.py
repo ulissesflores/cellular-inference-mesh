@@ -9,7 +9,7 @@ Two tracks (see REPRODUCIBILITY.md):
 
 * default (Track 1, minutes): source and sealed-output hashes, instrumentation equivalence
   and the pytest suite.
-* ``--full`` (Track 2, about one hour): also reruns the canonical Monte-Carlo (300
+* ``--full`` (Track 2, 35 minutes to one hour depending on ``--workers``): also reruns the canonical Monte-Carlo (300
   replicates x 3 scenarios x 2 arms x 1800 s, seed 42) and the analysis experiments E1 to E8
   (plus E1b), recomputes ``sumario.json`` and the slope log, and requires every regenerated
   value to equal the committed one (``sumario.json`` and the slope log byte for byte).
@@ -60,7 +60,7 @@ ROOT = Path(__file__).resolve().parent
 PROV = ROOT / "output" / "experiment_provenance.json"
 RES = ROOT / "analysis" / "resultados"
 SCHEMA = "cim-run-manifest/1"
-PACKAGE_VERSION = "0.4.0"
+PACKAGE_VERSION = "0.4.1"
 CANONICAL_SEED = 42
 EXPERIMENTS = ("E1", "E1b", "E2", "E3", "E4", "E5", "E6", "E7", "E8")
 # Stages that exist in the pipeline, in order; a run reports exercised/existing.

@@ -17,5 +17,5 @@ are added in the same version that prints that DOI, and the two records are link
 ## Consequences
 
 Version 0.4.0 of the software is cited by the article through the software's concept DOI; the
-article's DOI is added to `CITATION.cff`, `codemeta.json`, `.zenodo.json` and the README in the
-version that adds the PDFs.
+article's DOIs are added to `.zenodo.json` (`related_identifiers`) and the README in the
+version that adds the PDFs; `CITATION.cff` and `codemeta.json` keep the software's concept DOI.

@@ -61,7 +61,12 @@ def test_speculative_speedup_limit_c_zero():
 
 
 def test_speculative_speedup_perfect_drafter():
-    """alpha=1.0 (perfect drafter) -> speedup = gamma+1."""
+    """alpha=1.0: the code returns gamma+1 and ignores the drafter cost c.
+
+    The formula's limit as alpha -> 1 is (gamma+1)/(gamma*c+1) (3.57 for gamma=4, c=0.1);
+    ``speculative_speedup`` is frozen with the 0.3.2 simulator, which never uses alpha >= 1
+    (``docs/code-reference.md``, "Statements in the frozen source files that do not hold").
+    """
     s = speculative_speedup(1.0, 4, 0.1)
     assert abs(s - 5.0) < 0.01
 
@@ -96,7 +101,10 @@ def test_little_law_typical_addverb_load():
 
 
 def test_kv_cache_baseline_mha():
-    """Llama 3 8B in Multi-Head Attention BF16 with 8K tokens ~ 134 MB."""
+    """The configured MHA baseline of 134 MB: the value of Proposition 1 at 256 tokens (``docs/proofs.md``).
+
+    The comment of ``src/config.py`` says 8K tokens; 8K tokens would need about 4 GiB.
+    """
     cfg = ExperimentConfig()
     assert cfg.kv_cache_mb_baseline_mha == 134.0
 
@@ -112,7 +120,7 @@ def test_kv_cache_proposed_full_composition():
 
 
 def test_kv_cache_mla_only_intermediate():
-    """MLA alone reaches ~10x reduction."""
+    """The configured MLA-only footprint is 1/10 of the baseline (an assumed parameter, not a measurement)."""
     cfg = ExperimentConfig()
     reduction_mla_only = cfg.kv_cache_mb_baseline_mha / cfg.kv_cache_mb_proposed_mla_only
     assert 9 < reduction_mla_only < 11, (

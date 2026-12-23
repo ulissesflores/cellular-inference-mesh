@@ -5,7 +5,7 @@
 Purpose
 -------
 Every figure of the article (Codex Hash Research Report 2026-09) is drawn here, in the
-language of the edition, from files that the sealed run regenerates byte for byte. No number
+language of the edition, from files that the sealed run regenerates (``sumario.json`` byte for byte, the experiment files value by value). No number
 is typed: each value is read from ``analysis/resultados/sumario.json`` or ``E1b.json``.
 
 Claim map ("no figure without a claim")

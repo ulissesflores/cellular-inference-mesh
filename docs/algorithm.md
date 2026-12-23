@@ -64,6 +64,10 @@ flowchart TD
 
 ![CIM-PCE inference flowchart: eight sequential layers with diamond-shaped decisions on entropy gating and payload mass.](../output/fig11_algorithm_1_diagram.png)
 
+### What the simulator implements
+
+The eight layers above describe the target architecture. The simulator in `src/` implements a subset with its own parameters: speculative decoding with $\gamma = 4$, $\alpha = 0.7$ and $c = 0.1$ (`src/config.py`); the cloud gate is a $\mathrm{Beta}(2, 5)$ entropy proxy with threshold $\tau = 0.6$ (the 0.85 nats and $\gamma = 8$ of this document are nominal design values that are not simulated); and, for high-payload commands in the proposed arm, the 2-of-3 attestation runs **before** the speech recognition and prefill of the command (`src/simulation.py`, `process`), not after inference as Layer 8 is drawn above. Layers 1 (P4), 6b (Mooncake) and 7 (energy-aware routing) enter only as parameters, not as separate components.
+
 ## 3. End-to-end complexity
 
 For a typical command (5-second audio yielding ~50 output tokens), the end-to-end latency satisfies:

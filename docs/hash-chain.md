@@ -164,7 +164,7 @@ Modifications after this commit do not invalidate the chain but produce differen
 | Logical CPUs | `14` |
 | Python implementation | `CPython` |
 
-The hash chain is **hardware-independent**: Python 3.14 with the pinned dependency set produces identical results on any compatible architecture (x86-64 Linux, arm64 macOS, etc.).
+The sealed run was recorded on macOS arm64 only. The hashes of `output/results.json` and `output/raw_replicas.jsonl` were reproduced across CPython micro versions (3.14.4 and 3.14.10, article Section 6.1); no run record exists for other operating systems or processors, and the continuous integration checks the seal and the light track on Linux x86-64 without rerunning the canonical Monte-Carlo.
 
 ---
 
